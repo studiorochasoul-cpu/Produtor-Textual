@@ -5,15 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Produtor Textual">
     <title>Produtor Textual - Treino e Avaliação de Redação</title>
     
     <!-- Manifesto PWA e Ícones -->
-    <link rel="manifest" href="manifest.json">
-    <link id="dynamic-favicon" rel="icon" type="image/png" href="">
-    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
+    <link rel="manifest" href="./manifest.json">
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="./icon-192.png">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="./icon-192.png">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -93,6 +94,20 @@
         }
         @keyframes spin {
             to { transform: rotate(360deg); }
+        }
+
+        /* Cursor piscando para o editor anti-corretor */
+        .caret-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1.15em;
+            background-color: #4f46e5;
+            vertical-align: text-bottom;
+            animation: caretBlink 1s steps(1) infinite;
+        }
+        @keyframes caretBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
         }
     </style>
 </head>
@@ -279,7 +294,7 @@
             </div>
         </section>
 
-        <!-- TELA 3: PRODUÇÃO DA REDAÇÃO (DIGITAÇÃO SEM CORRETOR) -->
+        <!-- TELA 3: PRODUÇÃO DA REDAÇÃO (COM BLOQUEIO HARDWARE DE SUGESTÕES NO ANDROID) -->
         <section id="step-write" class="hidden fade-in space-y-5">
             <div class="flex items-center justify-between">
                 <button type="button" onclick="backToTopics()" class="bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
@@ -295,23 +310,35 @@
                 <p class="text-xs text-slate-600 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
             </div>
 
-            <!-- ÁREA DE DIGITAÇÃO COM SUPRESSÃO DE TECLADO PREDITIVO -->
+            <!-- ÁREA DE DIGITAÇÃO COM MODO SENHA VISÍVEL (DESLIGA BARRA PREDITIVA NO TECLADO SAMSUNG/GBOARD) -->
             <div id="mode-text" class="space-y-3">
                 <div class="bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2.5 rounded-2xl text-xs flex items-center space-x-2 shadow-sm">
                     <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
-                    <span><strong>Modo Prova:</strong> Digite sua redação com atenção à ortografia, acentuação e pontuação.</span>
+                    <span><strong>Corretor e sugestões bloqueados:</strong> Toque na folha abaixo e escreva sem ajuda do teclado.</span>
                 </div>
 
-                <div class="card-3d rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-400 transition">
-                    <input type="text" id="essay-title-input" name="no-autofill-title"
-                        spellcheck="false" autocomplete="one-time-code" autocorrect="off" autocapitalize="none" data-gramm="false" inputmode="email"
-                        placeholder="Título da sua redação (opcional)..." 
-                        class="w-full px-4 py-3.5 text-sm font-bold border-b border-slate-100 focus:outline-none bg-indigo-50/40 text-slate-800">
+                <div class="card-3d rounded-3xl overflow-hidden transition">
+                    <!-- Campo de Título com bloqueio preditivo -->
+                    <div onclick="focusCustomField('title')" class="relative px-4 py-3.5 border-b border-slate-100 bg-indigo-50/40 cursor-text min-h-[48px] flex items-center">
+                        <input type="password" id="hidden-title-input"
+                            spellcheck="false" autocomplete="new-password" autocorrect="off" autocapitalize="none"
+                            aria-label="Título da redação"
+                            class="fixed -top-96 left-0 opacity-0 w-1 h-1 pointer-events-none">
+                        <div id="visible-title-display" class="text-sm font-bold text-slate-800 w-full break-words">
+                            <span class="text-slate-400 font-semibold">Toque aqui para digitar o título (opcional)...</span>
+                        </div>
+                    </div>
                     
-                    <textarea id="essay-textarea" name="no-autofill-essay" rows="11" 
-                        spellcheck="false" autocomplete="one-time-code" autocorrect="off" autocapitalize="none" data-gramm="false" inputmode="email"
-                        placeholder="Escreva sua redação aqui... Capriche nas ideias, nos parágrafos e na pontuação!" 
-                        class="w-full p-4 text-sm sm:text-base text-slate-800 focus:outline-none resize-y leading-relaxed select-text bg-white"></textarea>
+                    <!-- Folha de Redação com bloqueio total da barra de sugestões do Android -->
+                    <div id="essay-paper-box" onclick="focusCustomField('essay')" class="relative p-4 min-h-[260px] bg-white cursor-text">
+                        <input type="password" id="hidden-essay-input"
+                            spellcheck="false" autocomplete="new-password" autocorrect="off" autocapitalize="none"
+                            aria-label="Texto da redação"
+                            class="fixed -top-96 left-0 opacity-0 w-1 h-1 pointer-events-none">
+                        <div id="visible-essay-display" class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-wrap break-words">
+                            <span class="text-slate-400">Toque aqui e comece a escrever sua redação... Use Enter para pular parágrafo!</span>
+                        </div>
+                    </div>
                     
                     <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex justify-between items-center text-xs font-bold text-slate-400">
                         <span id="word-count">0 palavras</span>
@@ -431,7 +458,7 @@
             <div class="space-y-2.5 text-xs">
                 <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
                     <p class="font-extrabold text-indigo-700">No Android (Chrome):</p>
-                    <p class="text-slate-600">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Instalar aplicativo"</strong>.</p>
+                    <p class="text-slate-600">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Instalar aplicativo"</strong> (ou <strong>"Adicionar à tela inicial"</strong>).</p>
                 </div>
                 <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
                     <p class="font-extrabold text-pink-600">No iPhone / iPad (Safari):</p>
@@ -466,69 +493,135 @@
             lastFeedback: null,
             audioElement: null,
             isPlayingAudio: false,
-            deferredPrompt: null
+            deferredPrompt: null,
+            activeField: null,
+            essayTitleText: "",
+            essayBodyText: ""
         };
 
         // ==========================================
-        // INICIALIZAÇÃO, ÍCONES PNG PWA E NAVEGAÇÃO
+        // INICIALIZAÇÃO, EDITOR ANTI-CORRETOR E PWA
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            generateAppPngIcons();
-            setupTextareaCounters();
+            setupAntiAutocorrectEditor();
             registerServiceWorker();
             checkStandaloneMode();
         });
 
-        function generateAppPngIcons() {
-            const createPngDataUrl = (size) => {
-                const canvas = document.createElement('canvas');
-                canvas.width = size;
-                canvas.height = size;
-                const ctx = canvas.getContext('2d');
+        // Editor com <input type="password"> invisível que força o teclado Android (Samsung/Gboard)
+        // a desligar 100% a barra de sugestões preditivas e a correção automática!
+        function setupAntiAutocorrectEditor() {
+            const titleInput = document.getElementById('hidden-title-input');
+            const essayInput = document.getElementById('hidden-essay-input');
 
-                const grad = ctx.createLinearGradient(0, 0, size, size);
-                grad.addColorStop(0, '#4f46e5');
-                grad.addColorStop(0.5, '#7c3aed');
-                grad.addColorStop(1, '#ec4899');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, size, size);
+            titleInput.addEventListener('input', () => {
+                appState.essayTitleText = titleInput.value;
+                renderCustomEditors();
+            });
 
-                const pad = size * 0.2;
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.roundRect(pad, pad * 0.9, size * 0.52, size * 0.64, size * 0.06);
-                ctx.fill();
+            titleInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    focusCustomField('essay');
+                }
+            });
 
-                ctx.fillStyle = '#a5b4fc';
-                ctx.fillRect(pad + size * 0.08, pad + size * 0.1, size * 0.28, size * 0.035);
-                ctx.fillRect(pad + size * 0.08, pad + size * 0.18, size * 0.34, size * 0.035);
-                ctx.fillRect(pad + size * 0.08, pad + size * 0.26, size * 0.24, size * 0.035);
+            titleInput.addEventListener('focus', () => {
+                appState.activeField = 'title';
+                renderCustomEditors();
+            });
 
-                ctx.save();
-                ctx.translate(size * 0.66, size * 0.62);
-                ctx.rotate(Math.PI / 4);
-                ctx.fillStyle = '#f59e0b';
-                ctx.fillRect(-size * 0.06, -size * 0.22, size * 0.12, size * 0.36);
-                ctx.fillStyle = '#fde047';
-                ctx.beginPath();
-                ctx.moveTo(-size * 0.06, size * 0.14);
-                ctx.lineTo(size * 0.06, size * 0.14);
-                ctx.lineTo(0, size * 0.24);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
+            titleInput.addEventListener('blur', () => {
+                if (appState.activeField === 'title') {
+                    appState.activeField = null;
+                    renderCustomEditors();
+                }
+            });
 
-                return canvas.toDataURL('image/png');
-            };
+            essayInput.addEventListener('input', () => {
+                appState.essayBodyText = essayInput.value;
+                renderCustomEditors();
+                updateCounters();
+            });
 
-            const icon192 = createPngDataUrl(192);
-            const fav = document.getElementById('dynamic-favicon');
-            const apple = document.getElementById('dynamic-apple-icon');
-            if (fav) fav.href = icon192;
-            if (apple) apple.href = icon192;
+            essayInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const start = essayInput.selectionStart ?? essayInput.value.length;
+                    const end = essayInput.selectionEnd ?? essayInput.value.length;
+                    const val = essayInput.value;
+                    essayInput.value = val.substring(0, start) + "\n" + val.substring(end);
+                    essayInput.selectionStart = essayInput.selectionEnd = start + 1;
+                    appState.essayBodyText = essayInput.value;
+                    renderCustomEditors();
+                    updateCounters();
+                }
+            });
+
+            essayInput.addEventListener('focus', () => {
+                appState.activeField = 'essay';
+                document.getElementById('essay-paper-box').classList.add('ring-2', 'ring-indigo-400');
+                renderCustomEditors();
+            });
+
+            essayInput.addEventListener('blur', () => {
+                if (appState.activeField === 'essay') {
+                    appState.activeField = null;
+                    document.getElementById('essay-paper-box').classList.remove('ring-2', 'ring-indigo-400');
+                    renderCustomEditors();
+                }
+            });
         }
 
+        function focusCustomField(field) {
+            appState.activeField = field;
+            const input = field === 'title'
+                ? document.getElementById('hidden-title-input')
+                : document.getElementById('hidden-essay-input');
+            input.focus();
+            const len = input.value.length;
+            try { input.setSelectionRange(len, len); } catch (e) {}
+            renderCustomEditors();
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderCustomEditors() {
+            const titleDisplay = document.getElementById('visible-title-display');
+            const essayDisplay = document.getElementById('visible-essay-display');
+
+            if (appState.essayTitleText.length === 0 && appState.activeField !== 'title') {
+                titleDisplay.innerHTML = `<span class="text-slate-400 font-semibold">Toque aqui para digitar o título (opcional)...</span>`;
+            } else {
+                const caret = appState.activeField === 'title' ? `<span class="caret-blink"></span>` : '';
+                titleDisplay.innerHTML = `${escapeHtml(appState.essayTitleText)}${caret}`;
+            }
+
+            if (appState.essayBodyText.length === 0 && appState.activeField !== 'essay') {
+                essayDisplay.innerHTML = `<span class="text-slate-400">Toque aqui e comece a escrever sua redação... Use Enter para pular parágrafo!</span>`;
+            } else {
+                const caret = appState.activeField === 'essay' ? `<span class="caret-blink"></span>` : '';
+                essayDisplay.innerHTML = `${escapeHtml(appState.essayBodyText)}${caret}`;
+            }
+        }
+
+        function updateCounters() {
+            const text = appState.essayBodyText.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById('word-count').textContent = `${words} ${words === 1 ? 'palavra' : 'palavras'}`;
+            document.getElementById('char-count').textContent = `${text.length} caracteres`;
+        }
+
+        // ==========================================
+        // INSTALAÇÃO PWA (ANDROID / IPHONE)
+        // ==========================================
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             appState.deferredPrompt = e;
@@ -761,8 +854,12 @@
             document.getElementById('selected-topic-title').textContent = topic.title;
             document.getElementById('selected-topic-desc').textContent = topic.description;
 
-            document.getElementById('essay-title-input').value = '';
-            document.getElementById('essay-textarea').value = '';
+            appState.essayTitleText = '';
+            appState.essayBodyText = '';
+            appState.activeField = null;
+            document.getElementById('hidden-title-input').value = '';
+            document.getElementById('hidden-essay-input').value = '';
+            renderCustomEditors();
             updateCounters();
 
             showSection('step-write');
@@ -774,26 +871,11 @@
         }
 
         // ==========================================
-        // PASSO 3: CONTADORES DA DIGITAÇÃO
-        // ==========================================
-        function setupTextareaCounters() {
-            const textarea = document.getElementById('essay-textarea');
-            textarea.addEventListener('input', updateCounters);
-        }
-
-        function updateCounters() {
-            const text = document.getElementById('essay-textarea').value.trim();
-            const words = text ? text.split(/\s+/).length : 0;
-            document.getElementById('word-count').textContent = `${words} ${words === 1 ? 'palavra' : 'palavras'}`;
-            document.getElementById('char-count').textContent = `${text.length} caracteres`;
-        }
-
-        // ==========================================
         // PASSO 4: ENVIAR E CORRIGIR COM CRITÉRIO RIGOROSO E JUSTO
         // ==========================================
         async function submitEssay() {
-            const typedTitle = document.getElementById('essay-title-input').value.trim();
-            const typedText = document.getElementById('essay-textarea').value.trim();
+            const typedTitle = appState.essayTitleText.trim();
+            const typedText = appState.essayBodyText.trim();
 
             if (typedText.length < 10) {
                 showToast("Escreva sua redação antes de enviar para correção.");
@@ -937,12 +1019,12 @@
                 { regex: /\b(menas)\b/gi, penalty: 1.0, msg: "Erro grave: a palavra 'menas' não existe; use sempre 'menos'." },
                 { regex: /\b(concerteza)\b/gi, penalty: 0.9, msg: "Erro de ortografia: 'com certeza' escreve-se separado." },
                 { regex: /\b(derrepente)\b/gi, penalty: 0.9, msg: "Erro de ortografia: 'de repente' escreve-se separado." },
-                { regex: /\b(faser|fazerem|fas|fais|trais|atras|voce|voces|nao|entao|tambem|ideia|saude|pais|historia|lingua|portugues|redacao|educacao|populacao|construcao)\b/g, penalty: 0.8, msg: "Falta de acentuação gráfica ou erro de grafia em palavras comuns (ex: 'você', 'não', 'também', 'história', 'educação')." },
+                { regex: /\b(resseita|sussesso|pege|alegriie|faser|fazerem|fas|fais|trais|atras|voce|voces|nao|entao|tambem|ideia|saude|pais|historia|lingua|portugues|redacao|educacao|populacao|construcao)\b/gi, penalty: 0.9, msg: "Erros de ortografia ou falta de acentuação gráfica encontrados no texto (ex: revise consoantes como 'c/ss/g/j', letras finais e acentos)." },
                 { regex: /\b(nós vai|nois vai|eles vai|a gente vamos|os aluno|as pessoa|os problema|muito bom demais)\b/gi, penalty: 1.3, msg: "Erro de concordância verbal ou nominal (ex: 'os aluno', 'a gente vamos', 'eles vai')." }
             ];
 
             commonErrors.forEach(rule => {
-                if (rule.regex.test(cleanText)) {
+                if (rule.regex.test(cleanText + " " + title)) {
                     score -= rule.penalty;
                     improvements.push(rule.msg);
                 }
