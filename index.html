@@ -1,541 +1,896 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Download Music PRÓ</title>
-  
-  <!-- Manifest & PWA Meta -->
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0a0e17">
-  <link rel="apple-touch-icon" href="icon.png">
-
-  <!-- Tailwind CSS & Lucide Icons -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <style>
-    body {
-      background-color: #080c14;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      user-select: none;
-    }
-    .glass-card {
-      background: rgba(18, 24, 38, 0.75);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .active-quality {
-      border-color: #a855f7 !important;
-      background: rgba(168, 85, 247, 0.18) !important;
-      box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
-    }
-    @keyframes pulse-subtle {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
-    }
-    .animate-pulse-subtle {
-      animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-  </style>
-</head>
-<body class="text-slate-100 min-h-screen flex flex-col justify-between items-center p-4">
-
-  <!-- Cabeçalho -->
-  <header class="w-full max-w-md flex items-center justify-between py-3 mb-2">
-    <div class="flex items-center gap-3">
-      <img src="icon.png" alt="Logo" class="w-10 h-10 rounded-xl shadow-lg border border-red-500/40 object-cover">
-      <div>
-        <h1 class="font-black text-lg tracking-wide bg-gradient-to-r from-red-500 via-pink-500 to-purple-500 bg-clip-text text-transparent leading-none">
-          Download Music PRÓ
-        </h1>
-        <span class="text-[10px] text-slate-400 font-semibold tracking-wider uppercase">Audio Downloader</span>
-      </div>
-    </div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Produtor Textual">
+    <title>Produtor Textual - Treino e Correção de Redação</title>
     
-    <!-- Botão de Instalação no Android -->
-    <button id="installBtn" class="hidden text-xs bg-gradient-to-r from-red-600 to-purple-600 hover:from-red-500 hover:to-purple-500 text-white font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow-lg shadow-purple-900/40 transition">
-      <i data-lucide="download-cloud" class="w-4 h-4"></i> Instalar
-    </button>
-  </header>
+    <!-- Link para o Manifesto PWA -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="https://placehold.co/192x192/4f46e5/ffffff.png?text=PT">
 
-  <!-- Conteúdo Principal -->
-  <main class="w-full max-w-md flex flex-col gap-4 flex-1">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Campo de Entrada de Link -->
-    <div class="relative flex items-center">
-      <div class="absolute left-3.5 text-slate-400">
-        <i data-lucide="link-2" class="w-5 h-5"></i>
-      </div>
-      <input 
-        id="urlInput"
-        type="text" 
-        placeholder="Cole a URL do YouTube aqui..." 
-        class="w-full bg-[#111625] border border-slate-700/60 rounded-xl py-3.5 pl-11 pr-12 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500 transition shadow-inner"
-      >
-      <button id="searchBtn" class="absolute right-2 p-2 bg-[#1d2436] hover:bg-purple-600 rounded-lg text-slate-300 hover:text-white transition">
-        <i data-lucide="search" class="w-4 h-4"></i>
-      </button>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .spinner {
+            border: 3px solid rgba(79, 70, 229, 0.2);
+            border-left-color: #4f46e5;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col select-none">
+
+    <!-- Cabeçalho Fixo -->
+    <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5 cursor-pointer" onclick="resetToHome()">
+                <div class="bg-white/20 p-2 rounded-xl">
+                    <i data-lucide="pen-tool" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg tracking-tight leading-none">Produtor Textual</h1>
+                    <span class="text-xs text-indigo-200 font-medium" id="header-subtitle">Prática e avaliação de redação</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <!-- Botão Instalar PWA -->
+                <button id="install-btn" class="hidden bg-white text-indigo-600 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm hover:bg-indigo-50 transition flex items-center space-x-1">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Instalar</span>
+                </button>
+                <!-- Badge da Série Selecionada -->
+                <button id="change-grade-btn" onclick="resetToHome()" class="hidden bg-indigo-700 hover:bg-indigo-800 text-xs font-semibold px-3 py-1.5 rounded-full transition flex items-center space-x-1">
+                    <span id="current-grade-badge">Série</span>
+                    <i data-lucide="edit-2" class="w-3 h-3 ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container Principal -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-6 flex flex-col">
+
+        <!-- TELA 1: SELEÇÃO DE SÉRIE (MENU DROPDOWN) -->
+        <section id="step-grade" class="fade-in flex-grow flex flex-col justify-center max-w-md mx-auto w-full space-y-6 py-4">
+            <div class="text-center space-y-2">
+                <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Passo 1 de 3</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Em qual série você está?</h2>
+                <p class="text-slate-500 text-sm">Selecione seu ano escolar no menu abaixo para receber propostas e critérios adequados ao seu nível.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+                <div class="space-y-2">
+                    <label for="grade-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Série / Ano Escolar
+                    </label>
+                    <div class="relative">
+                        <select id="grade-select" class="w-full appearance-none bg-slate-50 border-2 border-slate-200 hover:border-indigo-400 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-4 pr-10 text-base font-bold text-slate-800 focus:outline-none transition cursor-pointer">
+                            <option value="" disabled selected>Toque aqui para escolher sua série...</option>
+                            
+                            <optgroup label="Ensino Fundamental I (Anos Iniciais)">
+                                <option value="1EF" data-label="1º Ano - Fundamental">1º Ano do Ensino Fundamental</option>
+                                <option value="2EF" data-label="2º Ano - Fundamental">2º Ano do Ensino Fundamental</option>
+                                <option value="3EF" data-label="3º Ano - Fundamental">3º Ano do Ensino Fundamental</option>
+                                <option value="4EF" data-label="4º Ano - Fundamental">4º Ano do Ensino Fundamental</option>
+                                <option value="5EF" data-label="5º Ano - Fundamental">5º Ano do Ensino Fundamental</option>
+                            </optgroup>
+
+                            <optgroup label="Ensino Fundamental II (Anos Finais)">
+                                <option value="6EF" data-label="6º Ano - Fundamental">6º Ano do Ensino Fundamental</option>
+                                <option value="7EF" data-label="7º Ano - Fundamental">7º Ano do Ensino Fundamental</option>
+                                <option value="8EF" data-label="8º Ano - Fundamental">8º Ano do Ensino Fundamental</option>
+                                <option value="9EF" data-label="9º Ano - Fundamental">9º Ano do Ensino Fundamental</option>
+                            </optgroup>
+
+                            <optgroup label="Ensino Médio">
+                                <option value="1EM" data-label="1º Ano - Ensino Médio">1º Ano do Ensino Médio</option>
+                                <option value="2EM" data-label="2º Ano - Ensino Médio">2º Ano do Ensino Médio</option>
+                                <option value="3EM" data-label="3º Ano - Ensino Médio">3º Ano do Ensino Médio</option>
+                            </optgroup>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-indigo-600">
+                            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="confirmGradeSelection()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-base py-4 rounded-2xl shadow-lg shadow-indigo-600/20 transition flex items-center justify-center space-x-2">
+                    <span>Ver Temas de Hoje</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- TELA 2: TEMAS DIÁRIOS -->
+        <section id="step-topics" class="hidden fade-in space-y-6">
+            <div class="flex items-center justify-between">
+                <button onclick="resetToHome()" class="text-slate-500 hover:text-indigo-600 text-sm font-medium flex items-center transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> Trocar série
+                </button>
+                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full flex items-center">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1"></i> Desafios de Hoje
+                </span>
+            </div>
+
+            <div class="space-y-1">
+                <h2 class="text-2xl font-extrabold text-slate-900">Escolha um tema para escrever</h2>
+                <p class="text-slate-500 text-sm">Selecionamos 3 propostas hoje para o <strong id="topic-grade-label" class="text-indigo-600"></strong>.</p>
+            </div>
+
+            <!-- Loading dos temas -->
+            <div id="topics-loader" class="py-12 flex flex-col items-center justify-center space-y-3">
+                <div class="spinner"></div>
+                <p class="text-sm font-medium text-slate-500 animate-pulse">Preparando seus 3 temas diários...</p>
+            </div>
+
+            <!-- Lista dos 3 Temas -->
+            <div id="topics-list" class="space-y-4 hidden"></div>
+        </section>
+
+        <!-- TELA 3: PRODUÇÃO / ENVIO DA REDAÇÃO -->
+        <section id="step-write" class="hidden fade-in space-y-5">
+            <div class="flex items-center justify-between">
+                <button onclick="backToTopics()" class="text-slate-500 hover:text-indigo-600 text-sm font-medium flex items-center transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> Escolher outro tema
+                </button>
+                <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">Passo 3 de 3</span>
+            </div>
+
+            <!-- Card do Tema Escolhido -->
+            <div class="bg-white border-l-4 border-indigo-600 rounded-2xl p-4 shadow-sm space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" id="selected-topic-genre">Gênero Textual</span>
+                <h3 class="font-bold text-slate-900 text-lg leading-snug" id="selected-topic-title">Título do Tema</h3>
+                <p class="text-xs text-slate-500 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
+            </div>
+
+            <!-- Seletor das 3 Opções de Envio -->
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Como você quer enviar sua redação?</label>
+                <div class="grid grid-cols-3 gap-2 bg-slate-200/70 p-1.5 rounded-2xl">
+                    <button type="button" onclick="switchInputMode('text')" id="tab-text" class="tab-btn bg-white text-indigo-600 shadow-sm rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+                        <i data-lucide="keyboard" class="w-4 h-4"></i>
+                        <span>Digitar</span>
+                    </button>
+                    <button type="button" onclick="switchInputMode('camera')" id="tab-camera" class="tab-btn text-slate-600 hover:text-slate-900 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        <span>Foto Caderno</span>
+                    </button>
+                    <button type="button" onclick="switchInputMode('file')" id="tab-file" class="tab-btn text-slate-600 hover:text-slate-900 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+                        <i data-lucide="file-up" class="w-4 h-4"></i>
+                        <span>PDF / JPEG</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MODO 1: DIGITAR TEXTO (SEM CORRETOR AUTOMÁTICO) -->
+            <div id="mode-text" class="space-y-3">
+                <div class="bg-amber-50 border border-amber-200 text-amber-800 px-3.5 py-2 rounded-xl text-xs flex items-center space-x-2">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
+                    <span><strong>Modo Prova Real:</strong> O corretor automático do teclado está desativado para avaliar sua ortografia real.</span>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-200 transition">
+                    <input type="text" id="essay-title-input" 
+                        spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+                        placeholder="Dê um título para sua redação (opcional)..." 
+                        class="w-full px-4 py-3 text-sm font-semibold border-b border-slate-100 focus:outline-none bg-slate-50/50">
+                    
+                    <textarea id="essay-textarea" rows="10" 
+                        spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+                        placeholder="Comece a escrever sua redação aqui... Atenção à ortografia, acentuação e pontuação!" 
+                        class="w-full p-4 text-sm sm:text-base text-slate-800 focus:outline-none resize-y leading-relaxed select-text"></textarea>
+                    
+                    <div class="bg-slate-50 px-4 py-2 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+                        <span id="word-count">0 palavras</span>
+                        <span id="char-count">0 caracteres</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODO 2: TIRAR FOTO DO CADERNO -->
+            <div id="mode-camera" class="hidden space-y-3">
+                <div class="bg-white border-2 border-dashed border-indigo-200 rounded-2xl p-6 text-center space-y-4">
+                    <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto">
+                        <i data-lucide="camera" class="w-7 h-7"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-slate-800">Fotografe a folha do seu caderno</h4>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Certifique-se de que o local esteja bem iluminado e a letra esteja legível na foto.</p>
+                    </div>
+                    <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleFileSelect(event, 'camera')">
+                    <button type="button" onclick="document.getElementById('camera-input').click()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition inline-flex items-center space-x-2">
+                        <i data-lucide="aperture" class="w-4 h-4"></i>
+                        <span>Abrir Câmera do Celular</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MODO 3: ANEXAR PDF OU JPEG -->
+            <div id="mode-file" class="hidden space-y-3">
+                <div class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center space-y-4">
+                    <div class="w-14 h-14 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center mx-auto">
+                        <i data-lucide="file-text" class="w-7 h-7"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-slate-800">Anexar arquivo da redação</h4>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Selecione um arquivo em formato <strong>PDF</strong> ou imagem <strong>JPEG / PNG</strong> do seu aparelho.</p>
+                    </div>
+                    <input type="file" id="doc-input" accept=".pdf,image/jpeg,image/png,image/jpg" class="hidden" onchange="handleFileSelect(event, 'file')">
+                    <button type="button" onclick="document.getElementById('doc-input').click()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition inline-flex items-center space-x-2">
+                        <i data-lucide="folder-open" class="w-4 h-4"></i>
+                        <span>Escolher Arquivo (PDF / JPEG)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview do Arquivo / Foto Selecionado -->
+            <div id="attachment-preview" class="hidden bg-white p-4 rounded-2xl border border-indigo-200 shadow-sm flex items-center justify-between">
+                <div class="flex items-center space-x-3 overflow-hidden">
+                    <img id="preview-thumb" src="" alt="Preview" class="w-12 h-12 rounded-lg object-cover hidden border border-slate-200">
+                    <div id="preview-pdf-icon" class="w-12 h-12 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center hidden flex-shrink-0">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <div class="truncate">
+                        <p id="preview-filename" class="text-sm font-bold text-slate-800 truncate">arquivo.jpg</p>
+                        <p id="preview-filesize" class="text-xs text-slate-400">Pronto para correção</p>
+                    </div>
+                </div>
+                <button type="button" onclick="clearAttachment()" class="p-2 text-slate-400 hover:text-rose-600 transition">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Botão Enviar para Correção -->
+            <button type="button" onclick="submitEssay()" id="submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-base py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center space-x-2">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span>Corrigir Minha Redação Agora</span>
+            </button>
+        </section>
+
+        <!-- TELA 4: FEEDBACK E CORREÇÃO DETALHADA -->
+        <section id="step-result" class="hidden fade-in space-y-6 pb-8">
+            <!-- Estado de Carregamento da Correção -->
+            <div id="correction-loader" class="py-16 flex flex-col items-center justify-center text-center space-y-4">
+                <div class="spinner"></div>
+                <div class="space-y-1">
+                    <h3 class="font-bold text-slate-800 text-lg">Lendo e avaliando sua redação...</h3>
+                    <p class="text-xs text-slate-500 max-w-xs mx-auto">Verificando ortografia, estrutura, coerência e adequação ao tema proposto.</p>
+                </div>
+            </div>
+
+            <!-- Conteúdo do Resultado -->
+            <div id="correction-content" class="hidden space-y-5">
+                <!-- Card de Nota e Diagnóstico -->
+                <div id="score-card" class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl p-6 shadow-lg relative overflow-hidden transition-colors">
+                    <div class="relative z-10 flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="bg-white/20 text-xs font-bold px-2.5 py-1 rounded-full">Avaliação Concluída</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold leading-tight pt-1" id="result-headline">Diagnóstico do Texto</h2>
+                            <p class="text-white/90 text-xs sm:text-sm" id="result-encouragement">Resumo da avaliação.</p>
+                        </div>
+                        <div id="score-badge" class="bg-white text-indigo-700 rounded-2xl p-3.5 text-center shadow-md min-w-[84px] flex-shrink-0">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Nota</span>
+                            <span class="text-2xl sm:text-3xl font-black" id="result-score">0.0</span>
+                        </div>
+                    </div>
+
+                    <!-- Botão Ouvir Feedback -->
+                    <div class="relative z-10 mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
+                        <span class="text-xs text-white/80 font-medium">Prefere escutar a correção?</span>
+                        <button type="button" id="listen-feedback-btn" onclick="toggleFeedbackAudio()" class="bg-white/20 hover:bg-white/30 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center space-x-1.5 backdrop-blur-sm">
+                            <i data-lucide="volume-2" id="listen-icon" class="w-4 h-4"></i>
+                            <span id="listen-text">Ouvir Feedback</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Transcrição (caso tenha sido enviada foto ou PDF) -->
+                <div id="transcription-box" class="hidden bg-slate-100 rounded-2xl p-4 space-y-1.5 border border-slate-200">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center">
+                        <i data-lucide="scan-text" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Texto lido do seu arquivo/foto:
+                    </h4>
+                    <p id="result-transcription" class="text-xs text-slate-600 italic leading-relaxed select-text"></p>
+                </div>
+
+                <!-- Pontos Fortes (se houver) -->
+                <div id="strengths-card" class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 space-y-3">
+                    <h3 class="font-bold text-emerald-700 flex items-center text-base">
+                        <i data-lucide="check-circle" class="w-5 h-5 mr-2 text-emerald-500"></i> Pontos positivos observados
+                    </h3>
+                    <ul id="result-strengths" class="space-y-2 text-sm text-slate-700"></ul>
+                </div>
+
+                <!-- Erros e O que melhorar -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-rose-100 space-y-3">
+                    <h3 class="font-bold text-rose-700 flex items-center text-base">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 mr-2 text-rose-500"></i> Erros encontrados e o que precisa melhorar
+                    </h3>
+                    <ul id="result-improvements" class="space-y-2.5 text-sm text-slate-700"></ul>
+                </div>
+
+                <!-- Dica de Ouro / Como Reescrever -->
+                <div class="bg-indigo-50 rounded-2xl p-5 border border-indigo-100 space-y-2">
+                    <h3 class="font-bold text-indigo-800 flex items-center text-sm">
+                        <i data-lucide="award" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Orientação Prática do Professor
+                    </h3>
+                    <p id="result-golden-tip" class="text-sm text-indigo-950 leading-relaxed"></p>
+                </div>
+
+                <!-- Botões de Ação Final -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button onclick="backToTopics()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center space-x-2">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Fazer Outro Tema Hoje</span>
+                    </button>
+                    <button onclick="editCurrentEssay()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center space-x-2">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                        <span>Reescrever e Melhorar Nota</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Caixa de Mensagem Customizada -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300 max-w-sm w-[90%]">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-3 text-sm font-medium">
+            <i data-lucide="info" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
+            <span id="toast-message">Mensagem aqui</span>
+        </div>
     </div>
 
-    <!-- Card da Música e Player de Pré-escuta -->
-    <div id="mediaCard" class="glass-card rounded-2xl p-4 flex flex-col gap-3 transition">
-      <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-800 shadow-lg">
-        <!-- Capa do Vídeo -->
-        <img id="videoThumb" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=60" alt="Capa da Música" class="w-full h-full object-cover">
-        
-        <!-- Player de Áudio Nativo (Escondido) -->
-        <audio id="audioElement" class="hidden" preload="none"></audio>
-        
-        <!-- Frame de Fallback Ad-Free (Escondido) -->
-        <div id="fallbackPlayerContainer" class="hidden absolute inset-0 bg-black"></div>
+    <script>
+        // ==========================================
+        // CONFIGURAÇÃO DA API GEMINI E ESTADO GLOBAL
+        // ==========================================
+        const apiKey = ""; // Preenchido automaticamente pelo ambiente em tempo de execução
 
-        <!-- Tag Sem Anúncios -->
-        <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-green-500/40 text-[10px] text-green-400 font-semibold flex items-center gap-1 z-10">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Sem Anúncios
-        </div>
+        let appState = {
+            selectedGrade: null,
+            dailyTopics: [],
+            selectedTopic: null,
+            inputMode: 'text',
+            attachedFileBase64: null,
+            attachedMimeType: null,
+            attachedFileName: null,
+            lastFeedback: null,
+            audioElement: null,
+            isPlayingAudio: false
+        };
 
-        <!-- Botão Play/Pause Overlay -->
-        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-          <button id="playToggleBtn" class="w-16 h-16 rounded-full bg-purple-600/90 hover:bg-purple-500 flex items-center justify-center text-white backdrop-blur-md border border-purple-400/50 shadow-2xl transition transform active:scale-95">
-            <i id="playIcon" data-lucide="play" class="w-8 h-8 fill-white ml-1"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Informações da Faixa -->
-      <div class="px-1">
-        <h2 id="videoTitle" class="text-base font-bold text-white truncate">Cole um link para carregar a música</h2>
-        <p id="videoAuthor" class="text-xs text-slate-400 truncate">Aguardando link do YouTube...</p>
-      </div>
-
-      <!-- Barra de Progresso do Áudio (Quando em Pré-Escuta) -->
-      <div id="audioProgressContainer" class="hidden flex-col gap-1 mt-1">
-        <input id="audioSeekBar" type="range" min="0" max="100" value="0" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-500">
-        <div class="flex justify-between text-[10px] text-slate-400">
-          <span id="currentTime">00:00</span>
-          <span id="durationTime">00:00</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Seção de Seleção de Formato e Qualidade -->
-    <div class="glass-card rounded-2xl p-4 flex flex-col gap-4">
-      
-      <!-- Opções MP3 -->
-      <div>
-        <div class="flex items-center gap-1.5 mb-2">
-          <i data-lucide="music" class="w-4 h-4 text-purple-400"></i>
-          <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">MP3 (Comprimido)</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="selectQuality(this, 'mp3', '128')" class="quality-btn py-2.5 px-3 rounded-xl bg-[#111625] border border-slate-700/60 text-xs font-semibold text-slate-200 hover:border-purple-500 transition">
-            128 kbps
-          </button>
-          <button onclick="selectQuality(this, 'mp3', '320')" class="quality-btn active-quality py-2.5 px-3 rounded-xl bg-[#111625] border border-slate-700/60 text-xs font-semibold text-slate-200 hover:border-purple-500 transition">
-            320 kbps (Alta Qualidade)
-          </button>
-        </div>
-      </div>
-
-      <!-- Opções WAV -->
-      <div>
-        <div class="flex items-center gap-1.5 mb-2">
-          <i data-lucide="disc" class="w-4 h-4 text-purple-400"></i>
-          <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">WAV (Sem Perdas / Lossless)</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="selectQuality(this, 'wav', '16')" class="quality-btn py-2.5 px-3 rounded-xl bg-[#111625] border border-slate-700/60 text-left hover:border-purple-500 transition flex flex-col justify-center">
-            <span class="text-xs font-bold text-slate-200">Standard</span>
-            <span class="text-[10px] text-slate-400">16-bit / 44.1 kHz (CD)</span>
-          </button>
-          <button onclick="selectQuality(this, 'wav', '24')" class="quality-btn py-2.5 px-3 rounded-xl bg-[#111625] border border-slate-700/60 text-left hover:border-purple-500 transition flex flex-col justify-center">
-            <span class="text-xs font-bold text-slate-200">Studio Pro</span>
-            <span class="text-[10px] text-slate-400">24-bit / 48 kHz (Master)</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Botão Principal de Download -->
-      <button id="downloadBtn" class="w-full py-3.5 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-indigo-500 text-white font-black rounded-xl flex items-center justify-center gap-2 shadow-xl shadow-purple-900/40 transition transform active:scale-[0.98]">
-        <i data-lucide="download" class="w-5 h-5"></i>
-        <span>BAIXAR MÚSICA</span>
-      </button>
-
-    </div>
-
-  </main>
-
-  <!-- Modal de Status do Download -->
-  <div id="statusModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
-    <div class="glass-card w-full max-w-sm rounded-2xl p-6 flex flex-col items-center text-center gap-4 border border-purple-500/30 shadow-2xl">
-      
-      <div id="statusSpinner" class="w-12 h-12 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin"></div>
-      <div id="statusSuccessIcon" class="hidden text-green-400">
-        <i data-lucide="check-circle-2" class="w-14 h-14"></i>
-      </div>
-
-      <div>
-        <h3 id="statusTitle" class="text-base font-bold text-white">Processando Download</h3>
-        <p id="statusDesc" class="text-xs text-slate-300 mt-1">Conectando aos servidores de alta fidelidade...</p>
-      </div>
-
-      <!-- Barra de Progresso Simulado -->
-      <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden border border-slate-700/50">
-        <div id="downloadProgressBar" class="bg-gradient-to-r from-purple-500 to-indigo-500 h-full w-0 transition-all duration-300"></div>
-      </div>
-
-      <!-- Opção de Download Alternativo / Fechar -->
-      <div id="modalActions" class="w-full flex flex-col gap-2 mt-2">
-        <a id="directDownloadLink" href="#" download class="hidden w-full py-2.5 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="file-down" class="w-4 h-4"></i> Salvar Arquivo Diretamente
-        </a>
-        <button id="closeModalBtn" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition">
-          Cancelar
-        </button>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Rodapé -->
-  <footer class="w-full max-w-md py-3 text-center">
-    <p class="text-[11px] text-slate-500">
-      Aplicativo desenvolvido por 
-      <a href="https://instagram.com/rochasoulmusic" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-purple-400 font-bold transition underline">
-        @rochasoulmusic
-      </a>
-    </p>
-  </footer>
-
-  <!-- Scripts do Aplicativo -->
-  <script>
-    lucide.createIcons();
-
-    // Servidores Piped/Cobalt para Redundância (Garante alta disponibilidade)
-    const PIPED_INSTANCES = [
-      'https://api.piped.privacydev.net',
-      'https://pipedapi.kavin.rocks',
-      'https://pipedapi.adminforge.de',
-      'https://pipedapi.mha.fi'
-    ];
-
-    const COBALT_INSTANCES = [
-      'https://api.cobalt.tools',
-      'https://cobalt-api.kwiatek.xyz',
-      'https://co.wuk.sh'
-    ];
-
-    // Estado da Aplicação
-    let currentFormat = 'mp3';
-    let currentQuality = '320';
-    let currentVideoId = '';
-    let currentVideoTitle = 'musica';
-    let isAudioPlaying = false;
-    let deferredPrompt = null;
-
-    const audioElement = document.getElementById('audioElement');
-    const fallbackPlayerContainer = document.getElementById('fallbackPlayerContainer');
-    const playToggleBtn = document.getElementById('playToggleBtn');
-    const playIcon = document.getElementById('playIcon');
-    const urlInput = document.getElementById('urlInput');
-    const searchBtn = document.getElementById('searchBtn');
-    const videoThumb = document.getElementById('videoThumb');
-    const videoTitle = document.getElementById('videoTitle');
-    const videoAuthor = document.getElementById('videoAuthor');
-    const audioProgressContainer = document.getElementById('audioProgressContainer');
-    const audioSeekBar = document.getElementById('audioSeekBar');
-    const currentTimeEl = document.getElementById('currentTime');
-    const durationTimeEl = document.getElementById('durationTime');
-
-    // PWA: Registro do Service Worker
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-
-    // PWA: Evento de Instalação no Android
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const installBtn = document.getElementById('installBtn');
-      installBtn.classList.remove('hidden');
-      
-      installBtn.addEventListener('click', async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          const { outcome } = await deferredPrompt.userChoice;
-          if (outcome === 'accepted') installBtn.classList.add('hidden');
-          deferredPrompt = null;
-        }
-      });
-    });
-
-    // Seleção de Formato / Qualidade
-    function selectQuality(btn, format, quality) {
-      document.querySelectorAll('.quality-btn').forEach(el => el.classList.remove('active-quality'));
-      btn.classList.add('active-quality');
-      currentFormat = format;
-      currentQuality = quality;
-    }
-
-    // Utilitário: Extrair Video ID de links do YouTube
-    function extractVideoID(url) {
-      if (!url) return null;
-      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|&v=)([^#&?]*).*/;
-      const match = url.match(regExp);
-      return (match && match[2].length === 11) ? match[2] : null;
-    }
-
-    // Formatador de Tempo (00:00)
-    function formatTime(seconds) {
-      if (isNaN(seconds)) return '00:00';
-      const mins = Math.floor(seconds / 60);
-      const secs = Math.floor(seconds % 60);
-      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-    }
-
-    // Carregar Informações da Música
-    async function loadVideoInfo() {
-      const url = urlInput.value.trim();
-      const videoId = extractVideoID(url);
-
-      if (!videoId) {
-        return;
-      }
-
-      currentVideoId = videoId;
-      videoThumb.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-      
-      // Reset do Player
-      stopAudio();
-
-      try {
-        const response = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${videoId}`);
-        const data = await response.json();
-        if (data.title) {
-          currentVideoTitle = data.title;
-          videoTitle.textContent = data.title;
-          videoAuthor.textContent = data.author_name || "YouTube Music";
-        }
-      } catch (e) {
-        videoTitle.textContent = "Música Carregada";
-        videoAuthor.textContent = "Pronto para tocar ou baixar";
-      }
-    }
-
-    searchBtn.addEventListener('click', loadVideoInfo);
-    urlInput.addEventListener('change', loadVideoInfo);
-
-    // Sistema de Reprodução de Áudio Sem Anúncios
-    async function togglePlayAudio() {
-      if (!currentVideoId) {
-        // Se a URL não tiver sido carregada ainda, tenta extrair
-        if (urlInput.value.trim()) {
-          await loadVideoInfo();
-        } else {
-          return;
-        }
-      }
-
-      if (isAudioPlaying) {
-        stopAudio();
-        return;
-      }
-
-      // Mostra indicação de carregamento no botão
-      playIcon.setAttribute('data-lucide', 'loader-2');
-      playIcon.classList.add('animate-spin');
-      lucide.createIcons();
-
-      let audioStreamUrl = null;
-
-      // Tentativa 1: Buscar stream de áudio via instâncias Piped
-      for (const instance of PIPED_INSTANCES) {
-        try {
-          const res = await fetch(`${instance}/streams/${currentVideoId}`, { signal: AbortSignal.timeout(3500) });
-          if (res.ok) {
-            const data = await res.json();
-            const audioStreams = data.audioStreams || [];
-            if (audioStreams.length > 0) {
-              // Pega o áudio de melhor qualidade disponível
-              audioStreamUrl = audioStreams[audioStreams.length - 1].url;
-              break;
-            }
-          }
-        } catch (err) {
-          // Continua para a próxima instância silenciosamente
-        }
-      }
-
-      playIcon.classList.remove('animate-spin');
-
-      if (audioStreamUrl) {
-        // Toca no player nativo de áudio HTML5 (100% livre de propagandas)
-        audioElement.src = audioStreamUrl;
-        audioElement.play().then(() => {
-          isAudioPlaying = true;
-          playIcon.setAttribute('data-lucide', 'pause');
-          audioProgressContainer.classList.remove('hidden');
-          audioProgressContainer.classList.add('flex');
-          lucide.createIcons();
-        }).catch(() => {
-          activateFallbackPlayer();
+        // ==========================================
+        // INICIALIZAÇÃO E PWA SERVICE WORKER
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            setupTextareaCounters();
+            registerServiceWorker();
         });
-      } else {
-        // Fallback transparente em IFrame no-cookie (Zero propagandas)
-        activateFallbackPlayer();
-      }
-    }
+// ... existing code ... -->
+            try {
+                const prompt = `Gere exatamente 3 propostas de temas de redação criativos, atuais e rigorosamente adequados à faixa etária e nível cognitivo de um aluno brasileiro do ${appState.selectedGrade.label}. 
+                Diretrizes obrigatórias por etapa escolar:
+                - 1º ao 3º ano do Ensino Fundamental: temas lúdicos, concretos e do universo infantil (bilhetes, relatos de experiência, pequenas histórias com começo, meio e fim, fábulas).
+                - 4º e 5º ano do Ensino Fundamental: narrativas mais elaboradas, cartas pessoais, relatos de aventura ou textos informativos simples sobre cotidiano, natureza e amizade.
+                - 6º e 7º ano do Ensino Fundamental: crônicas do cotidiano, cartas abertas escolares, narrativas de mistério/ficção ou notícias.
+                - 8º e 9º ano do Ensino Fundamental: artigos de opinião introdutórios, crônicas reflexivas e debates sobre convivência, tecnologia e cidadania.
+                - 1º ao 3º ano do Ensino Médio: textos dissertativo-argumentativos no padrão ENEM e vestibulares, exigindo tese, repertório sociocultural e proposta de intervenção sobre problemas sociais, científicos, ambientais ou culturais do Brasil.`;
 
-    function activateFallbackPlayer() {
-      fallbackPlayerContainer.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${currentVideoId}?autoplay=1&modestbranding=1&rel=0" frameborder="0" allow="autoplay; encrypted-media"></iframe>`;
-      fallbackPlayerContainer.classList.remove('hidden');
-      isAudioPlaying = true;
-      playIcon.setAttribute('data-lucide', 'pause');
-      lucide.createIcons();
-    }
-
-    function stopAudio() {
-      audioElement.pause();
-      audioElement.src = '';
-      fallbackPlayerContainer.innerHTML = '';
-      fallbackPlayerContainer.classList.add('hidden');
-      isAudioPlaying = false;
-      playIcon.setAttribute('data-lucide', 'play');
-      audioProgressContainer.classList.add('hidden');
-      audioProgressContainer.classList.remove('flex');
-      lucide.createIcons();
-    }
-
-    playToggleBtn.addEventListener('click', togglePlayAudio);
-
-    // Atualização da Barra de Progresso do Áudio
-    audioElement.addEventListener('timeupdate', () => {
-      if (audioElement.duration) {
-        const progress = (audioElement.currentTime / audioElement.duration) * 100;
-        audioSeekBar.value = progress;
-        currentTimeEl.textContent = formatTime(audioElement.currentTime);
-        durationTimeEl.textContent = formatTime(audioElement.duration);
-      }
-    });
-
-    audioSeekBar.addEventListener('input', () => {
-      if (audioElement.duration) {
-        audioElement.currentTime = (audioSeekBar.value / 100) * audioElement.duration;
-      }
-    });
-
-    audioElement.addEventListener('ended', stopAudio);
-
-    // SISTEMA DE DOWNLOAD DIRETO SEM REDIRECIONAMENTO
-    const statusModal = document.getElementById('statusModal');
-    const statusSpinner = document.getElementById('statusSpinner');
-    const statusSuccessIcon = document.getElementById('statusSuccessIcon');
-    const statusTitle = document.getElementById('statusTitle');
-    const statusDesc = document.getElementById('statusDesc');
-    const downloadProgressBar = document.getElementById('downloadProgressBar');
-    const directDownloadLink = document.getElementById('directDownloadLink');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-
-    function updateModalStatus(title, desc, progress, isSuccess = false) {
-      statusTitle.textContent = title;
-      statusDesc.textContent = desc;
-      downloadProgressBar.style.width = `${progress}%`;
-
-      if (isSuccess) {
-        statusSpinner.classList.add('hidden');
-        statusSuccessIcon.classList.remove('hidden');
-      } else {
-        statusSpinner.classList.remove('hidden');
-        statusSuccessIcon.classList.add('hidden');
-      }
-    }
-
-    closeModalBtn.addEventListener('click', () => {
-      statusModal.classList.add('hidden');
-    });
-
-    document.getElementById('downloadBtn').addEventListener('click', async () => {
-      const url = urlInput.value.trim();
-      const videoId = extractVideoID(url);
-
-      if (!videoId) {
-        alert("Por favor, cole um link válido do YouTube primeiro.");
-        return;
-      }
-
-      // Exibe modal de progresso
-      statusModal.classList.remove('hidden');
-      directDownloadLink.classList.add('hidden');
-      updateModalStatus("Iniciando Conversão", "Conectando ao servidor de alta qualidade...", 15);
-
-      const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
-      let downloadUrl = null;
-
-      // Tentativa 1: Cobalt API (Conversão nativa MP3/WAV)
-      for (const cobaltApi of COBALT_INSTANCES) {
-        try {
-          updateModalStatus("Convertendo Áudio", `Formatando em ${currentFormat.toUpperCase()} (${currentQuality})...`, 45);
-          
-          const payload = {
-            url: videoUrl,
-            downloadMode: 'audio',
-            audioFormat: currentFormat,
-            audioBitrate: currentQuality === '320' ? '320' : '128'
-          };
-
-          const res = await fetch(cobaltApi, {
-            method: 'POST',
-            headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(payload),
-            signal: AbortSignal.timeout(8000)
-          });
-
-          if (res.ok) {
-            const data = await res.json();
-            if (data.url) {
-              downloadUrl = data.url;
-              break;
-            }
-          }
-        } catch (e) {
-          // Tenta a próxima instância
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+// ... existing code ... -->
+        function backToTopics() {
+            stopFeedbackAudio();
+            showSection('step-topics');
         }
-      }
 
-      // Tentativa 2 Fallback: API secundária
-      if (!downloadUrl) {
-        downloadUrl = `https://loader.to/api/button/?url=${encodeURIComponent(videoUrl)}&f=${currentFormat}`;
-      }
+        // ==========================================
+        // PASSO 3: MODOS DE ENTRADA
+        // ==========================================
+        function switchInputMode(mode) {
+            appState.inputMode = mode;
+            
+            ['text', 'camera', 'file'].forEach(m => {
+                const btn = document.getElementById(`tab-${m}`);
+                const panel = document.getElementById(`mode-${m}`);
+                if (m === mode) {
+                    btn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+                    btn.classList.remove('text-slate-600');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+                    btn.classList.add('text-slate-600');
+                    panel.classList.add('hidden');
+                }
+            });
+        }
 
-      updateModalStatus("Baixando Arquivo", "Gerando arquivo de áudio...", 80);
+        function setupTextareaCounters() {
+            const textarea = document.getElementById('essay-textarea');
+            textarea.addEventListener('input', updateCounters);
+        }
 
-      // Executa o download sem redirecionar a página
-      try {
-        const fileResponse = await fetch(downloadUrl);
-        const blob = await fileResponse.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = `${currentVideoTitle.replace(/[^a-zA-Z0-9\s]/g, '') || 'musica'}.${currentFormat}`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(blobUrl);
+        function updateCounters() {
+            const text = document.getElementById('essay-textarea').value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById('word-count').textContent = `${words} ${words === 1 ? 'palavra' : 'palavras'}`;
+            document.getElementById('char-count').textContent = `${text.length} caracteres`;
+        }
 
-        updateModalStatus("Download Concluído!", "A música foi salva na pasta Downloads do seu celular.", 100, true);
-      } catch (err) {
-        // Caso ocorra restrição de CORS pelo navegador, exibe botão de clique direto dentro do modal
-        updateModalStatus("Pronto para Salvar", "Clique no botão abaixo para concluir o salvamento:", 100, true);
-        directDownloadLink.href = downloadUrl;
-        directDownloadLink.setAttribute('download', `${currentVideoTitle}.${currentFormat}`);
-        directDownloadLink.classList.remove('hidden');
-      }
-    });
-  </script>
+        function handleFileSelect(event, source) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.size > 10 * 1024 * 1024) {
+                showToast("O arquivo é muito grande. Escolha um arquivo de até 10MB.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const base64Data = dataUrl.split(',')[1];
+                
+                appState.attachedFileBase64 = base64Data;
+                appState.attachedMimeType = file.type || (file.name.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg');
+                appState.attachedFileName = file.name || (source === 'camera' ? 'Foto_Caderno.jpg' : 'Redacao_Anexada');
+
+                const previewBox = document.getElementById('attachment-preview');
+                const thumb = document.getElementById('preview-thumb');
+                const pdfIcon = document.getElementById('preview-pdf-icon');
+
+                document.getElementById('preview-filename').textContent = appState.attachedFileName;
+                document.getElementById('preview-filesize').textContent = `${(file.size / 1024).toFixed(0)} KB • Pronto para análise`;
+
+                if (appState.attachedMimeType.startsWith('image/')) {
+                    thumb.src = dataUrl;
+                    thumb.classList.remove('hidden');
+                    pdfIcon.classList.add('hidden');
+                } else {
+                    thumb.classList.add('hidden');
+                    pdfIcon.classList.remove('hidden');
+                }
+
+                previewBox.classList.remove('hidden');
+                lucide.createIcons();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearAttachment() {
+            appState.attachedFileBase64 = null;
+            appState.attachedMimeType = null;
+            appState.attachedFileName = null;
+            document.getElementById('camera-input').value = '';
+            document.getElementById('doc-input').value = '';
+            document.getElementById('attachment-preview').classList.add('hidden');
+        }
+
+        // ==========================================
+        // PASSO 4: ENVIAR E CORRIGIR COM CRITÉRIO RIGOROSO E JUSTO
+        // ==========================================
+        async function submitEssay() {
+            const typedTitle = document.getElementById('essay-title-input').value.trim();
+            const typedText = document.getElementById('essay-textarea').value.trim();
+
+            if (appState.inputMode === 'text' && typedText.length < 15) {
+                showToast("Escreva um pouco mais antes de enviar para correção.");
+                return;
+            }
+
+            if ((appState.inputMode === 'camera' || appState.inputMode === 'file') && !appState.attachedFileBase64) {
+                showToast("Por favor, tire uma foto ou anexe um arquivo PDF/JPEG primeiro.");
+                return;
+            }
+
+            showSection('step-result');
+            document.getElementById('correction-loader').classList.remove('hidden');
+            document.getElementById('correction-content').classList.add('hidden');
+
+            try {
+                const isAttachment = (appState.inputMode === 'camera' || appState.inputMode === 'file');
+                
+                const systemInstruction = `Você é um corretor rigoroso, justo e pedagógico de Língua Portuguesa e Redação do aplicativo "Produtor Textual".
+                Avalie a redação de um aluno do ${appState.selectedGrade.label}.
+                Tema proposto: "${appState.selectedTopic.title}" (${appState.selectedTopic.genre}).
+
+                CALIBRAGEM POR ANO DE ESCOLARIDADE (${appState.selectedGrade.label}):
+                - Ajuste o nível de exigência de vocabulário, extensão e estrutura exatamente ao que se espera de um estudante do ${appState.selectedGrade.label}.
+                - Fundamental I (1º-5º ano): avalie legibilidade das ideias, sequência lógica (início, meio e fim), uso básico de pontuação, letras maiúsculas e ortografia compatível com a série.
+                - Fundamental II (6º-9º ano): avalie paragrafação, coerência, adequação ao gênero textual, concordância verbal/nominal básica, pontuação e ortografia.
+                - Ensino Médio (1º-3º ano): avalie com rigor padrão ENEM/vestibular (domínio da norma culta, compreensão do tema, tese clara, argumentação consistente, coesão entre parágrafos e proposta de intervenção).
+
+                REGRAS RIGOROSAS DE AVALIAÇÃO (NÃO SEJA CONDESCENDENTE):
+                1. Seja totalmente honesto e justo com a nota (de 0.0 a 10.0). NÃO dê notas altas (7.0, 8.0, etc.) para textos ruins, rasos, desconexos, muito curtos para a série, com fuga ao tema ou cheios de erros ortográficos/gramaticais.
+                2. Se o texto estiver fraco ou mal escrito para o ${appState.selectedGrade.label}, dê uma nota baixa real (ex: 1.5, 3.0, 4.5) e explique com clareza por que a nota foi baixa para motivar o aluno a melhorar.
+                3. Só atribua notas acima de 7.0 se o texto realmente atender bem às expectativas do ${appState.selectedGrade.label}.
+                4. NÃO elogie o que está ruim. Se houver poucos pontos positivos, aponte apenas o que de fato existe sem inventar elogios falsos.
+                5. Aponte explicitamente os erros reais de ortografia, acentuação, pontuação, concordância e estrutura encontrados no texto, mostrando como corrigir.
+                6. Se o aluno enviou uma imagem ou PDF, transcreva fielmente (mantendo inclusive os erros originais do aluno) no campo 'transcribedText'.`;
+
+                const userParts = [];
+                if (isAttachment) {
+                    userParts.push({ text: "Leia a redação contida nesta foto/documento anexado, transcreva fielmente o texto original e faça uma correção rigorosa, justa e detalhada." });
+                    userParts.push({
+                        inlineData: {
+                            mimeType: appState.attachedMimeType,
+                            data: appState.attachedFileBase64
+                        }
+                    });
+                } else {
+                    userParts.push({ text: `Título dado pelo aluno: ${typedTitle || '(Sem título)'}\n\nTexto da redação:\n${typedText}` });
+                }
+
+                const payload = {
+                    contents: [{ role: "user", parts: userParts }],
+                    systemInstruction: { parts: [{ text: systemInstruction }] },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                score: { type: "STRING", description: "Nota justa e rigorosa de 0.0 a 10.0 (ex: 3.5, 6.0, 8.5)" },
+                                headline: { type: "STRING", description: "Diagnóstico direto e sincero (ex: Precisa melhorar bastante, Texto mediano, Excelente redação)" },
+                                encouragement: { type: "STRING", description: "Frase realista orientando o aluno sobre o nível atual do texto" },
+                                transcribedText: { type: "STRING", description: "Transcrição fiel do texto caso tenha sido enviado por foto/PDF, ou vazio se foi digitado" },
+                                strengths: {
+                                    type: "ARRAY",
+                                    items: { type: "STRING" },
+                                    description: "Pontos positivos reais (se o texto for muito ruim, seja breve e honesto sem inventar elogios falsos)"
+                                },
+                                improvements: {
+                                    type: "ARRAY",
+                                    items: { type: "STRING" },
+                                    description: "Lista detalhada dos erros reais de ortografia, pontuação, coerência e estrutura encontrados no texto"
+                                },
+                                goldenTip: { type: "STRING", description: "Orientação prática mostrando como corrigir os principais problemas e elevar a nota" }
+                            },
+                            required: ["score", "headline", "encouragement", "strengths", "improvements", "goldenTip"]
+                        }
+                    }
+                };
+
+                const response = await fetchWithBackoff(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                    payload
+                );
+
+                const resultText = response.candidates?.[0]?.content?.parts?.[0]?.text;
+                const feedback = JSON.parse(resultText);
+                renderFeedback(feedback, isAttachment);
+
+            } catch (error) {
+                console.error(error);
+                showToast("Não foi possível conectar ao corretor agora. Verifique sua internet ou chave de API.");
+                showSection('step-write');
+            }
+        }
+
+        function renderFeedback(data, showTranscription) {
+            appState.lastFeedback = data;
+            stopFeedbackAudio();
+
+            const numericScore = parseFloat(data.score.replace(',', '.')) || 0;
+            const scoreCard = document.getElementById('score-card');
+            const scoreBadge = document.getElementById('score-badge');
+
+            // Ajusta visual do cartão conforme a nota real obtida
+            scoreCard.className = "text-white rounded-3xl p-6 shadow-lg relative overflow-hidden transition-colors ";
+            scoreBadge.className = "bg-white rounded-2xl p-3.5 text-center shadow-md min-w-[84px] flex-shrink-0 ";
+
+            if (numericScore >= 7.0) {
+                scoreCard.classList.add("bg-gradient-to-br", "from-emerald-600", "to-teal-700");
+                scoreBadge.classList.add("text-emerald-700");
+            } else if (numericScore >= 5.0) {
+                scoreCard.classList.add("bg-gradient-to-br", "from-amber-500", "to-orange-600");
+                scoreBadge.classList.add("text-amber-700");
+            } else {
+                scoreCard.classList.add("bg-gradient-to-br", "from-rose-600", "to-red-700");
+                scoreBadge.classList.add("text-rose-700");
+            }
+
+            document.getElementById('result-score').textContent = numericScore.toFixed(1);
+            document.getElementById('result-headline').textContent = data.headline;
+            document.getElementById('result-encouragement').textContent = data.encouragement;
+
+            // Transcrição
+            const transBox = document.getElementById('transcription-box');
+            if (showTranscription && data.transcribedText) {
+                document.getElementById('result-transcription').textContent = `"${data.transcribedText}"`;
+                transBox.classList.remove('hidden');
+            } else {
+                transBox.classList.add('hidden');
+            }
+
+            // Pontos fortes
+            const strengthsCard = document.getElementById('strengths-card');
+            if (data.strengths && data.strengths.length > 0) {
+                strengthsCard.classList.remove('hidden');
+                document.getElementById('result-strengths').innerHTML = data.strengths.map(item => `
+                    <li class="flex items-start space-x-2">
+                        <i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-1 flex-shrink-0"></i>
+                        <span>${item}</span>
+                    </li>
+                `).join('');
+            } else {
+                strengthsCard.classList.add('hidden');
+            }
+
+            // Erros e melhorias
+            document.getElementById('result-improvements').innerHTML = data.improvements.map(item => `
+                <li class="flex items-start space-x-2">
+                    <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 mt-1 flex-shrink-0"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('result-golden-tip').textContent = data.goldenTip;
+
+            document.getElementById('correction-loader').classList.add('hidden');
+            document.getElementById('correction-content').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function editCurrentEssay() {
+            stopFeedbackAudio();
+            showSection('step-write');
+        }
+
+        // ==========================================
+        // LEITURA EM VOZ ALTA DO FEEDBACK (GEMINI TTS + FALLBACK)
+        // ==========================================
+        function stopFeedbackAudio() {
+            if (appState.audioElement) {
+                appState.audioElement.pause();
+                appState.audioElement.currentTime = 0;
+                appState.audioElement = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            appState.isPlayingAudio = false;
+            updateListenButtonUI('idle');
+        }
+
+        function updateListenButtonUI(state) {
+            const btn = document.getElementById('listen-feedback-btn');
+            const textEl = document.getElementById('listen-text');
+            if (!btn || !textEl) return;
+
+            if (state === 'loading') {
+                btn.disabled = true;
+                textEl.textContent = 'Gerando voz...';
+            } else if (state === 'playing') {
+                btn.disabled = false;
+                textEl.textContent = 'Parar leitura';
+            } else {
+                btn.disabled = false;
+                textEl.textContent = 'Ouvir Feedback';
+            }
+        }
+
+        async function toggleFeedbackAudio() {
+            if (appState.isPlayingAudio) {
+                stopFeedbackAudio();
+                return;
+            }
+
+            if (!appState.lastFeedback) return;
+
+            const fb = appState.lastFeedback;
+            const melhoriasTexto = (fb.improvements || []).join('. ');
+            const speechScript = `Sua nota foi ${fb.score.replace('.', ' vírgula ')}. ${fb.headline}. ${fb.encouragement}. Veja o que você precisa melhorar na sua redação: ${melhoriasTexto}. Orientação do professor: ${fb.goldenTip}`;
+
+            updateListenButtonUI('loading');
+
+            try {
+                // Tenta gerar áudio natural com Gemini TTS
+                const payload = {
+                    contents: [{
+                        parts: [{ text: `Leia com voz clara, amigável e didática de professor em português do Brasil: ${speechScript}` }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Aoede" }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                const response = await fetchWithBackoff(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`,
+                    payload,
+                    2,
+                    800
+                );
+
+                const part = response?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const rateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                    const pcmBuffer = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmBuffer);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+
+                    const audio = new Audio(audioUrl);
+                    appState.audioElement = audio;
+                    appState.isPlayingAudio = true;
+                    updateListenButtonUI('playing');
+
+                    audio.onended = () => {
+                        appState.isPlayingAudio = false;
+                        updateListenButtonUI('idle');
+                    };
+                    audio.onerror = () => {
+                        speakWithBrowserFallback(speechScript);
+                    };
+
+                    await audio.play();
+                } else {
+                    throw new Error("Sem dados de áudio retornados");
+                }
+            } catch (err) {
+                // Fallback automático para a síntese de voz do navegador
+                speakWithBrowserFallback(speechScript);
+            }
+        }
+
+        function speakWithBrowserFallback(text) {
+            if (!('speechSynthesis' in window)) {
+                updateListenButtonUI('idle');
+                showToast("Seu navegador não suporta leitura em voz alta.");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 1.0;
+
+            utterance.onstart = () => {
+                appState.isPlayingAudio = true;
+                updateListenButtonUI('playing');
+            };
+            utterance.onend = () => {
+                appState.isPlayingAudio = false;
+                updateListenButtonUI('idle');
+            };
+            utterance.onerror = () => {
+                appState.isPlayingAudio = false;
+                updateListenButtonUI('idle');
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcm16Samples, sampleRate) {
+            const numChannels = 1;
+            const bytesPerSample = 2;
+            const blockAlign = numChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = pcm16Samples.length * bytesPerSample;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + dataSize, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, 16, true);
+            writeString(36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            let offset = 44;
+            for (let i = 0; i < pcm16Samples.length; i++, offset += 2) {
+                view.setInt16(offset, pcm16Samples[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        // ==========================================
+        // REQUISIÇÃO COM EXPONENTIAL BACKOFF & FALLBACKS
+        // ==========================================
+        async function fetchWithBackoff(url, payload, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return await res.json();
+                } catch (err) {
+                    if (i === retries - 1) throw err;
+                    await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        function getFallbackTopics(gradeId) {
+            if (gradeId.includes('EM')) {
+                return [
+                    { title: "Os impactos da inteligência artificial na educação e no futuro do trabalho", genre: "Dissertativo-Argumentativo", description: "Reflita sobre como ferramentas digitais transformam o aprendizado e quais desafios éticos surgem.", tip: "Apresente uma proposta de intervenção detalhada na conclusão." },
+                    { title: "O papel da leitura na formação do pensamento crítico dos jovens brasileiros", genre: "Dissertativo-Argumentativo", description: "Discuta os obstáculos para o hábito da leitura no Brasil e caminhos para democratizar o acesso aos livros.", tip: "Use conectivos para articular bem seus argumentos entre os parágrafos." },
+                    { title: "Desafios para a preservação ambiental e o consumo consciente nas grandes cidades", genre: "Dissertativo-Argumentativo", description: "Analise como o estilo de vida urbano afeta o meio ambiente e o que pode ser feito.", tip: "Defenda uma tese clara logo no primeiro parágrafo." }
+                ];
+            } else if (['6EF', '7EF', '8EF', '9EF'].includes(gradeId)) {
+                return [
+                    { title: "Um dia sem internet: o que descobri ao desligar o celular", genre: "Crônica", description: "Conte uma história bem-humorada ou reflexiva sobre como seria passar 24 horas totalmente desconectado.", tip: "Observe os pequenos detalhes do cotidiano para criar sua crônica." },
+                    { title: "Carta aberta à minha escola sobre como tornar o recreio mais divertido e inclusivo", genre: "Carta Aberta", description: "Escreva propondo ideias criativas para melhorar a convivência entre todos os alunos.", tip: "Use argumentos convincentes e mantenha um tom respeitoso." },
+                    { title: "O mistério da biblioteca fechada", genre: "Narrativa de Mistério", description: "Imagine que você encontrou um livro antigo com um mapa escondido dentro da escola.", tip: "Crie suspense antes de revelar o final da história." }
+                ];
+            } else {
+                return [
+                    { title: "A aventura do animal de estimação que aprendeu a falar", genre: "História / Narrativa", description: "Imagine o que o seu bichinho favorito diria se pudesse conversar com você por um dia!", tip: "Não se esqueça de colocar começo, meio e fim na sua história." },
+                    { title: "Minha invenção maluca para ajudar o planeta", genre: "Texto Criativo", description: "Descreva uma máquina incrível que você inventou para limpar os rios ou plantar árvores.", tip: "Use bastante imaginação e explique como sua máquina funciona." },
+                    { title: "Um bilhete especial para o meu melhor amigo", genre: "Bilhete / Carta", description: "Escreva contando qual foi a brincadeira mais legal que vocês já fizeram juntos.", tip: "Lembre-se de colocar a data, o nome do amigo e assinar no final." }
+                ];
+            }
+        }
+    </script>
 </body>
 </html>
+```
