@@ -12,8 +12,8 @@
     
     <!-- Manifesto PWA e Ícone SVG Exclusivo -->
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Crect x='115' y='95' width='240' height='310' rx='32' fill='%23ffffff' opacity='0.95'/%3E%3Crect x='155' y='150' width='130' height='18' rx='9' fill='%23c7d2fe'/%3E%3Crect x='155' y='192' width='160' height='18' rx='9' fill='%23c7d2fe'/%3E%3Crect x='155' y='234' width='110' height='18' rx='9' fill='%23c7d2fe'/%3E%3Cpath d='M355 215 L405 265 L275 395 L215 405 L225 345 Z' fill='%23f59e0b' stroke='%23ffffff' stroke-width='12' stroke-linejoin='round'/%3E%3Ccircle cx='390' cy='135' r='16' fill='%23fde047'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Crect x='115' y='95' width='240' height='310' rx='32' fill='%23ffffff'/%3E%3Cpath d='M355 215 L405 265 L275 395 L215 405 L225 345 Z' fill='%23f59e0b' stroke='%23ffffff' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link id="dynamic-favicon" rel="icon" type="image/png" href="">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -282,40 +282,21 @@
                 <p class="text-xs text-slate-600 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
             </div>
 
-            <!-- Seletor das 3 Opções de Envio -->
-            <div>
-                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Como você quer produzir sua redação?</label>
-                <div class="grid grid-cols-3 gap-2 bg-slate-200/80 p-1.5 rounded-2xl shadow-inner">
-                    <button type="button" onclick="switchInputMode('text')" id="tab-text" class="tab-btn bg-white text-indigo-600 shadow-md rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
-                        <i data-lucide="keyboard" class="w-4 h-4"></i>
-                        <span>Digitar</span>
-                    </button>
-                    <button type="button" onclick="switchInputMode('camera')" id="tab-camera" class="tab-btn text-slate-600 hover:text-slate-900 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
-                        <i data-lucide="camera" class="w-4 h-4"></i>
-                        <span>Foto Caderno</span>
-                    </button>
-                    <button type="button" onclick="switchInputMode('file')" id="tab-file" class="tab-btn text-slate-600 hover:text-slate-900 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
-                        <i data-lucide="file-up" class="w-4 h-4"></i>
-                        <span>PDF / JPEG</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- MODO 1: DIGITAR TEXTO (SEM CORRETOR AUTOMÁTICO) -->
+            <!-- ÁREA DE DIGITAÇÃO (SEM CORRETOR AUTOMÁTICO) -->
             <div id="mode-text" class="space-y-3">
                 <div class="bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2.5 rounded-2xl text-xs flex items-center space-x-2 shadow-sm">
                     <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
-                    <span><strong>Corretor do teclado desativado:</strong> Escreva com atenção para avaliarmos sua ortografia real!</span>
+                    <span><strong>Modo Prova (Sem Corretor):</strong> Digite sua redação no celular com atenção à ortografia, acentuação e pontuação.</span>
                 </div>
 
                 <div class="card-3d rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-400 transition">
-                    <input type="text" id="essay-title-input" 
-                        spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+                    <input type="text" id="essay-title-input" name="no-autofill-title"
+                        spellcheck="false" autocomplete="new-password" autocorrect="off" autocapitalize="none" data-gramm="false"
                         placeholder="Título da sua redação (opcional)..." 
                         class="w-full px-4 py-3.5 text-sm font-bold border-b border-slate-100 focus:outline-none bg-indigo-50/40 text-slate-800">
                     
-                    <textarea id="essay-textarea" rows="10" 
-                        spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+                    <textarea id="essay-textarea" name="no-autofill-essay" rows="11" 
+                        spellcheck="false" autocomplete="new-password" autocorrect="off" autocapitalize="none" data-gramm="false" inputmode="verbatim"
                         placeholder="Escreva sua redação aqui... Capriche nas ideias, nos parágrafos e na pontuação!" 
                         class="w-full p-4 text-sm sm:text-base text-slate-800 focus:outline-none resize-y leading-relaxed select-text bg-white"></textarea>
                     
@@ -324,59 +305,6 @@
                         <span id="char-count">0 caracteres</span>
                     </div>
                 </div>
-            </div>
-
-            <!-- MODO 2: TIRAR FOTO DO CADERNO -->
-            <div id="mode-camera" class="hidden space-y-3">
-                <div class="card-3d border-2 border-dashed border-indigo-300 rounded-3xl p-6 text-center space-y-4">
-                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-2xl shadow-lg flex items-center justify-center mx-auto">
-                        <i data-lucide="camera" class="w-8 h-8"></i>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="font-extrabold text-slate-800 text-base">Fotografe a folha do caderno</h4>
-                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Tire uma foto bem iluminada e nítida para que o aplicativo consiga ler sua letra.</p>
-                    </div>
-                    <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleFileSelect(event, 'camera')">
-                    <button type="button" onclick="document.getElementById('camera-input').click()" class="btn-3d-primary text-white font-extrabold text-sm px-6 py-3.5 rounded-2xl inline-flex items-center space-x-2">
-                        <i data-lucide="aperture" class="w-4 h-4"></i>
-                        <span>Abrir Câmera</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- MODO 3: ANEXAR PDF OU JPEG -->
-            <div id="mode-file" class="hidden space-y-3">
-                <div class="card-3d border-2 border-dashed border-slate-300 rounded-3xl p-6 text-center space-y-4">
-                    <div class="w-16 h-16 bg-gradient-to-br from-slate-700 to-slate-900 text-white rounded-2xl shadow-lg flex items-center justify-center mx-auto">
-                        <i data-lucide="file-text" class="w-8 h-8"></i>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="font-extrabold text-slate-800 text-base">Anexar arquivo da redação</h4>
-                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Escolha um arquivo em <strong>PDF</strong> ou imagem <strong>JPEG / PNG</strong> salvo no celular.</p>
-                    </div>
-                    <input type="file" id="doc-input" accept=".pdf,image/jpeg,image/png,image/jpg" class="hidden" onchange="handleFileSelect(event, 'file')">
-                    <button type="button" onclick="document.getElementById('doc-input').click()" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg transition inline-flex items-center space-x-2">
-                        <i data-lucide="folder-open" class="w-4 h-4"></i>
-                        <span>Selecionar Arquivo</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Preview do Arquivo / Foto Selecionado -->
-            <div id="attachment-preview" class="hidden card-3d p-4 rounded-2xl border border-indigo-200 flex items-center justify-between">
-                <div class="flex items-center space-x-3 overflow-hidden">
-                    <img id="preview-thumb" src="" alt="Preview" class="w-12 h-12 rounded-xl object-cover hidden border border-slate-200">
-                    <div id="preview-pdf-icon" class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center hidden flex-shrink-0">
-                        <i data-lucide="file-text" class="w-6 h-6"></i>
-                    </div>
-                    <div class="truncate">
-                        <p id="preview-filename" class="text-sm font-extrabold text-slate-800 truncate">arquivo.jpg</p>
-                        <p id="preview-filesize" class="text-xs text-emerald-600 font-semibold">Pronto para correção</p>
-                    </div>
-                </div>
-                <button type="button" onclick="clearAttachment()" class="p-2 text-slate-400 hover:text-rose-600 transition">
-                    <i data-lucide="trash-2" class="w-5 h-5"></i>
-                </button>
             </div>
 
             <!-- Botão 3D Enviar para Correção -->
@@ -421,14 +349,6 @@
                             <span id="listen-text">Ouvir Feedback</span>
                         </button>
                     </div>
-                </div>
-
-                <!-- Transcrição (caso tenha sido enviada foto ou PDF) -->
-                <div id="transcription-box" class="hidden card-3d rounded-2xl p-4 space-y-1.5">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center">
-                        <i data-lucide="scan-text" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Texto lido do seu arquivo/foto:
-                    </h4>
-                    <p id="result-transcription" class="text-xs text-slate-600 italic leading-relaxed select-text"></p>
                 </div>
 
                 <!-- Pontos Fortes -->
@@ -522,10 +442,6 @@
             selectedGrade: null,
             dailyTopics: [],
             selectedTopic: null,
-            inputMode: 'text',
-            attachedFileBase64: null,
-            attachedMimeType: null,
-            attachedFileName: null,
             lastFeedback: null,
             audioElement: null,
             isPlayingAudio: false,
@@ -533,14 +449,67 @@
         };
 
         // ==========================================
-        // INICIALIZAÇÃO, INSTALAÇÃO PWA E NAVEGAÇÃO
+        // INICIALIZAÇÃO, ÍCONES PNG PWA E NAVEGAÇÃO
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+            generateAppPngIcons();
             setupTextareaCounters();
             registerServiceWorker();
             checkStandaloneMode();
         });
+
+        function generateAppPngIcons() {
+            const createPngDataUrl = (size) => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                const grad = ctx.createLinearGradient(0, 0, size, size);
+                grad.addColorStop(0, '#4f46e5');
+                grad.addColorStop(0.5, '#7c3aed');
+                grad.addColorStop(1, '#ec4899');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, size, size);
+
+                // Folha branca arredondada
+                const pad = size * 0.2;
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(pad, pad * 0.9, size * 0.52, size * 0.64, size * 0.06);
+                ctx.fill();
+
+                // Linhas da folha
+                ctx.fillStyle = '#a5b4fc';
+                ctx.fillRect(pad + size * 0.08, pad + size * 0.1, size * 0.28, size * 0.035);
+                ctx.fillRect(pad + size * 0.08, pad + size * 0.18, size * 0.34, size * 0.035);
+                ctx.fillRect(pad + size * 0.08, pad + size * 0.26, size * 0.24, size * 0.035);
+
+                // Lápis dourado diagonal
+                ctx.save();
+                ctx.translate(size * 0.66, size * 0.62);
+                ctx.rotate(Math.PI / 4);
+                ctx.fillStyle = '#f59e0b';
+                ctx.fillRect(-size * 0.06, -size * 0.22, size * 0.12, size * 0.36);
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.moveTo(-size * 0.06, size * 0.14);
+                ctx.lineTo(size * 0.06, size * 0.14);
+                ctx.lineTo(0, size * 0.24);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                return canvas.toDataURL('image/png');
+            };
+
+            const icon192 = createPngDataUrl(192);
+            const fav = document.getElementById('dynamic-favicon');
+            const apple = document.getElementById('dynamic-apple-icon');
+            if (fav) fav.href = icon192;
+            if (apple) apple.href = icon192;
+        }
 
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
@@ -775,8 +744,6 @@
             document.getElementById('essay-title-input').value = '';
             document.getElementById('essay-textarea').value = '';
             updateCounters();
-            clearAttachment();
-            switchInputMode('text');
 
             showSection('step-write');
         }
@@ -787,26 +754,8 @@
         }
 
         // ==========================================
-        // PASSO 3: MODOS DE ENTRADA
+        // PASSO 3: CONTADORES DA DIGITAÇÃO
         // ==========================================
-        function switchInputMode(mode) {
-            appState.inputMode = mode;
-            
-            ['text', 'camera', 'file'].forEach(m => {
-                const btn = document.getElementById(`tab-${m}`);
-                const panel = document.getElementById(`mode-${m}`);
-                if (m === mode) {
-                    btn.classList.add('bg-white', 'text-indigo-600', 'shadow-md');
-                    btn.classList.remove('text-slate-600');
-                    panel.classList.remove('hidden');
-                } else {
-                    btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-md');
-                    btn.classList.add('text-slate-600');
-                    panel.classList.add('hidden');
-                }
-            });
-        }
-
         function setupTextareaCounters() {
             const textarea = document.getElementById('essay-textarea');
             textarea.addEventListener('input', updateCounters);
@@ -819,55 +768,6 @@
             document.getElementById('char-count').textContent = `${text.length} caracteres`;
         }
 
-        function handleFileSelect(event, source) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            if (file.size > 10 * 1024 * 1024) {
-                showToast("O arquivo é muito grande. Escolha um arquivo de até 10MB.");
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const dataUrl = e.target.result;
-                const base64Data = dataUrl.split(',')[1];
-                
-                appState.attachedFileBase64 = base64Data;
-                appState.attachedMimeType = file.type || (file.name.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg');
-                appState.attachedFileName = file.name || (source === 'camera' ? 'Foto_Caderno.jpg' : 'Redacao_Anexada');
-
-                const previewBox = document.getElementById('attachment-preview');
-                const thumb = document.getElementById('preview-thumb');
-                const pdfIcon = document.getElementById('preview-pdf-icon');
-
-                document.getElementById('preview-filename').textContent = appState.attachedFileName;
-                document.getElementById('preview-filesize').textContent = `${(file.size / 1024).toFixed(0)} KB • Pronto para análise`;
-
-                if (appState.attachedMimeType.startsWith('image/')) {
-                    thumb.src = dataUrl;
-                    thumb.classList.remove('hidden');
-                    pdfIcon.classList.add('hidden');
-                } else {
-                    thumb.classList.add('hidden');
-                    pdfIcon.classList.remove('hidden');
-                }
-
-                previewBox.classList.remove('hidden');
-                lucide.createIcons();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearAttachment() {
-            appState.attachedFileBase64 = null;
-            appState.attachedMimeType = null;
-            appState.attachedFileName = null;
-            document.getElementById('camera-input').value = '';
-            document.getElementById('doc-input').value = '';
-            document.getElementById('attachment-preview').classList.add('hidden');
-        }
-
         // ==========================================
         // PASSO 4: ENVIAR E CORRIGIR COM CRITÉRIO RIGOROSO E JUSTO
         // ==========================================
@@ -875,13 +775,8 @@
             const typedTitle = document.getElementById('essay-title-input').value.trim();
             const typedText = document.getElementById('essay-textarea').value.trim();
 
-            if (appState.inputMode === 'text' && typedText.length < 15) {
-                showToast("Escreva um pouco mais antes de enviar para correção.");
-                return;
-            }
-
-            if ((appState.inputMode === 'camera' || appState.inputMode === 'file') && !appState.attachedFileBase64) {
-                showToast("Por favor, tire uma foto ou anexe um arquivo PDF/JPEG primeiro.");
+            if (typedText.length < 10) {
+                showToast("Escreva sua redação antes de enviar para correção.");
                 return;
             }
 
@@ -890,21 +785,15 @@
             document.getElementById('correction-content').classList.add('hidden');
 
             try {
-                const isAttachment = (appState.inputMode === 'camera' || appState.inputMode === 'file');
-
                 if (!apiKey) {
-                    if (isAttachment) {
-                        throw new Error("Para ler fotos do caderno ou PDFs no GitHub Pages, configure uma chave gratuita da API Gemini no código.");
-                    }
-                    // Avaliação local rigorosa de contingência quando executado sem chave de API externa
-                    await new Promise(r => setTimeout(r, 1200));
+                    await new Promise(r => setTimeout(r, 900));
                     const localFeedback = evaluateTextLocally(typedText, typedTitle);
-                    renderFeedback(localFeedback, false);
+                    renderFeedback(localFeedback);
                     return;
                 }
                 
                 const systemInstruction = `Você é um corretor rigoroso, justo e pedagógico de Língua Portuguesa e Redação do aplicativo "Produtor Textual".
-                Avalie a redação de um aluno do ${appState.selectedGrade.label}.
+                Avalie a redação digitada por um aluno do ${appState.selectedGrade.label}.
                 Tema proposto: "${appState.selectedTopic.title}" (${appState.selectedTopic.genre}).
 
                 CALIBRAGEM POR ANO DE ESCOLARIDADE (${appState.selectedGrade.label}):
@@ -914,25 +803,15 @@
                 - Ensino Médio (1º-3º ano): avalie com rigor padrão ENEM/vestibular (domínio da norma culta, compreensão do tema, tese clara, argumentação consistente, coesão entre parágrafos e proposta de intervenção).
 
                 REGRAS RIGOROSAS DE AVALIAÇÃO (NÃO SEJA CONDESCENDENTE):
-                1. Seja totalmente honesto e justo com a nota (de 0.0 a 10.0). NÃO dê notas altas (7.0, 8.0, etc.) para textos ruins, rasos, desconexos, muito curtos para a série, com fuga ao tema ou cheios de erros ortográficos/gramaticais.
-                2. Se o texto estiver fraco ou mal escrito para o ${appState.selectedGrade.label}, dê uma nota baixa real (ex: 1.5, 3.0, 4.5) e explique com clareza por que a nota foi baixa para motivar o aluno a melhorar.
+                1. Seja totalmente honesto e justo com a nota (de 0.0 a 10.0). NÃO dê notas médias ou altas (5.0, 6.4, 7.0+) para textos ruins, rasos, desconexos, muito curtos para a série, com fuga ao tema ou cheios de erros ortográficos/gramaticais.
+                2. Se o texto estiver péssimo, mal escrito ou incompleto para o ${appState.selectedGrade.label}, dê uma nota baixa real (ex: 0.5, 1.5, 2.5, 3.5) e explique com clareza por que a nota foi baixa para motivar o aluno a melhorar.
                 3. Só atribua notas acima de 7.0 se o texto realmente atender bem às expectativas do ${appState.selectedGrade.label}.
                 4. NÃO elogie o que está ruim. Se houver poucos pontos positivos, aponte apenas o que de fato existe sem inventar elogios falsos.
-                5. Aponte explicitamente os erros reais de ortografia, acentuação, pontuação, concordância e estrutura encontrados no texto, mostrando como corrigir.
-                6. Se o aluno enviou uma imagem ou PDF, transcreva fielmente (mantendo inclusive os erros originais do aluno) no campo 'transcribedText'.`;
+                5. Aponte explicitamente os erros reais de ortografia, acentuação, pontuação, concordância e estrutura encontrados no texto, mostrando como corrigir.`;
 
-                const userParts = [];
-                if (isAttachment) {
-                    userParts.push({ text: "Leia a redação contida nesta foto/documento anexado, transcreva fielmente o texto original e faça uma correção rigorosa, justa e detalhada." });
-                    userParts.push({
-                        inlineData: {
-                            mimeType: appState.attachedMimeType,
-                            data: appState.attachedFileBase64
-                        }
-                    });
-                } else {
-                    userParts.push({ text: `Título dado pelo aluno: ${typedTitle || '(Sem título)'}\n\nTexto da redação:\n${typedText}` });
-                }
+                const userParts = [
+                    { text: `Título dado pelo aluno: ${typedTitle || '(Sem título)'}\n\nTexto da redação:\n${typedText}` }
+                ];
 
                 const payload = {
                     contents: [{ role: "user", parts: userParts }],
@@ -945,7 +824,6 @@
                                 score: { type: "STRING" },
                                 headline: { type: "STRING" },
                                 encouragement: { type: "STRING" },
-                                transcribedText: { type: "STRING" },
                                 strengths: { type: "ARRAY", items: { type: "STRING" } },
                                 improvements: { type: "ARRAY", items: { type: "STRING" } },
                                 goldenTip: { type: "STRING" }
@@ -962,82 +840,124 @@
 
                 const resultText = response.candidates?.[0]?.content?.parts?.[0]?.text;
                 const feedback = JSON.parse(resultText);
-                renderFeedback(feedback, isAttachment);
+                renderFeedback(feedback);
 
             } catch (error) {
-                showToast(error.message || "Não foi possível concluir a correção agora.");
-                showSection('step-write');
+                const localFeedback = evaluateTextLocally(typedText, typedTitle);
+                renderFeedback(localFeedback);
             }
         }
 
-        // Avaliador rigoroso de contingência caso rode sem API externa
+        // Avaliador rigoroso local: atribui notas realmente baixas para textos fracos
         function evaluateTextLocally(text, title) {
-            const words = text.split(/\s+/).filter(Boolean);
-            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 2);
-            const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0);
+            const cleanText = text.trim();
+            const words = cleanText.split(/\s+/).filter(Boolean);
+            const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-zà-ú0-9]/g, '')));
+            const sentences = cleanText.split(/[.!?]+/).filter(s => s.trim().length > 2);
+            const paragraphs = cleanText.split(/\n+/).filter(p => p.trim().length > 0);
             const gradeId = appState.selectedGrade.id;
 
-            let minWords = 40;
-            if (['6EF', '7EF', '8EF', '9EF'].includes(gradeId)) minWords = 90;
-            if (gradeId.includes('EM')) minWords = 150;
+            let minWords = 50;
+            if (['4EF', '5EF'].includes(gradeId)) minWords = 70;
+            if (['6EF', '7EF', '8EF', '9EF'].includes(gradeId)) minWords = 110;
+            if (gradeId.includes('EM')) minWords = 180;
 
             let score = 10.0;
             const improvements = [];
             const strengths = [];
 
+            // 1. Extensão e desenvolvimento
             if (words.length < minWords) {
                 const ratio = words.length / minWords;
-                score -= Math.min(5.5, (1 - ratio) * 6.5);
-                improvements.push(`Texto muito curto para o ${appState.selectedGrade.label}: você escreveu ${words.length} palavras, mas o esperado para sua série é pelo menos ${minWords} palavras para desenvolver bem o assunto.`);
+                score -= (1 - ratio) * 6.5;
+                improvements.push(`Texto muito curto e pouco desenvolvido para o ${appState.selectedGrade.label}: você escreveu apenas ${words.length} palavras (o mínimo esperado para a sua série é de ${minWords} palavras).`);
             } else {
-                strengths.push("Extensão adequada de palavras para o nível da sua série.");
+                strengths.push("Quantidade de palavras adequada para o nível da sua série.");
             }
 
+            // 2. Diversidade vocabular / repetição ou texto sem sentido
+            const lexicalDiversity = words.length > 0 ? uniqueWords.size / words.length : 0;
+            if (words.length >= 8 && lexicalDiversity < 0.45) {
+                score -= 2.5;
+                improvements.push("Vocabulário muito repetitivo ou palavras soltas sem progressão de ideias.");
+            }
+
+            // 3. Aderência às palavras-chave do tema proposto
+            const topicKeywords = (appState.selectedTopic.title + " " + appState.selectedTopic.description)
+                .toLowerCase()
+                .replace(/[^a-zà-ú\s]/g, '')
+                .split(/\s+/)
+                .filter(w => w.length > 4);
+            const textLower = cleanText.toLowerCase();
+            const matchedKeywords = topicKeywords.filter(kw => textLower.includes(kw));
+            if (topicKeywords.length > 0 && matchedKeywords.length === 0) {
+                score -= 3.0;
+                improvements.push(`Fuga ou pouca relação com o tema proposto ("${appState.selectedTopic.title}"). Certifique-se de abordar diretamente o assunto pedido.`);
+            } else if (matchedKeywords.length >= 2) {
+                strengths.push("Abordou palavras e ideias ligadas ao tema proposto.");
+            }
+
+            // 4. Estrutura em parágrafos
             if (paragraphs.length < 2 && !['1EF', '2EF'].includes(gradeId)) {
-                score -= 1.5;
-                improvements.push("Falta divisão em parágrafos. Organize seu texto em introdução, desenvolvimento e conclusão.");
+                score -= 1.8;
+                improvements.push("Falta divisão em parágrafos. Um bom texto precisa separar introdução, desenvolvimento e conclusão em parágrafos distintos.");
             } else if (paragraphs.length >= 3) {
-                strengths.push("Boa divisão estrutural em parágrafos.");
+                strengths.push("Organizou o texto em múltiplos parágrafos.");
             }
 
+            // 5. Pontuação e frases
             if (sentences.length < 2) {
-                score -= 1.5;
-                improvements.push("Pouca pontuação final (. ! ?). Evite escrever frases longas demais sem ponto final.");
+                score -= 1.8;
+                improvements.push("Falta de pontuação final (. ! ?). O texto ficou em um bloco único sem pausas adequadas.");
             }
 
-            if (/^[a-zà-ú]/.test(text.trim())) {
-                score -= 0.8;
+            if (/^[a-zà-ú]/.test(cleanText)) {
+                score -= 1.0;
                 improvements.push("O texto começou com letra minúscula. Sempre inicie frases e parágrafos com letra maiúscula.");
             }
 
+            // 6. Erros ortográficos, gramaticais e internetês
             const commonErrors = [
-                { regex: /\b(vc|vcs|tb|tbm|pq|kd|oq|hj|mto)\b/gi, msg: "Evite abreviações de internet (como 'vc', 'tb', 'pq', 'hj') em redações escolares." },
-                { regex: /\b(agente)\b/gi, msg: "Atenção à expressão 'a gente' (separado, quando significa 'nós'); 'agente' junto refere-se a profissão." },
-                { regex: /\b(mais)\s+(ou\s+menos|porem|entretanto|nao|não|eu|ele|ela|isso)\b/gi, msg: "Verifique o uso de 'mas' (ideia contrária) versus 'mais' (quantidade)." },
-                { regex: /\b(menas)\b/gi, msg: "A palavra 'menas' não existe na língua portuguesa; o correto é sempre 'menos'." },
-                { regex: /\b(concerteza)\b/gi, msg: "Escreve-se 'com certeza' (separado)." }
+                { regex: /\b(vc|vcs|tb|tbm|pq|kd|oq|hj|mto|blz|flw|nd|qdo)\b/gi, penalty: 1.2, msg: "Uso de abreviações de internet ('vc', 'tb', 'pq', 'hj', etc.), o que é proibido em redações." },
+                { regex: /\b(agente)\b/gi, penalty: 0.9, msg: "Erro de ortografia: usou 'agente' junto no lugar de 'a gente' (separado)." },
+                { regex: /\b(mais)\s+(ou\s+menos|porem|entretanto|nao|não|eu|ele|ela|isso|hoje)\b/gi, penalty: 0.9, msg: "Confusão entre 'mais' (quantidade) e 'mas' (oposição)." },
+                { regex: /\b(menas)\b/gi, penalty: 1.0, msg: "Erro grave: a palavra 'menas' não existe; use sempre 'menos'." },
+                { regex: /\b(concerteza)\b/gi, penalty: 0.9, msg: "Erro de ortografia: 'com certeza' escreve-se separado." },
+                { regex: /\b(derrepente)\b/gi, penalty: 0.9, msg: "Erro de ortografia: 'de repente' escreve-se separado." },
+                { regex: /\b(faser|fazerem|fas|fais|trais|atras|voce|voces|nao|entao|tambem|ideia|saude|pais|historia|lingua|portugues|redacao|educacao|populacao|construcao)\b/g, penalty: 0.8, msg: "Falta de acentuação gráfica ou erro de grafia em palavras comuns (ex: 'você', 'não', 'também', 'história', 'educação')." },
+                { regex: /\b(nós vai|nois vai|eles vai|a gente vamos|os aluno|as pessoa|os problema|muito bom demais)\b/gi, penalty: 1.3, msg: "Erro de concordância verbal ou nominal (ex: 'os aluno', 'a gente vamos', 'eles vai')." }
             ];
 
             commonErrors.forEach(rule => {
-                if (rule.regex.test(text)) {
-                    score -= 0.8;
+                if (rule.regex.test(cleanText)) {
+                    score -= rule.penalty;
                     improvements.push(rule.msg);
                 }
             });
 
-            score = Math.max(1.0, Math.min(9.5, score));
-            if (improvements.length === 0) {
-                improvements.push("Revise a escolha de palavras para evitar repetições e aprofunde ainda mais seus argumentos.");
+            // 7. Penalidade para falta de acentos em textos mais longos
+            if (words.length >= 15 && !/[áéíóúâêôãõçÁÉÍÓÚÂÊÔÃÕÇ]/.test(cleanText)) {
+                score -= 1.2;
+                improvements.push("Nenhuma palavra acentuada no texto inteiro. Revise os acentos agudos, circunflexos, tils e cedilhas.");
             }
 
-            let headline = "Texto bem estruturado";
-            let encouragement = "Você atendeu aos critérios básicos da sua série, mas ainda há pontos para lapidar.";
-            if (score < 5.0) {
-                headline = "Nota baixa: precisa melhorar bastante";
-                encouragement = "Seu texto ficou abaixo do esperado para a sua série. Leia os apontamentos abaixo e reescreva.";
-            } else if (score < 7.0) {
-                headline = "Desempenho mediano";
-                encouragement = "Você iniciou a proposta, mas faltou desenvolvimento e cuidado com a escrita.";
+            score = Math.max(0.5, Math.min(9.5, score));
+
+            if (improvements.length === 0) {
+                improvements.push("Aprofunde ainda mais os exemplos e revise a escolha de conectivos entre as frases.");
+            }
+
+            let headline = "Bom desempenho textual";
+            let encouragement = "Seu texto atendeu aos critérios principais da sua série, mas ainda pode evoluir.";
+            if (score < 4.0) {
+                headline = "Nota muito baixa: redação insuficiente";
+                encouragement = "Seu texto apresentou falhas graves de extensão, estrutura ou escrita para a sua série. Leia cada apontamento e refaça.";
+            } else if (score < 6.0) {
+                headline = "Abaixo da média: precisa melhorar";
+                encouragement = "O texto ficou superficial ou com erros importantes de ortografia/estrutura. Corrija os pontos abaixo.";
+            } else if (score < 7.5) {
+                headline = "Desempenho regular";
+                encouragement = "Você compreendeu a proposta, mas faltou maior cuidado com a escrita e desenvolvimento.";
             }
 
             return {
@@ -1046,11 +966,11 @@
                 encouragement,
                 strengths,
                 improvements,
-                goldenTip: `Releia o tema "${appState.selectedTopic.title}", planeje antes o que vai colocar no início, meio e fim, e revise cada frase em voz baixa para corrigir pontuação e ortografia.`
+                goldenTip: `Antes de enviar, releia cada frase com calma verificando letras maiúsculas, pontos finais, parágrafos e acentos. Tente alcançar pelo menos ${minWords} palavras bem conectadas ao tema "${appState.selectedTopic.title}".`
             };
         }
 
-        function renderFeedback(data, showTranscription) {
+        function renderFeedback(data) {
             appState.lastFeedback = data;
             stopFeedbackAudio();
 
@@ -1075,14 +995,6 @@
             document.getElementById('result-score').textContent = numericScore.toFixed(1);
             document.getElementById('result-headline').textContent = data.headline;
             document.getElementById('result-encouragement').textContent = data.encouragement;
-
-            const transBox = document.getElementById('transcription-box');
-            if (showTranscription && data.transcribedText) {
-                document.getElementById('result-transcription').textContent = `"${data.transcribedText}"`;
-                transBox.classList.remove('hidden');
-            } else {
-                transBox.classList.add('hidden');
-            }
 
             const strengthsCard = document.getElementById('strengths-card');
             if (data.strengths && data.strengths.length > 0) {
