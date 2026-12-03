@@ -1,12 +1,11 @@
 ```javascript
-const CACHE_NAME = 'produtor-textual-v3';
+const CACHE_NAME = 'produtor-textual-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json'
 ];
 
-// Instalação do Service Worker e armazenamento em cache inicial
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -16,7 +15,6 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// Ativação e limpeza de caches antigos
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
@@ -30,7 +28,6 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Estratégia Network-First com fallback para Cache
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
