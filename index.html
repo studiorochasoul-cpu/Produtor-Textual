@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Produtor Textual">
     <title>Produtor Textual - Treino e Avaliação de Redação</title>
     
-    <!-- Manifesto PWA e Ícone SVG Exclusivo -->
+    <!-- Manifesto PWA e Ícones -->
     <link rel="manifest" href="manifest.json">
     <link id="dynamic-favicon" rel="icon" type="image/png" href="">
     <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
@@ -18,7 +18,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Ícones Lucide -->
@@ -41,7 +41,7 @@
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
         }
         .card-3d:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             box-shadow: 0 20px 35px -10px rgba(79, 70, 229, 0.22), 
                         0 8px 15px -3px rgba(15, 23, 42, 0.06),
                         inset 0 2px 0 rgba(255, 255, 255, 1);
@@ -106,7 +106,7 @@
                     <i data-lucide="smartphone" class="w-4 h-4 text-indigo-700"></i>
                 </div>
                 <p class="text-xs sm:text-sm font-extrabold leading-tight text-white drop-shadow-sm">
-                    Instale o Produtor Textual na tela inicial do seu celular!
+                    Instale o Produtor Textual como aplicativo no seu celular!
                 </p>
             </div>
             <div class="flex items-center space-x-1.5 flex-shrink-0">
@@ -144,12 +144,11 @@
                 </div>
                 <div>
                     <h1 class="font-extrabold text-lg sm:text-xl tracking-tight leading-none">Produtor Textual</h1>
-                    <span class="text-xs text-indigo-100 font-medium">Desafios diários e correção real</span>
+                    <span class="text-xs text-indigo-100 font-medium">Desafios e correção real</span>
                 </div>
             </div>
             
             <div class="flex items-center space-x-2">
-                <!-- Badge da Série Selecionada -->
                 <button id="change-grade-btn" onclick="resetToHome()" class="hidden bg-white/20 hover:bg-white/30 border border-white/30 text-xs font-bold px-3 py-1.5 rounded-full transition flex items-center space-x-1 backdrop-blur-sm">
                     <span id="current-grade-badge">Série</span>
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 ml-0.5"></i>
@@ -190,7 +189,7 @@
                         Passo 1 de 3
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">Em qual série você está?</h2>
-                    <p class="text-slate-500 text-sm mt-1">Escolha seu ano escolar para liberar 3 desafios inéditos feitos para o seu nível.</p>
+                    <p class="text-slate-500 text-sm mt-1">Escolha seu ano escolar para receber um desafio de redação feito para o seu nível.</p>
                 </div>
             </div>
 
@@ -234,43 +233,57 @@
                 </div>
 
                 <button type="button" onclick="confirmGradeSelection()" class="w-full btn-3d-primary text-white font-extrabold text-base py-4 rounded-2xl flex items-center justify-center space-x-2">
-                    <span>Ver Temas de Hoje</span>
+                    <span>Ver Tema de Hoje</span>
                     <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
                 </button>
             </div>
         </section>
 
-        <!-- TELA 2: TEMAS DIÁRIOS -->
+        <!-- TELA 2: TEMA ÚNICO + OPÇÃO DE GERAR NOVO TEMA -->
         <section id="step-topics" class="hidden fade-in space-y-6">
             <div class="flex items-center justify-between">
                 <button type="button" onclick="resetToHome()" class="bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
                     <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5"></i> Trocar série
                 </button>
                 <span class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm flex items-center">
-                    <i data-lucide="flame" class="w-3.5 h-3.5 mr-1"></i> Desafios de Hoje
+                    <i data-lucide="flame" class="w-3.5 h-3.5 mr-1"></i> Passo 2 de 3
                 </span>
             </div>
 
             <div class="space-y-1">
-                <h2 class="text-2xl font-extrabold text-slate-900">Escolha 1 tema para escrever</h2>
-                <p class="text-slate-500 text-sm">Propostas preparadas hoje para o <strong id="topic-grade-label" class="text-indigo-600"></strong>.</p>
+                <h2 class="text-2xl font-extrabold text-slate-900">Seu tema de redação</h2>
+                <p class="text-slate-500 text-sm">Proposta selecionada para o <strong id="topic-grade-label" class="text-indigo-600"></strong>.</p>
             </div>
 
-            <!-- Loading dos temas -->
+            <!-- Loading do tema -->
             <div id="topics-loader" class="py-12 flex flex-col items-center justify-center space-y-3">
                 <div class="spinner"></div>
-                <p class="text-sm font-bold text-indigo-600 animate-pulse">Gerando seus 3 temas diários...</p>
+                <p class="text-sm font-bold text-indigo-600 animate-pulse">Preparando seu tema de redação...</p>
             </div>
 
-            <!-- Lista dos 3 Temas -->
-            <div id="topics-list" class="space-y-4 hidden"></div>
+            <!-- Card Único do Tema + Botão Gerar Novo Tema -->
+            <div id="single-topic-container" class="hidden space-y-4">
+                <div id="single-topic-card"></div>
+
+                <div class="space-y-3 pt-1">
+                    <button type="button" onclick="startWritingCurrentTopic()" class="w-full btn-3d-primary text-white font-extrabold text-base py-4 rounded-2xl flex items-center justify-center space-x-2">
+                        <i data-lucide="pen-tool" class="w-5 h-5 text-amber-300"></i>
+                        <span>Escrever sobre este tema</span>
+                    </button>
+
+                    <button type="button" onclick="generateAnotherTopic()" class="w-full card-3d hover:bg-slate-50 text-slate-700 font-extrabold text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
+                        <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-600"></i>
+                        <span>Gerar novo tema</span>
+                    </button>
+                </div>
+            </div>
         </section>
 
-        <!-- TELA 3: PRODUÇÃO / ENVIO DA REDAÇÃO -->
+        <!-- TELA 3: PRODUÇÃO DA REDAÇÃO (DIGITAÇÃO SEM CORRETOR) -->
         <section id="step-write" class="hidden fade-in space-y-5">
             <div class="flex items-center justify-between">
                 <button type="button" onclick="backToTopics()" class="bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
-                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5"></i> Outros temas
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5"></i> Voltar ao tema
                 </button>
                 <span class="bg-indigo-600 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm">Passo 3 de 3</span>
             </div>
@@ -282,21 +295,21 @@
                 <p class="text-xs text-slate-600 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
             </div>
 
-            <!-- ÁREA DE DIGITAÇÃO (SEM CORRETOR AUTOMÁTICO) -->
+            <!-- ÁREA DE DIGITAÇÃO COM SUPRESSÃO DE TECLADO PREDITIVO -->
             <div id="mode-text" class="space-y-3">
                 <div class="bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2.5 rounded-2xl text-xs flex items-center space-x-2 shadow-sm">
                     <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
-                    <span><strong>Modo Prova (Sem Corretor):</strong> Digite sua redação no celular com atenção à ortografia, acentuação e pontuação.</span>
+                    <span><strong>Modo Prova:</strong> Digite sua redação com atenção à ortografia, acentuação e pontuação.</span>
                 </div>
 
                 <div class="card-3d rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-400 transition">
                     <input type="text" id="essay-title-input" name="no-autofill-title"
-                        spellcheck="false" autocomplete="new-password" autocorrect="off" autocapitalize="none" data-gramm="false"
+                        spellcheck="false" autocomplete="one-time-code" autocorrect="off" autocapitalize="none" data-gramm="false" inputmode="email"
                         placeholder="Título da sua redação (opcional)..." 
                         class="w-full px-4 py-3.5 text-sm font-bold border-b border-slate-100 focus:outline-none bg-indigo-50/40 text-slate-800">
                     
                     <textarea id="essay-textarea" name="no-autofill-essay" rows="11" 
-                        spellcheck="false" autocomplete="new-password" autocorrect="off" autocapitalize="none" data-gramm="false" inputmode="verbatim"
+                        spellcheck="false" autocomplete="one-time-code" autocorrect="off" autocapitalize="none" data-gramm="false" inputmode="email"
                         placeholder="Escreva sua redação aqui... Capriche nas ideias, nos parágrafos e na pontuação!" 
                         class="w-full p-4 text-sm sm:text-base text-slate-800 focus:outline-none resize-y leading-relaxed select-text bg-white"></textarea>
                     
@@ -377,9 +390,9 @@
 
                 <!-- Botões de Ação Final -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    <button type="button" onclick="backToTopics()" class="btn-3d-primary text-white font-extrabold py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
+                    <button type="button" onclick="generateAnotherTopicAndGo()" class="btn-3d-primary text-white font-extrabold py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                        <span>Fazer Outro Tema Hoje</span>
+                        <span>Fazer Novo Tema</span>
                     </button>
                     <button type="button" onclick="editCurrentEssay()" class="card-3d text-slate-800 font-extrabold py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
                         <i data-lucide="edit-3" class="w-4 h-4 text-indigo-600"></i>
@@ -390,6 +403,13 @@
         </section>
 
     </main>
+
+    <!-- RODAPÉ DISCRETO COM LINK PARA O INSTAGRAM -->
+    <footer class="w-full py-4 px-4 text-center mt-auto">
+        <p class="text-[11px] text-slate-400 font-medium">
+            Criado por <a href="https://www.instagram.com/rochasoulmusic" target="_blank" rel="noopener noreferrer" class="text-indigo-500 hover:text-indigo-700 font-bold underline decoration-indigo-300 underline-offset-2 transition">@rochasoulmusic</a>
+        </p>
+    </footer>
 
     <!-- MODAL DE INSTRUÇÕES DE INSTALAÇÃO (ANDROID / IPHONE) -->
     <div id="install-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -406,12 +426,12 @@
                 </button>
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-                Adicione o <strong>Produtor Textual</strong> à tela inicial para abrir como um aplicativo nativo:
+                Instale o <strong>Produtor Textual</strong> como aplicativo nativo na tela inicial do seu aparelho:
             </p>
             <div class="space-y-2.5 text-xs">
                 <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
                     <p class="font-extrabold text-indigo-700">No Android (Chrome):</p>
-                    <p class="text-slate-600">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</p>
+                    <p class="text-slate-600">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Instalar aplicativo"</strong>.</p>
                 </div>
                 <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
                     <p class="font-extrabold text-pink-600">No iPhone / iPad (Safari):</p>
@@ -436,11 +456,12 @@
         // ==========================================
         // CONFIGURAÇÃO DA API GEMINI E ESTADO GLOBAL
         // ==========================================
-        const apiKey = ""; // Preenchido automaticamente no ambiente Gemini; se vazio no GitHub, usa motor local inteligente.
+        const apiKey = "";
 
         let appState = {
             selectedGrade: null,
-            dailyTopics: [],
+            topicPool: [],
+            currentTopicIndex: 0,
             selectedTopic: null,
             lastFeedback: null,
             audioElement: null,
@@ -473,20 +494,17 @@
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, size, size);
 
-                // Folha branca arredondada
                 const pad = size * 0.2;
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
                 ctx.roundRect(pad, pad * 0.9, size * 0.52, size * 0.64, size * 0.06);
                 ctx.fill();
 
-                // Linhas da folha
                 ctx.fillStyle = '#a5b4fc';
                 ctx.fillRect(pad + size * 0.08, pad + size * 0.1, size * 0.28, size * 0.035);
                 ctx.fillRect(pad + size * 0.08, pad + size * 0.18, size * 0.34, size * 0.035);
                 ctx.fillRect(pad + size * 0.08, pad + size * 0.26, size * 0.24, size * 0.035);
 
-                // Lápis dourado diagonal
                 ctx.save();
                 ctx.translate(size * 0.66, size * 0.62);
                 ctx.rotate(Math.PI / 4);
@@ -550,7 +568,9 @@
 
         function registerServiceWorker() {
             if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
+                navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+                    reg.update();
+                }).catch(() => {});
             }
         }
 
@@ -596,150 +616,150 @@
             const gradeLabel = selectedOption.getAttribute('data-label') || selectedOption.textContent;
 
             appState.selectedGrade = { id: gradeId, label: gradeLabel };
+            appState.currentTopicIndex = 0;
 
             document.getElementById('current-grade-badge').textContent = gradeLabel;
             document.getElementById('change-grade-btn').classList.remove('hidden');
             document.getElementById('topic-grade-label').textContent = gradeLabel;
 
             showSection('step-topics');
-            loadDailyTopics();
+            loadInitialTopic();
         }
 
         // ==========================================
-        // PASSO 2: GERAÇÃO DOS 3 TEMAS DIÁRIOS
+        // PASSO 2: TEMA ÚNICO + GERAR NOVO TEMA
         // ==========================================
-        async function loadDailyTopics() {
+        async function loadInitialTopic() {
             const loader = document.getElementById('topics-loader');
-            const list = document.getElementById('topics-list');
+            const container = document.getElementById('single-topic-container');
             
             loader.classList.remove('hidden');
-            list.classList.add('hidden');
+            container.classList.add('hidden');
 
-            const todayKey = new Date().toISOString().split('T')[0];
-            const cacheKey = `produtor_textual_topics_${appState.selectedGrade.id}_${todayKey}`;
-            const cached = localStorage.getItem(cacheKey);
+            appState.topicPool = getGradeTopicPool(appState.selectedGrade.id);
+            const dayOffset = Math.floor(Date.now() / 86400000) % appState.topicPool.length;
+            appState.currentTopicIndex = dayOffset;
 
-            if (cached) {
+            if (apiKey) {
                 try {
-                    appState.dailyTopics = JSON.parse(cached);
-                    renderTopicsList();
-                    return;
-                } catch (e) {
-                    localStorage.removeItem(cacheKey);
-                }
-            }
-
-            try {
-                if (!apiKey) {
-                    throw new Error("Sem chave externa configurada, usando banco diário inteligente.");
-                }
-
-                const prompt = `Gere exatamente 3 propostas de temas de redação criativos, atuais e rigorosamente adequados à faixa etária e nível cognitivo de um aluno brasileiro do ${appState.selectedGrade.label}. 
-                Diretrizes obrigatórias por etapa escolar:
-                - 1º ao 3º ano do Ensino Fundamental: temas lúdicos, concretos e do universo infantil (bilhetes, relatos de experiência, pequenas histórias com começo, meio e fim, fábulas).
-                - 4º e 5º ano do Ensino Fundamental: narrativas mais elaboradas, cartas pessoais, relatos de aventura ou textos informativos simples sobre cotidiano, natureza e amizade.
-                - 6º e 7º ano do Ensino Fundamental: crônicas do cotidiano, cartas abertas escolares, narrativas de mistério/ficção ou notícias.
-                - 8º e 9º ano do Ensino Fundamental: artigos de opinião introdutórios, crônicas reflexivas e debates sobre convivência, tecnologia e cidadania.
-                - 1º ao 3º ano do Ensino Médio: textos dissertativo-argumentativos no padrão ENEM e vestibulares, exigindo tese, repertório sociocultural e proposta de intervenção sobre problemas sociais, científicos, ambientais ou culturais do Brasil.`;
-
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: {
-                        responseMimeType: "application/json",
-                        responseSchema: {
-                            type: "OBJECT",
-                            properties: {
-                                topics: {
-                                    type: "ARRAY",
-                                    items: {
-                                        type: "OBJECT",
-                                        properties: {
-                                            title: { type: "STRING" },
-                                            genre: { type: "STRING" },
-                                            description: { type: "STRING" },
-                                            tip: { type: "STRING" }
-                                        },
-                                        required: ["title", "genre", "description", "tip"]
-                                    }
-                                }
-                            },
-                            required: ["topics"]
-                        }
+                    const aiTopic = await fetchSingleAiTopic([]);
+                    if (aiTopic) {
+                        appState.topicPool.unshift(aiTopic);
+                        appState.currentTopicIndex = 0;
                     }
-                };
-
-                const response = await fetchWithBackoff(
-                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
-                    payload
-                );
-
-                const resultText = response.candidates?.[0]?.content?.parts?.[0]?.text;
-                const parsed = JSON.parse(resultText);
-                
-                if (parsed.topics && parsed.topics.length > 0) {
-                    appState.dailyTopics = parsed.topics.slice(0, 3);
-                    localStorage.setItem(cacheKey, JSON.stringify(appState.dailyTopics));
-                } else {
-                    throw new Error("Formato inesperado");
-                }
-            } catch (error) {
-                appState.dailyTopics = getDailyRotatedTopics(appState.selectedGrade.id);
-                localStorage.setItem(cacheKey, JSON.stringify(appState.dailyTopics));
+                } catch (e) {}
             }
 
-            renderTopicsList();
+            renderSingleTopic();
         }
 
-        function renderTopicsList() {
+        async function generateAnotherTopic() {
             const loader = document.getElementById('topics-loader');
-            const list = document.getElementById('topics-list');
+            const container = document.getElementById('single-topic-container');
             
-            const badgeColors = [
-                'from-indigo-600 to-blue-600',
-                'from-purple-600 to-pink-600',
-                'from-amber-500 to-orange-600'
-            ];
+            loader.classList.remove('hidden');
+            container.classList.add('hidden');
 
-            list.innerHTML = appState.dailyTopics.map((topic, index) => `
-                <div onclick="selectTopic(${index})" class="card-3d rounded-3xl p-5 cursor-pointer group relative overflow-hidden">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="space-y-2">
-                            <div class="flex items-center space-x-2">
-                                <span class="bg-gradient-to-r ${badgeColors[index % 3]} text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
-                                    Opção ${index + 1}
-                                </span>
-                                <span class="bg-indigo-50 text-indigo-700 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-indigo-100">
-                                    ${topic.genre}
-                                </span>
-                            </div>
-                            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg group-hover:text-indigo-600 transition leading-snug">
-                                ${topic.title}
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                ${topic.description}
-                            </p>
-                            <div class="pt-1 flex items-center text-xs text-amber-700 font-bold">
-                                <i data-lucide="lightbulb" class="w-3.5 h-3.5 mr-1.5 text-amber-500 flex-shrink-0"></i>
-                                <span>Dica: ${topic.tip}</span>
-                            </div>
-                        </div>
-                        <div class="bg-indigo-100 group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white p-2.5 rounded-2xl transition flex-shrink-0 self-center shadow-sm">
-                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                        </div>
+            if (apiKey) {
+                try {
+                    const usedTitles = appState.topicPool.map(t => t.title);
+                    const aiTopic = await fetchSingleAiTopic(usedTitles);
+                    if (aiTopic) {
+                        appState.topicPool.push(aiTopic);
+                        appState.currentTopicIndex = appState.topicPool.length - 1;
+                        renderSingleTopic();
+                        showToast("Novo tema gerado!");
+                        return;
+                    }
+                } catch (e) {}
+            }
+
+            appState.currentTopicIndex = (appState.currentTopicIndex + 1) % appState.topicPool.length;
+            renderSingleTopic();
+            showToast("Novo tema gerado para você!");
+        }
+
+        function generateAnotherTopicAndGo() {
+            stopFeedbackAudio();
+            showSection('step-topics');
+            generateAnotherTopic();
+        }
+
+        async function fetchSingleAiTopic(excludeTitles) {
+            const avoidText = excludeTitles.length > 0 ? `Não repita nenhum destes temas: ${excludeTitles.join(' | ')}.` : '';
+            const prompt = `Gere 1 proposta de tema de redação criativa e adequada ao nível de um aluno brasileiro do ${appState.selectedGrade.label}. ${avoidText}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            title: { type: "STRING" },
+                            genre: { type: "STRING" },
+                            description: { type: "STRING" },
+                            tip: { type: "STRING" }
+                        },
+                        required: ["title", "genre", "description", "tip"]
+                    }
+                }
+            };
+
+            const response = await fetchWithBackoff(
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                payload,
+                2,
+                800
+            );
+
+            const resultText = response.candidates?.[0]?.content?.parts?.[0]?.text;
+            return JSON.parse(resultText);
+        }
+
+        function renderSingleTopic() {
+            const loader = document.getElementById('topics-loader');
+            const container = document.getElementById('single-topic-container');
+            const cardEl = document.getElementById('single-topic-card');
+
+            const topic = appState.topicPool[appState.currentTopicIndex];
+            appState.selectedTopic = topic;
+
+            cardEl.innerHTML = `
+                <div class="card-3d rounded-3xl p-6 border-t-4 border-t-indigo-600 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                            Proposta Atual
+                        </span>
+                        <span class="bg-indigo-50 text-indigo-700 text-[11px] font-extrabold px-3 py-1 rounded-full border border-indigo-100">
+                            ${topic.genre}
+                        </span>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug">
+                        ${topic.title}
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        ${topic.description}
+                    </p>
+                    <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3 flex items-start text-xs text-amber-900 font-semibold">
+                        <i data-lucide="lightbulb" class="w-4 h-4 mr-2 text-amber-500 flex-shrink-0 mt-0.5"></i>
+                        <span><strong>Dica para começar:</strong> ${topic.tip}</span>
                     </div>
                 </div>
-            `).join('');
+            `;
 
             loader.classList.add('hidden');
-            list.classList.remove('hidden');
+            container.classList.remove('hidden');
             lucide.createIcons();
         }
 
-        function selectTopic(index) {
-            appState.selectedTopic = appState.dailyTopics[index];
-            document.getElementById('selected-topic-genre').textContent = appState.selectedTopic.genre;
-            document.getElementById('selected-topic-title').textContent = appState.selectedTopic.title;
-            document.getElementById('selected-topic-desc').textContent = appState.selectedTopic.description;
+        function startWritingCurrentTopic() {
+            const topic = appState.topicPool[appState.currentTopicIndex];
+            appState.selectedTopic = topic;
+
+            document.getElementById('selected-topic-genre').textContent = topic.genre;
+            document.getElementById('selected-topic-title').textContent = topic.title;
+            document.getElementById('selected-topic-desc').textContent = topic.description;
 
             document.getElementById('essay-title-input').value = '';
             document.getElementById('essay-textarea').value = '';
@@ -848,7 +868,6 @@
             }
         }
 
-        // Avaliador rigoroso local: atribui notas realmente baixas para textos fracos
         function evaluateTextLocally(text, title) {
             const cleanText = text.trim();
             const words = cleanText.split(/\s+/).filter(Boolean);
@@ -866,7 +885,6 @@
             const improvements = [];
             const strengths = [];
 
-            // 1. Extensão e desenvolvimento
             if (words.length < minWords) {
                 const ratio = words.length / minWords;
                 score -= (1 - ratio) * 6.5;
@@ -875,14 +893,12 @@
                 strengths.push("Quantidade de palavras adequada para o nível da sua série.");
             }
 
-            // 2. Diversidade vocabular / repetição ou texto sem sentido
             const lexicalDiversity = words.length > 0 ? uniqueWords.size / words.length : 0;
             if (words.length >= 8 && lexicalDiversity < 0.45) {
                 score -= 2.5;
                 improvements.push("Vocabulário muito repetitivo ou palavras soltas sem progressão de ideias.");
             }
 
-            // 3. Aderência às palavras-chave do tema proposto
             const topicKeywords = (appState.selectedTopic.title + " " + appState.selectedTopic.description)
                 .toLowerCase()
                 .replace(/[^a-zà-ú\s]/g, '')
@@ -897,7 +913,6 @@
                 strengths.push("Abordou palavras e ideias ligadas ao tema proposto.");
             }
 
-            // 4. Estrutura em parágrafos
             if (paragraphs.length < 2 && !['1EF', '2EF'].includes(gradeId)) {
                 score -= 1.8;
                 improvements.push("Falta divisão em parágrafos. Um bom texto precisa separar introdução, desenvolvimento e conclusão em parágrafos distintos.");
@@ -905,7 +920,6 @@
                 strengths.push("Organizou o texto em múltiplos parágrafos.");
             }
 
-            // 5. Pontuação e frases
             if (sentences.length < 2) {
                 score -= 1.8;
                 improvements.push("Falta de pontuação final (. ! ?). O texto ficou em um bloco único sem pausas adequadas.");
@@ -916,7 +930,6 @@
                 improvements.push("O texto começou com letra minúscula. Sempre inicie frases e parágrafos com letra maiúscula.");
             }
 
-            // 6. Erros ortográficos, gramaticais e internetês
             const commonErrors = [
                 { regex: /\b(vc|vcs|tb|tbm|pq|kd|oq|hj|mto|blz|flw|nd|qdo)\b/gi, penalty: 1.2, msg: "Uso de abreviações de internet ('vc', 'tb', 'pq', 'hj', etc.), o que é proibido em redações." },
                 { regex: /\b(agente)\b/gi, penalty: 0.9, msg: "Erro de ortografia: usou 'agente' junto no lugar de 'a gente' (separado)." },
@@ -935,7 +948,6 @@
                 }
             });
 
-            // 7. Penalidade para falta de acentos em textos mais longos
             if (words.length >= 15 && !/[áéíóúâêôãõçÁÉÍÓÚÂÊÔÃÕÇ]/.test(cleanText)) {
                 score -= 1.2;
                 improvements.push("Nenhuma palavra acentuada no texto inteiro. Revise os acentos agudos, circunflexos, tils e cedilhas.");
@@ -1213,7 +1225,7 @@
         }
 
         // ==========================================
-        // REQUISIÇÃO E BANCO ROTATIVO DIÁRIO POR SÉRIE
+        // REQUISIÇÃO E BANCO DE TEMAS POR SÉRIE
         // ==========================================
         async function fetchWithBackoff(url, payload, retries = 3, delay = 1000) {
             for (let i = 0; i < retries; i++) {
@@ -1232,9 +1244,7 @@
             }
         }
 
-        function getDailyRotatedTopics(gradeId) {
-            const dayIndex = Math.floor(Date.now() / 86400000);
-
+        function getGradeTopicPool(gradeId) {
             const banks = {
                 fund1: [
                     { title: "A aventura do animal de estimação que aprendeu a falar", genre: "História / Narrativa", description: "Imagine o que o seu bichinho favorito diria se pudesse conversar com você por um dia inteiro!", tip: "Coloque começo, meio e fim na sua história." },
@@ -1242,7 +1252,8 @@
                     { title: "Um bilhete especial para o meu melhor amigo", genre: "Bilhete / Carta", description: "Escreva contando qual foi a brincadeira mais legal que vocês já fizeram juntos e convide-o para brincar.", tip: "Lembre-se da data, do nome do amigo e da sua assinatura." },
                     { title: "O dia em que os brinquedos ganharam vida à noite", genre: "Conto Infantil", description: "Conte o que aconteceu no seu quarto quando todos foram dormir e os brinquedos começaram a conversar.", tip: "Use letras maiúsculas no início das frases." },
                     { title: "A receita secreta da felicidade", genre: "Texto Instrucional", description: "Crie uma receita divertida com ingredientes como abraços, risadas e amizade.", tip: "Separe os ingredientes e o modo de preparo." },
-                    { title: "Uma viagem mágica dentro de um livro", genre: "Narrativa de Aventura", description: "Imagine que você abriu um livro e entrou dentro da história. Quem você encontrou lá?", tip: "Descreva o lugar onde você chegou." }
+                    { title: "Uma viagem mágica dentro de um livro", genre: "Narrativa de Aventura", description: "Imagine que você abriu um livro e entrou dentro da história. Quem você encontrou lá?", tip: "Descreva o lugar onde você chegou." },
+                    { title: "Se as nuvens tivessem sabores diferentes", genre: "História Criativa", description: "Conte o que aconteceria se cada nuvem do céu tivesse gosto de uma fruta ou doce diferente.", tip: "Use parágrafos para separar cada parte da história." }
                 ],
                 fund2: [
                     { title: "Um dia sem internet: o que descobri ao desligar o celular", genre: "Crônica do Cotidiano", description: "Conte uma história bem-humorada ou reflexiva sobre como seria passar 24 horas totalmente desconectado.", tip: "Observe os pequenos detalhes do dia a dia para enriquecer sua crônica." },
@@ -1250,7 +1261,8 @@
                     { title: "O mistério da biblioteca fechada", genre: "Narrativa de Mistério", description: "Imagine que você encontrou um livro antigo com um mapa escondido dentro da escola.", tip: "Crie suspense antes de revelar o final da história." },
                     { title: "Redes sociais: aproximam ou afastam os adolescentes?", genre: "Artigo de Opinião", description: "Defenda seu ponto de vista sobre como o uso excessivo de telas afeta as amizades reais.", tip: "Use exemplos concretos para defender sua opinião." },
                     { title: "Se eu fosse prefeito da minha cidade por uma semana", genre: "Texto Reflexivo", description: "Quais seriam suas três primeiras medidas para melhorar os bairros, parques e escolas?", tip: "Organize cada medida em um parágrafo bem explicado." },
-                    { title: "O futuro dos esportes e dos jogos eletrônicos nas escolas", genre: "Artigo de Opinião", description: "Discuta se os e-sports devem fazer parte das atividades escolares junto com os esportes tradicionais.", tip: "Conclua resumindo sua ideia principal." }
+                    { title: "O futuro dos esportes e dos jogos eletrônicos nas escolas", genre: "Artigo de Opinião", description: "Discuta se os e-sports devem fazer parte das atividades escolares junto com os esportes tradicionais.", tip: "Conclua resumindo sua ideia principal." },
+                    { title: "O valor da amizade verdadeira nos tempos atuais", genre: "Crônica Reflexiva", description: "Escreva sobre o que torna uma amizade duradoura mesmo diante das mudanças e desafios da adolescência.", tip: "Capriche na introdução para prender a atenção do leitor." }
                 ],
                 em: [
                     { title: "Os impactos da inteligência artificial na educação e no futuro do trabalho", genre: "Dissertativo-Argumentativo", description: "Reflita sobre como ferramentas digitais transformam o aprendizado e quais desafios éticos surgem no Brasil.", tip: "Apresente tese clara na introdução e proposta de intervenção na conclusão." },
@@ -1258,22 +1270,15 @@
                     { title: "Desafios para a preservação ambiental e o consumo consciente nas grandes cidades", genre: "Dissertativo-Argumentativo", description: "Analise como o estilo de vida urbano afeta o meio ambiente e quais medidas são urgentes.", tip: "Detalhe agente, ação, meio e finalidade na proposta de intervenção." },
                     { title: "A persistência do cyberbullying e a saúde mental dos jovens na era digital", genre: "Dissertativo-Argumentativo", description: "Aborde as causas da violência virtual e o papel da família, da escola e das plataformas digitais.", tip: "Evite senso comum; fundamente seus argumentos com dados ou exemplos sociais." },
                     { title: "Mobilidade urbana e o direito à cidade no Brasil contemporâneo", genre: "Dissertativo-Argumentativo", description: "Reflita sobre os desafios do transporte público e a desigualdade de acesso aos espaços urbanos.", tip: "Mantenha rigor gramatical e norma culta em todo o texto." },
-                    { title: "Valorização do patrimônio cultural e da memória histórica brasileira", genre: "Dissertativo-Argumentativo", description: "Discuta por que preservar museus, arquivos e manifestações culturais é essencial para a identidade nacional.", tip: "Relacione o tema com a Constituição ou fatos históricos relevantes." }
+                    { title: "Valorização do patrimônio cultural e da memória histórica brasileira", genre: "Dissertativo-Argumentativo", description: "Discuta por que preservar museus, arquivos e manifestações culturais é essencial para a identidade nacional.", tip: "Relacione o tema com a Constituição ou fatos históricos relevantes." },
+                    { title: "O combate à desinformação e às fake news na democracia contemporânea", genre: "Dissertativo-Argumentativo", description: "Analise como a propagação de notícias falsas afeta a sociedade e proponha soluções educativas e institucionais.", tip: "Garanta que cada parágrafo tenha tópico frasal claro." }
                 ]
             };
 
-            let pool = banks.fund1;
-            if (['6EF', '7EF', '8EF', '9EF'].includes(gradeId)) pool = banks.fund2;
-            if (gradeId.includes('EM')) pool = banks.em;
-
-            const start = dayIndex % pool.length;
-            return [
-                pool[start % pool.length],
-                pool[(start + 1) % pool.length],
-                pool[(start + 2) % pool.length]
-            ];
+            if (['6EF', '7EF', '8EF', '9EF'].includes(gradeId)) return [...banks.fund2];
+            if (gradeId.includes('EM')) return [...banks.em];
+            return [...banks.fund1];
         }
     </script>
 </body>
 </html>
-```
