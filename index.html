@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,95 +8,201 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Produtor Textual">
-    <title>Produtor Textual - Treino e Correção de Redação</title>
+    <title>Produtor Textual - Treino e Avaliação de Redação</title>
     
-    <!-- Link para o Manifesto PWA -->
+    <!-- Manifesto PWA e Ícone SVG Exclusivo -->
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="https://placehold.co/192x192/4f46e5/ffffff.png?text=PT">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Crect x='115' y='95' width='240' height='310' rx='32' fill='%23ffffff' opacity='0.95'/%3E%3Crect x='155' y='150' width='130' height='18' rx='9' fill='%23c7d2fe'/%3E%3Crect x='155' y='192' width='160' height='18' rx='9' fill='%23c7d2fe'/%3E%3Crect x='155' y='234' width='110' height='18' rx='9' fill='%23c7d2fe'/%3E%3Cpath d='M355 215 L405 265 L275 395 L215 405 L225 345 Z' fill='%23f59e0b' stroke='%23ffffff' stroke-width='12' stroke-linejoin='round'/%3E%3Ccircle cx='390' cy='135' r='16' fill='%23fde047'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Crect x='115' y='95' width='240' height='310' rx='32' fill='%23ffffff'/%3E%3Cpath d='M355 215 L405 265 L275 395 L215 405 L225 345 Z' fill='%23f59e0b' stroke='%23ffffff' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Ícones Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             -webkit-tap-highlight-color: transparent;
+            background: radial-gradient(circle at top right, #eef2ff 0%, #f8fafc 45%, #fdf2f8 100%);
         }
+
+        /* Efeitos 3D Táteis e Modernos */
+        .card-3d {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            box-shadow: 0 14px 30px -8px rgba(79, 70, 229, 0.14), 
+                        0 4px 10px -2px rgba(15, 23, 42, 0.05),
+                        inset 0 2px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .card-3d:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 35px -10px rgba(79, 70, 229, 0.22), 
+                        0 8px 15px -3px rgba(15, 23, 42, 0.06),
+                        inset 0 2px 0 rgba(255, 255, 255, 1);
+        }
+
+        .btn-3d-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #9333ea 100%);
+            box-shadow: 0 6px 0 #3730a3, 0 14px 24px -6px rgba(79, 70, 229, 0.45);
+            transition: all 0.15s ease;
+        }
+        .btn-3d-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #3730a3, 0 6px 12px -4px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-3d-emerald {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 6px 0 #065f46, 0 14px 24px -6px rgba(16, 185, 129, 0.4);
+            transition: all 0.15s ease;
+        }
+        .btn-3d-emerald:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #065f46, 0 6px 12px -4px rgba(16, 185, 129, 0.35);
+        }
+
+        .floating-icon {
+            animation: floatIcon 3.5s ease-in-out infinite;
+        }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
         .fade-in {
-            animation: fadeIn 0.3s ease-in-out;
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
+
         .spinner {
-            border: 3px solid rgba(79, 70, 229, 0.2);
+            border: 4px solid rgba(99, 102, 241, 0.2);
             border-left-color: #4f46e5;
             border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            animation: spin 1s linear infinite;
+            width: 40px;
+            height: 40px;
+            animation: spin 0.9s linear infinite;
         }
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col select-none">
+<body class="text-slate-800 min-h-screen flex flex-col select-none">
 
-    <!-- Cabeçalho Fixo -->
-    <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-40">
+    <!-- BANNER DE INSTALAÇÃO NO PRIMEIRO ACESSO -->
+    <div id="install-banner" class="bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-slate-950 px-4 py-2.5 shadow-md z-50">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2.5">
+                <div class="bg-white/90 p-1.5 rounded-xl shadow-sm flex-shrink-0">
+                    <i data-lucide="smartphone" class="w-4 h-4 text-indigo-700"></i>
+                </div>
+                <p class="text-xs sm:text-sm font-extrabold leading-tight text-white drop-shadow-sm">
+                    Instale o Produtor Textual na tela inicial do seu celular!
+                </p>
+            </div>
+            <div class="flex items-center space-x-1.5 flex-shrink-0">
+                <button type="button" onclick="triggerInstallApp()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-md transition flex items-center space-x-1">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Instalar App</span>
+                </button>
+                <button type="button" onclick="dismissInstallBanner()" aria-label="Fechar aviso" class="p-1 text-white/90 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO PRINCIPAL COM DEGRADÊ E ÍCONE 3D -->
+    <header class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-700 text-white shadow-lg sticky top-0 z-40">
         <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
-            <div class="flex items-center space-x-2.5 cursor-pointer" onclick="resetToHome()">
-                <div class="bg-white/20 p-2 rounded-xl">
-                    <i data-lucide="pen-tool" class="w-6 h-6 text-white"></i>
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="resetToHome()">
+                <!-- Logotipo SVG 3D Exclusivo -->
+                <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md p-1 shadow-inner border border-white/30 flex items-center justify-center">
+                    <svg viewBox="0 0 120 120" class="w-9 h-9 drop-shadow">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="100%" stop-color="#f97316"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="20" y="16" width="62" height="82" rx="12" fill="#ffffff"/>
+                        <rect x="32" y="32" width="34" height="6" rx="3" fill="#a5b4fc"/>
+                        <rect x="32" y="46" width="40" height="6" rx="3" fill="#a5b4fc"/>
+                        <rect x="32" y="60" width="26" height="6" rx="3" fill="#a5b4fc"/>
+                        <path d="M84 46 L98 60 L64 94 L46 98 L50 80 Z" fill="url(#logoGrad)" stroke="#4f46e5" stroke-width="4" stroke-linejoin="round"/>
+                        <circle cx="94" cy="26" r="6" fill="#fde047"/>
+                    </svg>
                 </div>
                 <div>
-                    <h1 class="font-extrabold text-lg tracking-tight leading-none">Produtor Textual</h1>
-                    <span class="text-xs text-indigo-200 font-medium" id="header-subtitle">Prática e avaliação de redação</span>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight leading-none">Produtor Textual</h1>
+                    <span class="text-xs text-indigo-100 font-medium">Desafios diários e correção real</span>
                 </div>
             </div>
             
             <div class="flex items-center space-x-2">
-                <!-- Botão Instalar PWA -->
-                <button id="install-btn" class="hidden bg-white text-indigo-600 text-xs font-bold px-3 py-1.5 rounded-full shadow-sm hover:bg-indigo-50 transition flex items-center space-x-1">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                    <span>Instalar</span>
-                </button>
                 <!-- Badge da Série Selecionada -->
-                <button id="change-grade-btn" onclick="resetToHome()" class="hidden bg-indigo-700 hover:bg-indigo-800 text-xs font-semibold px-3 py-1.5 rounded-full transition flex items-center space-x-1">
+                <button id="change-grade-btn" onclick="resetToHome()" class="hidden bg-white/20 hover:bg-white/30 border border-white/30 text-xs font-bold px-3 py-1.5 rounded-full transition flex items-center space-x-1 backdrop-blur-sm">
                     <span id="current-grade-badge">Série</span>
-                    <i data-lucide="edit-2" class="w-3 h-3 ml-1"></i>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 ml-0.5"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Container Principal -->
+    <!-- CONTAINER PRINCIPAL -->
     <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-6 flex flex-col">
 
-        <!-- TELA 1: SELEÇÃO DE SÉRIE (MENU DROPDOWN) -->
-        <section id="step-grade" class="fade-in flex-grow flex flex-col justify-center max-w-md mx-auto w-full space-y-6 py-4">
-            <div class="text-center space-y-2">
-                <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Passo 1 de 3</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Em qual série você está?</h2>
-                <p class="text-slate-500 text-sm">Selecione seu ano escolar no menu abaixo para receber propostas e critérios adequados ao seu nível.</p>
+        <!-- TELA 1: SELEÇÃO DE SÉRIE (MENU DROPDOWN + VISUAL 3D) -->
+        <section id="step-grade" class="fade-in flex-grow flex flex-col justify-center max-w-md mx-auto w-full space-y-6 py-2">
+            
+            <!-- Ilustração Central 3D -->
+            <div class="text-center space-y-3">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 shadow-xl shadow-indigo-500/25 floating-icon">
+                    <div class="w-full h-full bg-white rounded-[22px] flex items-center justify-center">
+                        <svg viewBox="0 0 120 120" class="w-14 h-14">
+                            <defs>
+                                <linearGradient id="heroPencil" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#ec4899"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="22" y="16" width="62" height="84" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="4"/>
+                            <rect x="34" y="34" width="32" height="6" rx="3" fill="#818cf8"/>
+                            <rect x="34" y="48" width="38" height="6" rx="3" fill="#818cf8"/>
+                            <rect x="34" y="62" width="24" height="6" rx="3" fill="#818cf8"/>
+                            <path d="M86 44 L102 60 L66 96 L46 100 L50 80 Z" fill="url(#heroPencil)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+                            <circle cx="96" cy="24" r="7" fill="#fbbf24"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                        Passo 1 de 3
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">Em qual série você está?</h2>
+                    <p class="text-slate-500 text-sm mt-1">Escolha seu ano escolar para liberar 3 desafios inéditos feitos para o seu nível.</p>
+                </div>
             </div>
 
-            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+            <!-- Card 3D de Seleção -->
+            <div class="card-3d p-6 rounded-3xl space-y-5">
                 <div class="space-y-2">
-                    <label for="grade-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Série / Ano Escolar
+                    <label for="grade-select" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-600">
+                        Selecione sua Série / Ano Escolar
                     </label>
                     <div class="relative">
-                        <select id="grade-select" class="w-full appearance-none bg-slate-50 border-2 border-slate-200 hover:border-indigo-400 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-4 pr-10 text-base font-bold text-slate-800 focus:outline-none transition cursor-pointer">
-                            <option value="" disabled selected>Toque aqui para escolher sua série...</option>
+                        <select id="grade-select" class="w-full appearance-none bg-slate-50 border-2 border-indigo-200 hover:border-indigo-400 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-4 pr-11 text-sm sm:text-base font-bold text-slate-800 focus:outline-none transition cursor-pointer shadow-inner">
+                            <option value="" disabled selected>Toque aqui para escolher...</option>
                             
                             <optgroup label="Ensino Fundamental I (Anos Iniciais)">
                                 <option value="1EF" data-label="1º Ano - Fundamental">1º Ano do Ensino Fundamental</option>
@@ -119,15 +225,17 @@
                                 <option value="3EM" data-label="3º Ano - Ensino Médio">3º Ano do Ensino Médio</option>
                             </optgroup>
                         </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-indigo-600">
-                            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-indigo-600">
+                            <div class="bg-indigo-100 p-1.5 rounded-xl">
+                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <button type="button" onclick="confirmGradeSelection()" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-base py-4 rounded-2xl shadow-lg shadow-indigo-600/20 transition flex items-center justify-center space-x-2">
+                <button type="button" onclick="confirmGradeSelection()" class="w-full btn-3d-primary text-white font-extrabold text-base py-4 rounded-2xl flex items-center justify-center space-x-2">
                     <span>Ver Temas de Hoje</span>
-                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
                 </button>
             </div>
         </section>
@@ -135,23 +243,23 @@
         <!-- TELA 2: TEMAS DIÁRIOS -->
         <section id="step-topics" class="hidden fade-in space-y-6">
             <div class="flex items-center justify-between">
-                <button onclick="resetToHome()" class="text-slate-500 hover:text-indigo-600 text-sm font-medium flex items-center transition">
-                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> Trocar série
+                <button type="button" onclick="resetToHome()" class="bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5"></i> Trocar série
                 </button>
-                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full flex items-center">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1"></i> Desafios de Hoje
+                <span class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm flex items-center">
+                    <i data-lucide="flame" class="w-3.5 h-3.5 mr-1"></i> Desafios de Hoje
                 </span>
             </div>
 
             <div class="space-y-1">
-                <h2 class="text-2xl font-extrabold text-slate-900">Escolha um tema para escrever</h2>
-                <p class="text-slate-500 text-sm">Selecionamos 3 propostas hoje para o <strong id="topic-grade-label" class="text-indigo-600"></strong>.</p>
+                <h2 class="text-2xl font-extrabold text-slate-900">Escolha 1 tema para escrever</h2>
+                <p class="text-slate-500 text-sm">Propostas preparadas hoje para o <strong id="topic-grade-label" class="text-indigo-600"></strong>.</p>
             </div>
 
             <!-- Loading dos temas -->
             <div id="topics-loader" class="py-12 flex flex-col items-center justify-center space-y-3">
                 <div class="spinner"></div>
-                <p class="text-sm font-medium text-slate-500 animate-pulse">Preparando seus 3 temas diários...</p>
+                <p class="text-sm font-bold text-indigo-600 animate-pulse">Gerando seus 3 temas diários...</p>
             </div>
 
             <!-- Lista dos 3 Temas -->
@@ -161,32 +269,32 @@
         <!-- TELA 3: PRODUÇÃO / ENVIO DA REDAÇÃO -->
         <section id="step-write" class="hidden fade-in space-y-5">
             <div class="flex items-center justify-between">
-                <button onclick="backToTopics()" class="text-slate-500 hover:text-indigo-600 text-sm font-medium flex items-center transition">
-                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> Escolher outro tema
+                <button type="button" onclick="backToTopics()" class="bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5"></i> Outros temas
                 </button>
-                <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">Passo 3 de 3</span>
+                <span class="bg-indigo-600 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm">Passo 3 de 3</span>
             </div>
 
-            <!-- Card do Tema Escolhido -->
-            <div class="bg-white border-l-4 border-indigo-600 rounded-2xl p-4 shadow-sm space-y-1.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" id="selected-topic-genre">Gênero Textual</span>
-                <h3 class="font-bold text-slate-900 text-lg leading-snug" id="selected-topic-title">Título do Tema</h3>
-                <p class="text-xs text-slate-500 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
+            <!-- Card 3D do Tema Escolhido -->
+            <div class="card-3d border-l-4 border-l-indigo-600 rounded-2xl p-4 space-y-1.5">
+                <span class="inline-block bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md" id="selected-topic-genre">Gênero Textual</span>
+                <h3 class="font-extrabold text-slate-900 text-lg leading-snug" id="selected-topic-title">Título do Tema</h3>
+                <p class="text-xs text-slate-600 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
             </div>
 
             <!-- Seletor das 3 Opções de Envio -->
             <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Como você quer enviar sua redação?</label>
-                <div class="grid grid-cols-3 gap-2 bg-slate-200/70 p-1.5 rounded-2xl">
-                    <button type="button" onclick="switchInputMode('text')" id="tab-text" class="tab-btn bg-white text-indigo-600 shadow-sm rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Como você quer produzir sua redação?</label>
+                <div class="grid grid-cols-3 gap-2 bg-slate-200/80 p-1.5 rounded-2xl shadow-inner">
+                    <button type="button" onclick="switchInputMode('text')" id="tab-text" class="tab-btn bg-white text-indigo-600 shadow-md rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
                         <i data-lucide="keyboard" class="w-4 h-4"></i>
                         <span>Digitar</span>
                     </button>
-                    <button type="button" onclick="switchInputMode('camera')" id="tab-camera" class="tab-btn text-slate-600 hover:text-slate-900 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+                    <button type="button" onclick="switchInputMode('camera')" id="tab-camera" class="tab-btn text-slate-600 hover:text-slate-900 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
                         <i data-lucide="camera" class="w-4 h-4"></i>
                         <span>Foto Caderno</span>
                     </button>
-                    <button type="button" onclick="switchInputMode('file')" id="tab-file" class="tab-btn text-slate-600 hover:text-slate-900 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
+                    <button type="button" onclick="switchInputMode('file')" id="tab-file" class="tab-btn text-slate-600 hover:text-slate-900 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition">
                         <i data-lucide="file-up" class="w-4 h-4"></i>
                         <span>PDF / JPEG</span>
                     </button>
@@ -195,23 +303,23 @@
 
             <!-- MODO 1: DIGITAR TEXTO (SEM CORRETOR AUTOMÁTICO) -->
             <div id="mode-text" class="space-y-3">
-                <div class="bg-amber-50 border border-amber-200 text-amber-800 px-3.5 py-2 rounded-xl text-xs flex items-center space-x-2">
+                <div class="bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2.5 rounded-2xl text-xs flex items-center space-x-2 shadow-sm">
                     <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
-                    <span><strong>Modo Prova Real:</strong> O corretor automático do teclado está desativado para avaliar sua ortografia real.</span>
+                    <span><strong>Corretor do teclado desativado:</strong> Escreva com atenção para avaliarmos sua ortografia real!</span>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-200 transition">
+                <div class="card-3d rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-400 transition">
                     <input type="text" id="essay-title-input" 
                         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
-                        placeholder="Dê um título para sua redação (opcional)..." 
-                        class="w-full px-4 py-3 text-sm font-semibold border-b border-slate-100 focus:outline-none bg-slate-50/50">
+                        placeholder="Título da sua redação (opcional)..." 
+                        class="w-full px-4 py-3.5 text-sm font-bold border-b border-slate-100 focus:outline-none bg-indigo-50/40 text-slate-800">
                     
                     <textarea id="essay-textarea" rows="10" 
                         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
-                        placeholder="Comece a escrever sua redação aqui... Atenção à ortografia, acentuação e pontuação!" 
-                        class="w-full p-4 text-sm sm:text-base text-slate-800 focus:outline-none resize-y leading-relaxed select-text"></textarea>
+                        placeholder="Escreva sua redação aqui... Capriche nas ideias, nos parágrafos e na pontuação!" 
+                        class="w-full p-4 text-sm sm:text-base text-slate-800 focus:outline-none resize-y leading-relaxed select-text bg-white"></textarea>
                     
-                    <div class="bg-slate-50 px-4 py-2 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+                    <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex justify-between items-center text-xs font-bold text-slate-400">
                         <span id="word-count">0 palavras</span>
                         <span id="char-count">0 caracteres</span>
                     </div>
@@ -220,50 +328,50 @@
 
             <!-- MODO 2: TIRAR FOTO DO CADERNO -->
             <div id="mode-camera" class="hidden space-y-3">
-                <div class="bg-white border-2 border-dashed border-indigo-200 rounded-2xl p-6 text-center space-y-4">
-                    <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto">
-                        <i data-lucide="camera" class="w-7 h-7"></i>
+                <div class="card-3d border-2 border-dashed border-indigo-300 rounded-3xl p-6 text-center space-y-4">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-2xl shadow-lg flex items-center justify-center mx-auto">
+                        <i data-lucide="camera" class="w-8 h-8"></i>
                     </div>
                     <div class="space-y-1">
-                        <h4 class="font-bold text-slate-800">Fotografe a folha do seu caderno</h4>
-                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Certifique-se de que o local esteja bem iluminado e a letra esteja legível na foto.</p>
+                        <h4 class="font-extrabold text-slate-800 text-base">Fotografe a folha do caderno</h4>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Tire uma foto bem iluminada e nítida para que o aplicativo consiga ler sua letra.</p>
                     </div>
                     <input type="file" id="camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleFileSelect(event, 'camera')">
-                    <button type="button" onclick="document.getElementById('camera-input').click()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition inline-flex items-center space-x-2">
+                    <button type="button" onclick="document.getElementById('camera-input').click()" class="btn-3d-primary text-white font-extrabold text-sm px-6 py-3.5 rounded-2xl inline-flex items-center space-x-2">
                         <i data-lucide="aperture" class="w-4 h-4"></i>
-                        <span>Abrir Câmera do Celular</span>
+                        <span>Abrir Câmera</span>
                     </button>
                 </div>
             </div>
 
             <!-- MODO 3: ANEXAR PDF OU JPEG -->
             <div id="mode-file" class="hidden space-y-3">
-                <div class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center space-y-4">
-                    <div class="w-14 h-14 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center mx-auto">
-                        <i data-lucide="file-text" class="w-7 h-7"></i>
+                <div class="card-3d border-2 border-dashed border-slate-300 rounded-3xl p-6 text-center space-y-4">
+                    <div class="w-16 h-16 bg-gradient-to-br from-slate-700 to-slate-900 text-white rounded-2xl shadow-lg flex items-center justify-center mx-auto">
+                        <i data-lucide="file-text" class="w-8 h-8"></i>
                     </div>
                     <div class="space-y-1">
-                        <h4 class="font-bold text-slate-800">Anexar arquivo da redação</h4>
-                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Selecione um arquivo em formato <strong>PDF</strong> ou imagem <strong>JPEG / PNG</strong> do seu aparelho.</p>
+                        <h4 class="font-extrabold text-slate-800 text-base">Anexar arquivo da redação</h4>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto">Escolha um arquivo em <strong>PDF</strong> ou imagem <strong>JPEG / PNG</strong> salvo no celular.</p>
                     </div>
                     <input type="file" id="doc-input" accept=".pdf,image/jpeg,image/png,image/jpg" class="hidden" onchange="handleFileSelect(event, 'file')">
-                    <button type="button" onclick="document.getElementById('doc-input').click()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition inline-flex items-center space-x-2">
+                    <button type="button" onclick="document.getElementById('doc-input').click()" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg transition inline-flex items-center space-x-2">
                         <i data-lucide="folder-open" class="w-4 h-4"></i>
-                        <span>Escolher Arquivo (PDF / JPEG)</span>
+                        <span>Selecionar Arquivo</span>
                     </button>
                 </div>
             </div>
 
             <!-- Preview do Arquivo / Foto Selecionado -->
-            <div id="attachment-preview" class="hidden bg-white p-4 rounded-2xl border border-indigo-200 shadow-sm flex items-center justify-between">
+            <div id="attachment-preview" class="hidden card-3d p-4 rounded-2xl border border-indigo-200 flex items-center justify-between">
                 <div class="flex items-center space-x-3 overflow-hidden">
-                    <img id="preview-thumb" src="" alt="Preview" class="w-12 h-12 rounded-lg object-cover hidden border border-slate-200">
-                    <div id="preview-pdf-icon" class="w-12 h-12 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center hidden flex-shrink-0">
+                    <img id="preview-thumb" src="" alt="Preview" class="w-12 h-12 rounded-xl object-cover hidden border border-slate-200">
+                    <div id="preview-pdf-icon" class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center hidden flex-shrink-0">
                         <i data-lucide="file-text" class="w-6 h-6"></i>
                     </div>
                     <div class="truncate">
-                        <p id="preview-filename" class="text-sm font-bold text-slate-800 truncate">arquivo.jpg</p>
-                        <p id="preview-filesize" class="text-xs text-slate-400">Pronto para correção</p>
+                        <p id="preview-filename" class="text-sm font-extrabold text-slate-800 truncate">arquivo.jpg</p>
+                        <p id="preview-filesize" class="text-xs text-emerald-600 font-semibold">Pronto para correção</p>
                     </div>
                 </div>
                 <button type="button" onclick="clearAttachment()" class="p-2 text-slate-400 hover:text-rose-600 transition">
@@ -271,8 +379,8 @@
                 </button>
             </div>
 
-            <!-- Botão Enviar para Correção -->
-            <button type="button" onclick="submitEssay()" id="submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-base py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center space-x-2">
+            <!-- Botão 3D Enviar para Correção -->
+            <button type="button" onclick="submitEssay()" id="submit-btn" class="w-full btn-3d-emerald text-white font-extrabold text-base py-4 rounded-2xl flex items-center justify-center space-x-2">
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                 <span>Corrigir Minha Redação Agora</span>
             </button>
@@ -284,64 +392,64 @@
             <div id="correction-loader" class="py-16 flex flex-col items-center justify-center text-center space-y-4">
                 <div class="spinner"></div>
                 <div class="space-y-1">
-                    <h3 class="font-bold text-slate-800 text-lg">Lendo e avaliando sua redação...</h3>
-                    <p class="text-xs text-slate-500 max-w-xs mx-auto">Verificando ortografia, estrutura, coerência e adequação ao tema proposto.</p>
+                    <h3 class="font-extrabold text-slate-800 text-lg">Lendo e avaliando sua redação...</h3>
+                    <p class="text-xs text-slate-500 max-w-xs mx-auto">Analisando ortografia, estrutura, coerência e adequação ao tema proposto.</p>
                 </div>
             </div>
 
             <!-- Conteúdo do Resultado -->
             <div id="correction-content" class="hidden space-y-5">
-                <!-- Card de Nota e Diagnóstico -->
-                <div id="score-card" class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl p-6 shadow-lg relative overflow-hidden transition-colors">
+                <!-- Card 3D de Nota e Diagnóstico -->
+                <div id="score-card" class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden transition-colors">
                     <div class="relative z-10 flex items-center justify-between gap-3">
                         <div class="space-y-1">
-                            <span class="bg-white/20 text-xs font-bold px-2.5 py-1 rounded-full">Avaliação Concluída</span>
+                            <span class="bg-white/20 text-xs font-extrabold px-3 py-1 rounded-full">Avaliação Concluída</span>
                             <h2 class="text-xl sm:text-2xl font-extrabold leading-tight pt-1" id="result-headline">Diagnóstico do Texto</h2>
                             <p class="text-white/90 text-xs sm:text-sm" id="result-encouragement">Resumo da avaliação.</p>
                         </div>
-                        <div id="score-badge" class="bg-white text-indigo-700 rounded-2xl p-3.5 text-center shadow-md min-w-[84px] flex-shrink-0">
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Nota</span>
+                        <div id="score-badge" class="bg-white text-indigo-700 rounded-2xl p-3.5 text-center shadow-lg min-w-[86px] flex-shrink-0">
+                            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Nota</span>
                             <span class="text-2xl sm:text-3xl font-black" id="result-score">0.0</span>
                         </div>
                     </div>
 
                     <!-- Botão Ouvir Feedback -->
-                    <div class="relative z-10 mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
-                        <span class="text-xs text-white/80 font-medium">Prefere escutar a correção?</span>
-                        <button type="button" id="listen-feedback-btn" onclick="toggleFeedbackAudio()" class="bg-white/20 hover:bg-white/30 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center space-x-1.5 backdrop-blur-sm">
-                            <i data-lucide="volume-2" id="listen-icon" class="w-4 h-4"></i>
+                    <div class="relative z-10 mt-4 pt-3.5 border-t border-white/20 flex items-center justify-between">
+                        <span class="text-xs text-white/90 font-semibold">Prefere escutar a correção?</span>
+                        <button type="button" id="listen-feedback-btn" onclick="toggleFeedbackAudio()" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-95 text-xs font-extrabold px-4 py-2 rounded-xl shadow-md transition flex items-center space-x-1.5">
+                            <i data-lucide="volume-2" id="listen-icon" class="w-4 h-4 text-indigo-600"></i>
                             <span id="listen-text">Ouvir Feedback</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Transcrição (caso tenha sido enviada foto ou PDF) -->
-                <div id="transcription-box" class="hidden bg-slate-100 rounded-2xl p-4 space-y-1.5 border border-slate-200">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center">
+                <div id="transcription-box" class="hidden card-3d rounded-2xl p-4 space-y-1.5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center">
                         <i data-lucide="scan-text" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Texto lido do seu arquivo/foto:
                     </h4>
                     <p id="result-transcription" class="text-xs text-slate-600 italic leading-relaxed select-text"></p>
                 </div>
 
-                <!-- Pontos Fortes (se houver) -->
-                <div id="strengths-card" class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 space-y-3">
-                    <h3 class="font-bold text-emerald-700 flex items-center text-base">
+                <!-- Pontos Fortes -->
+                <div id="strengths-card" class="card-3d rounded-2xl p-5 border-l-4 border-l-emerald-500 space-y-3">
+                    <h3 class="font-extrabold text-emerald-700 flex items-center text-base">
                         <i data-lucide="check-circle" class="w-5 h-5 mr-2 text-emerald-500"></i> Pontos positivos observados
                     </h3>
                     <ul id="result-strengths" class="space-y-2 text-sm text-slate-700"></ul>
                 </div>
 
                 <!-- Erros e O que melhorar -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-rose-100 space-y-3">
-                    <h3 class="font-bold text-rose-700 flex items-center text-base">
-                        <i data-lucide="alert-triangle" class="w-5 h-5 mr-2 text-rose-500"></i> Erros encontrados e o que precisa melhorar
+                <div class="card-3d rounded-2xl p-5 border-l-4 border-l-rose-500 space-y-3">
+                    <h3 class="font-extrabold text-rose-700 flex items-center text-base">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 mr-2 text-rose-500"></i> Erros encontrados e o que melhorar
                     </h3>
                     <ul id="result-improvements" class="space-y-2.5 text-sm text-slate-700"></ul>
                 </div>
 
-                <!-- Dica de Ouro / Como Reescrever -->
-                <div class="bg-indigo-50 rounded-2xl p-5 border border-indigo-100 space-y-2">
-                    <h3 class="font-bold text-indigo-800 flex items-center text-sm">
+                <!-- Dica Prática do Professor -->
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-5 border border-indigo-200 shadow-sm space-y-2">
+                    <h3 class="font-extrabold text-indigo-900 flex items-center text-sm">
                         <i data-lucide="award" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Orientação Prática do Professor
                     </h3>
                     <p id="result-golden-tip" class="text-sm text-indigo-950 leading-relaxed"></p>
@@ -349,12 +457,12 @@
 
                 <!-- Botões de Ação Final -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    <button onclick="backToTopics()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center space-x-2">
+                    <button type="button" onclick="backToTopics()" class="btn-3d-primary text-white font-extrabold py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                         <span>Fazer Outro Tema Hoje</span>
                     </button>
-                    <button onclick="editCurrentEssay()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center space-x-2">
-                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                    <button type="button" onclick="editCurrentEssay()" class="card-3d text-slate-800 font-extrabold py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
+                        <i data-lucide="edit-3" class="w-4 h-4 text-indigo-600"></i>
                         <span>Reescrever e Melhorar Nota</span>
                     </button>
                 </div>
@@ -363,9 +471,42 @@
 
     </main>
 
-    <!-- Caixa de Mensagem Customizada -->
+    <!-- MODAL DE INSTRUÇÕES DE INSTALAÇÃO (ANDROID / IPHONE) -->
+    <div id="install-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-lg">Instalar no Celular</h3>
+                </div>
+                <button type="button" onclick="closeInstallModal()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-xl">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Adicione o <strong>Produtor Textual</strong> à tela inicial para abrir como um aplicativo nativo:
+            </p>
+            <div class="space-y-2.5 text-xs">
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
+                    <p class="font-extrabold text-indigo-700">No Android (Chrome):</p>
+                    <p class="text-slate-600">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</p>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
+                    <p class="font-extrabold text-pink-600">No iPhone / iPad (Safari):</p>
+                    <p class="text-slate-600">Toque no botão <strong>Compartilhar</strong> na barra inferior e escolha <strong>"Adicionar à Tela de Início"</strong>.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeInstallModal()" class="w-full btn-3d-primary text-white font-extrabold py-3 rounded-2xl text-sm">
+                Entendi!
+            </button>
+        </div>
+    </div>
+
+    <!-- CAIXA DE MENSAGEM CUSTOMIZADA (TOAST) -->
     <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300 max-w-sm w-[90%]">
-        <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-3 text-sm font-medium">
+        <div class="bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 text-sm font-semibold border border-slate-700">
             <i data-lucide="info" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
             <span id="toast-message">Mensagem aqui</span>
         </div>
@@ -375,7 +516,7 @@
         // ==========================================
         // CONFIGURAÇÃO DA API GEMINI E ESTADO GLOBAL
         // ==========================================
-        const apiKey = ""; // Preenchido automaticamente pelo ambiente em tempo de execução
+        const apiKey = ""; // Preenchido automaticamente no ambiente Gemini; se vazio no GitHub, usa motor local inteligente.
 
         let appState = {
             selectedGrade: null,
@@ -387,19 +528,143 @@
             attachedFileName: null,
             lastFeedback: null,
             audioElement: null,
-            isPlayingAudio: false
+            isPlayingAudio: false,
+            deferredPrompt: null
         };
 
         // ==========================================
-        // INICIALIZAÇÃO E PWA SERVICE WORKER
+        // INICIALIZAÇÃO, INSTALAÇÃO PWA E NAVEGAÇÃO
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             setupTextareaCounters();
             registerServiceWorker();
+            checkStandaloneMode();
         });
-// ... existing code ... -->
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            appState.deferredPrompt = e;
+            const banner = document.getElementById('install-banner');
+            if (banner) banner.classList.remove('hidden');
+        });
+
+        function checkStandaloneMode() {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                const banner = document.getElementById('install-banner');
+                if (banner) banner.classList.add('hidden');
+            }
+        }
+
+        async function triggerInstallApp() {
+            if (appState.deferredPrompt) {
+                appState.deferredPrompt.prompt();
+                const { outcome } = await appState.deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    dismissInstallBanner();
+                }
+                appState.deferredPrompt = null;
+            } else {
+                document.getElementById('install-modal').classList.remove('hidden');
+                lucide.createIcons();
+            }
+        }
+
+        function closeInstallModal() {
+            document.getElementById('install-modal').classList.add('hidden');
+        }
+
+        function dismissInstallBanner() {
+            document.getElementById('install-banner').classList.add('hidden');
+        }
+
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 4000);
+        }
+
+        function showSection(sectionId) {
+            ['step-grade', 'step-topics', 'step-write', 'step-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function resetToHome() {
+            stopFeedbackAudio();
+            document.getElementById('change-grade-btn').classList.add('hidden');
+            showSection('step-grade');
+        }
+
+        // ==========================================
+        // PASSO 1: CONFIRMAÇÃO DA SÉRIE NO DROPDOWN
+        // ==========================================
+        function confirmGradeSelection() {
+            const selectEl = document.getElementById('grade-select');
+            const gradeId = selectEl.value;
+
+            if (!gradeId) {
+                showToast("Por favor, escolha sua série no menu antes de continuar.");
+                selectEl.focus();
+                return;
+            }
+
+            const selectedOption = selectEl.options[selectEl.selectedIndex];
+            const gradeLabel = selectedOption.getAttribute('data-label') || selectedOption.textContent;
+
+            appState.selectedGrade = { id: gradeId, label: gradeLabel };
+
+            document.getElementById('current-grade-badge').textContent = gradeLabel;
+            document.getElementById('change-grade-btn').classList.remove('hidden');
+            document.getElementById('topic-grade-label').textContent = gradeLabel;
+
+            showSection('step-topics');
+            loadDailyTopics();
+        }
+
+        // ==========================================
+        // PASSO 2: GERAÇÃO DOS 3 TEMAS DIÁRIOS
+        // ==========================================
+        async function loadDailyTopics() {
+            const loader = document.getElementById('topics-loader');
+            const list = document.getElementById('topics-list');
+            
+            loader.classList.remove('hidden');
+            list.classList.add('hidden');
+
+            const todayKey = new Date().toISOString().split('T')[0];
+            const cacheKey = `produtor_textual_topics_${appState.selectedGrade.id}_${todayKey}`;
+            const cached = localStorage.getItem(cacheKey);
+
+            if (cached) {
+                try {
+                    appState.dailyTopics = JSON.parse(cached);
+                    renderTopicsList();
+                    return;
+                } catch (e) {
+                    localStorage.removeItem(cacheKey);
+                }
+            }
+
             try {
+                if (!apiKey) {
+                    throw new Error("Sem chave externa configurada, usando banco diário inteligente.");
+                }
+
                 const prompt = `Gere exatamente 3 propostas de temas de redação criativos, atuais e rigorosamente adequados à faixa etária e nível cognitivo de um aluno brasileiro do ${appState.selectedGrade.label}. 
                 Diretrizes obrigatórias por etapa escolar:
                 - 1º ao 3º ano do Ensino Fundamental: temas lúdicos, concretos e do universo infantil (bilhetes, relatos de experiência, pequenas histórias com começo, meio e fim, fábulas).
@@ -410,7 +675,112 @@
 
                 const payload = {
                     contents: [{ parts: [{ text: prompt }] }],
-// ... existing code ... -->
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                topics: {
+                                    type: "ARRAY",
+                                    items: {
+                                        type: "OBJECT",
+                                        properties: {
+                                            title: { type: "STRING" },
+                                            genre: { type: "STRING" },
+                                            description: { type: "STRING" },
+                                            tip: { type: "STRING" }
+                                        },
+                                        required: ["title", "genre", "description", "tip"]
+                                    }
+                                }
+                            },
+                            required: ["topics"]
+                        }
+                    }
+                };
+
+                const response = await fetchWithBackoff(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                    payload
+                );
+
+                const resultText = response.candidates?.[0]?.content?.parts?.[0]?.text;
+                const parsed = JSON.parse(resultText);
+                
+                if (parsed.topics && parsed.topics.length > 0) {
+                    appState.dailyTopics = parsed.topics.slice(0, 3);
+                    localStorage.setItem(cacheKey, JSON.stringify(appState.dailyTopics));
+                } else {
+                    throw new Error("Formato inesperado");
+                }
+            } catch (error) {
+                appState.dailyTopics = getDailyRotatedTopics(appState.selectedGrade.id);
+                localStorage.setItem(cacheKey, JSON.stringify(appState.dailyTopics));
+            }
+
+            renderTopicsList();
+        }
+
+        function renderTopicsList() {
+            const loader = document.getElementById('topics-loader');
+            const list = document.getElementById('topics-list');
+            
+            const badgeColors = [
+                'from-indigo-600 to-blue-600',
+                'from-purple-600 to-pink-600',
+                'from-amber-500 to-orange-600'
+            ];
+
+            list.innerHTML = appState.dailyTopics.map((topic, index) => `
+                <div onclick="selectTopic(${index})" class="card-3d rounded-3xl p-5 cursor-pointer group relative overflow-hidden">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-gradient-to-r ${badgeColors[index % 3]} text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
+                                    Opção ${index + 1}
+                                </span>
+                                <span class="bg-indigo-50 text-indigo-700 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-indigo-100">
+                                    ${topic.genre}
+                                </span>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg group-hover:text-indigo-600 transition leading-snug">
+                                ${topic.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                ${topic.description}
+                            </p>
+                            <div class="pt-1 flex items-center text-xs text-amber-700 font-bold">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5 mr-1.5 text-amber-500 flex-shrink-0"></i>
+                                <span>Dica: ${topic.tip}</span>
+                            </div>
+                        </div>
+                        <div class="bg-indigo-100 group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white p-2.5 rounded-2xl transition flex-shrink-0 self-center shadow-sm">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            loader.classList.add('hidden');
+            list.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function selectTopic(index) {
+            appState.selectedTopic = appState.dailyTopics[index];
+            document.getElementById('selected-topic-genre').textContent = appState.selectedTopic.genre;
+            document.getElementById('selected-topic-title').textContent = appState.selectedTopic.title;
+            document.getElementById('selected-topic-desc').textContent = appState.selectedTopic.description;
+
+            document.getElementById('essay-title-input').value = '';
+            document.getElementById('essay-textarea').value = '';
+            updateCounters();
+            clearAttachment();
+            switchInputMode('text');
+
+            showSection('step-write');
+        }
+
         function backToTopics() {
             stopFeedbackAudio();
             showSection('step-topics');
@@ -426,11 +796,11 @@
                 const btn = document.getElementById(`tab-${m}`);
                 const panel = document.getElementById(`mode-${m}`);
                 if (m === mode) {
-                    btn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+                    btn.classList.add('bg-white', 'text-indigo-600', 'shadow-md');
                     btn.classList.remove('text-slate-600');
                     panel.classList.remove('hidden');
                 } else {
-                    btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-md');
                     btn.classList.add('text-slate-600');
                     panel.classList.add('hidden');
                 }
@@ -521,6 +891,17 @@
 
             try {
                 const isAttachment = (appState.inputMode === 'camera' || appState.inputMode === 'file');
+
+                if (!apiKey) {
+                    if (isAttachment) {
+                        throw new Error("Para ler fotos do caderno ou PDFs no GitHub Pages, configure uma chave gratuita da API Gemini no código.");
+                    }
+                    // Avaliação local rigorosa de contingência quando executado sem chave de API externa
+                    await new Promise(r => setTimeout(r, 1200));
+                    const localFeedback = evaluateTextLocally(typedText, typedTitle);
+                    renderFeedback(localFeedback, false);
+                    return;
+                }
                 
                 const systemInstruction = `Você é um corretor rigoroso, justo e pedagógico de Língua Portuguesa e Redação do aplicativo "Produtor Textual".
                 Avalie a redação de um aluno do ${appState.selectedGrade.label}.
@@ -561,21 +942,13 @@
                         responseSchema: {
                             type: "OBJECT",
                             properties: {
-                                score: { type: "STRING", description: "Nota justa e rigorosa de 0.0 a 10.0 (ex: 3.5, 6.0, 8.5)" },
-                                headline: { type: "STRING", description: "Diagnóstico direto e sincero (ex: Precisa melhorar bastante, Texto mediano, Excelente redação)" },
-                                encouragement: { type: "STRING", description: "Frase realista orientando o aluno sobre o nível atual do texto" },
-                                transcribedText: { type: "STRING", description: "Transcrição fiel do texto caso tenha sido enviado por foto/PDF, ou vazio se foi digitado" },
-                                strengths: {
-                                    type: "ARRAY",
-                                    items: { type: "STRING" },
-                                    description: "Pontos positivos reais (se o texto for muito ruim, seja breve e honesto sem inventar elogios falsos)"
-                                },
-                                improvements: {
-                                    type: "ARRAY",
-                                    items: { type: "STRING" },
-                                    description: "Lista detalhada dos erros reais de ortografia, pontuação, coerência e estrutura encontrados no texto"
-                                },
-                                goldenTip: { type: "STRING", description: "Orientação prática mostrando como corrigir os principais problemas e elevar a nota" }
+                                score: { type: "STRING" },
+                                headline: { type: "STRING" },
+                                encouragement: { type: "STRING" },
+                                transcribedText: { type: "STRING" },
+                                strengths: { type: "ARRAY", items: { type: "STRING" } },
+                                improvements: { type: "ARRAY", items: { type: "STRING" } },
+                                goldenTip: { type: "STRING" }
                             },
                             required: ["score", "headline", "encouragement", "strengths", "improvements", "goldenTip"]
                         }
@@ -592,23 +965,101 @@
                 renderFeedback(feedback, isAttachment);
 
             } catch (error) {
-                console.error(error);
-                showToast("Não foi possível conectar ao corretor agora. Verifique sua internet ou chave de API.");
+                showToast(error.message || "Não foi possível concluir a correção agora.");
                 showSection('step-write');
             }
+        }
+
+        // Avaliador rigoroso de contingência caso rode sem API externa
+        function evaluateTextLocally(text, title) {
+            const words = text.split(/\s+/).filter(Boolean);
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 2);
+            const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0);
+            const gradeId = appState.selectedGrade.id;
+
+            let minWords = 40;
+            if (['6EF', '7EF', '8EF', '9EF'].includes(gradeId)) minWords = 90;
+            if (gradeId.includes('EM')) minWords = 150;
+
+            let score = 10.0;
+            const improvements = [];
+            const strengths = [];
+
+            if (words.length < minWords) {
+                const ratio = words.length / minWords;
+                score -= Math.min(5.5, (1 - ratio) * 6.5);
+                improvements.push(`Texto muito curto para o ${appState.selectedGrade.label}: você escreveu ${words.length} palavras, mas o esperado para sua série é pelo menos ${minWords} palavras para desenvolver bem o assunto.`);
+            } else {
+                strengths.push("Extensão adequada de palavras para o nível da sua série.");
+            }
+
+            if (paragraphs.length < 2 && !['1EF', '2EF'].includes(gradeId)) {
+                score -= 1.5;
+                improvements.push("Falta divisão em parágrafos. Organize seu texto em introdução, desenvolvimento e conclusão.");
+            } else if (paragraphs.length >= 3) {
+                strengths.push("Boa divisão estrutural em parágrafos.");
+            }
+
+            if (sentences.length < 2) {
+                score -= 1.5;
+                improvements.push("Pouca pontuação final (. ! ?). Evite escrever frases longas demais sem ponto final.");
+            }
+
+            if (/^[a-zà-ú]/.test(text.trim())) {
+                score -= 0.8;
+                improvements.push("O texto começou com letra minúscula. Sempre inicie frases e parágrafos com letra maiúscula.");
+            }
+
+            const commonErrors = [
+                { regex: /\b(vc|vcs|tb|tbm|pq|kd|oq|hj|mto)\b/gi, msg: "Evite abreviações de internet (como 'vc', 'tb', 'pq', 'hj') em redações escolares." },
+                { regex: /\b(agente)\b/gi, msg: "Atenção à expressão 'a gente' (separado, quando significa 'nós'); 'agente' junto refere-se a profissão." },
+                { regex: /\b(mais)\s+(ou\s+menos|porem|entretanto|nao|não|eu|ele|ela|isso)\b/gi, msg: "Verifique o uso de 'mas' (ideia contrária) versus 'mais' (quantidade)." },
+                { regex: /\b(menas)\b/gi, msg: "A palavra 'menas' não existe na língua portuguesa; o correto é sempre 'menos'." },
+                { regex: /\b(concerteza)\b/gi, msg: "Escreve-se 'com certeza' (separado)." }
+            ];
+
+            commonErrors.forEach(rule => {
+                if (rule.regex.test(text)) {
+                    score -= 0.8;
+                    improvements.push(rule.msg);
+                }
+            });
+
+            score = Math.max(1.0, Math.min(9.5, score));
+            if (improvements.length === 0) {
+                improvements.push("Revise a escolha de palavras para evitar repetições e aprofunde ainda mais seus argumentos.");
+            }
+
+            let headline = "Texto bem estruturado";
+            let encouragement = "Você atendeu aos critérios básicos da sua série, mas ainda há pontos para lapidar.";
+            if (score < 5.0) {
+                headline = "Nota baixa: precisa melhorar bastante";
+                encouragement = "Seu texto ficou abaixo do esperado para a sua série. Leia os apontamentos abaixo e reescreva.";
+            } else if (score < 7.0) {
+                headline = "Desempenho mediano";
+                encouragement = "Você iniciou a proposta, mas faltou desenvolvimento e cuidado com a escrita.";
+            }
+
+            return {
+                score: score.toFixed(1),
+                headline,
+                encouragement,
+                strengths,
+                improvements,
+                goldenTip: `Releia o tema "${appState.selectedTopic.title}", planeje antes o que vai colocar no início, meio e fim, e revise cada frase em voz baixa para corrigir pontuação e ortografia.`
+            };
         }
 
         function renderFeedback(data, showTranscription) {
             appState.lastFeedback = data;
             stopFeedbackAudio();
 
-            const numericScore = parseFloat(data.score.replace(',', '.')) || 0;
+            const numericScore = parseFloat(String(data.score).replace(',', '.')) || 0;
             const scoreCard = document.getElementById('score-card');
             const scoreBadge = document.getElementById('score-badge');
 
-            // Ajusta visual do cartão conforme a nota real obtida
-            scoreCard.className = "text-white rounded-3xl p-6 shadow-lg relative overflow-hidden transition-colors ";
-            scoreBadge.className = "bg-white rounded-2xl p-3.5 text-center shadow-md min-w-[84px] flex-shrink-0 ";
+            scoreCard.className = "text-white rounded-3xl p-6 shadow-xl relative overflow-hidden transition-colors ";
+            scoreBadge.className = "bg-white rounded-2xl p-3.5 text-center shadow-lg min-w-[86px] flex-shrink-0 ";
 
             if (numericScore >= 7.0) {
                 scoreCard.classList.add("bg-gradient-to-br", "from-emerald-600", "to-teal-700");
@@ -625,7 +1076,6 @@
             document.getElementById('result-headline').textContent = data.headline;
             document.getElementById('result-encouragement').textContent = data.encouragement;
 
-            // Transcrição
             const transBox = document.getElementById('transcription-box');
             if (showTranscription && data.transcribedText) {
                 document.getElementById('result-transcription').textContent = `"${data.transcribedText}"`;
@@ -634,7 +1084,6 @@
                 transBox.classList.add('hidden');
             }
 
-            // Pontos fortes
             const strengthsCard = document.getElementById('strengths-card');
             if (data.strengths && data.strengths.length > 0) {
                 strengthsCard.classList.remove('hidden');
@@ -648,7 +1097,6 @@
                 strengthsCard.classList.add('hidden');
             }
 
-            // Erros e melhorias
             document.getElementById('result-improvements').innerHTML = data.improvements.map(item => `
                 <li class="flex items-start space-x-2">
                     <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 mt-1 flex-shrink-0"></i>
@@ -669,7 +1117,7 @@
         }
 
         // ==========================================
-        // LEITURA EM VOZ ALTA DO FEEDBACK (GEMINI TTS + FALLBACK)
+        // LEITURA EM VOZ ALTA DO FEEDBACK
         // ==========================================
         function stopFeedbackAudio() {
             if (appState.audioElement) {
@@ -711,12 +1159,16 @@
 
             const fb = appState.lastFeedback;
             const melhoriasTexto = (fb.improvements || []).join('. ');
-            const speechScript = `Sua nota foi ${fb.score.replace('.', ' vírgula ')}. ${fb.headline}. ${fb.encouragement}. Veja o que você precisa melhorar na sua redação: ${melhoriasTexto}. Orientação do professor: ${fb.goldenTip}`;
+            const speechScript = `Sua nota foi ${String(fb.score).replace('.', ' vírgula ')}. ${fb.headline}. ${fb.encouragement}. Veja o que você precisa melhorar na sua redação: ${melhoriasTexto}. Orientação do professor: ${fb.goldenTip}`;
+
+            if (!apiKey) {
+                speakWithBrowserFallback(speechScript);
+                return;
+            }
 
             updateListenButtonUI('loading');
 
             try {
-                // Tenta gerar áudio natural com Gemini TTS
                 const payload = {
                     contents: [{
                         parts: [{ text: `Leia com voz clara, amigável e didática de professor em português do Brasil: ${speechScript}` }]
@@ -766,10 +1218,9 @@
 
                     await audio.play();
                 } else {
-                    throw new Error("Sem dados de áudio retornados");
+                    throw new Error("Sem dados de áudio");
                 }
             } catch (err) {
-                // Fallback automático para a síntese de voz do navegador
                 speakWithBrowserFallback(speechScript);
             }
         }
@@ -850,7 +1301,7 @@
         }
 
         // ==========================================
-        // REQUISIÇÃO COM EXPONENTIAL BACKOFF & FALLBACKS
+        // REQUISIÇÃO E BANCO ROTATIVO DIÁRIO POR SÉRIE
         // ==========================================
         async function fetchWithBackoff(url, payload, retries = 3, delay = 1000) {
             for (let i = 0; i < retries; i++) {
@@ -869,26 +1320,46 @@
             }
         }
 
-        function getFallbackTopics(gradeId) {
-            if (gradeId.includes('EM')) {
-                return [
-                    { title: "Os impactos da inteligência artificial na educação e no futuro do trabalho", genre: "Dissertativo-Argumentativo", description: "Reflita sobre como ferramentas digitais transformam o aprendizado e quais desafios éticos surgem.", tip: "Apresente uma proposta de intervenção detalhada na conclusão." },
-                    { title: "O papel da leitura na formação do pensamento crítico dos jovens brasileiros", genre: "Dissertativo-Argumentativo", description: "Discuta os obstáculos para o hábito da leitura no Brasil e caminhos para democratizar o acesso aos livros.", tip: "Use conectivos para articular bem seus argumentos entre os parágrafos." },
-                    { title: "Desafios para a preservação ambiental e o consumo consciente nas grandes cidades", genre: "Dissertativo-Argumentativo", description: "Analise como o estilo de vida urbano afeta o meio ambiente e o que pode ser feito.", tip: "Defenda uma tese clara logo no primeiro parágrafo." }
-                ];
-            } else if (['6EF', '7EF', '8EF', '9EF'].includes(gradeId)) {
-                return [
-                    { title: "Um dia sem internet: o que descobri ao desligar o celular", genre: "Crônica", description: "Conte uma história bem-humorada ou reflexiva sobre como seria passar 24 horas totalmente desconectado.", tip: "Observe os pequenos detalhes do cotidiano para criar sua crônica." },
-                    { title: "Carta aberta à minha escola sobre como tornar o recreio mais divertido e inclusivo", genre: "Carta Aberta", description: "Escreva propondo ideias criativas para melhorar a convivência entre todos os alunos.", tip: "Use argumentos convincentes e mantenha um tom respeitoso." },
-                    { title: "O mistério da biblioteca fechada", genre: "Narrativa de Mistério", description: "Imagine que você encontrou um livro antigo com um mapa escondido dentro da escola.", tip: "Crie suspense antes de revelar o final da história." }
-                ];
-            } else {
-                return [
-                    { title: "A aventura do animal de estimação que aprendeu a falar", genre: "História / Narrativa", description: "Imagine o que o seu bichinho favorito diria se pudesse conversar com você por um dia!", tip: "Não se esqueça de colocar começo, meio e fim na sua história." },
-                    { title: "Minha invenção maluca para ajudar o planeta", genre: "Texto Criativo", description: "Descreva uma máquina incrível que você inventou para limpar os rios ou plantar árvores.", tip: "Use bastante imaginação e explique como sua máquina funciona." },
-                    { title: "Um bilhete especial para o meu melhor amigo", genre: "Bilhete / Carta", description: "Escreva contando qual foi a brincadeira mais legal que vocês já fizeram juntos.", tip: "Lembre-se de colocar a data, o nome do amigo e assinar no final." }
-                ];
-            }
+        function getDailyRotatedTopics(gradeId) {
+            const dayIndex = Math.floor(Date.now() / 86400000);
+
+            const banks = {
+                fund1: [
+                    { title: "A aventura do animal de estimação que aprendeu a falar", genre: "História / Narrativa", description: "Imagine o que o seu bichinho favorito diria se pudesse conversar com você por um dia inteiro!", tip: "Coloque começo, meio e fim na sua história." },
+                    { title: "Minha invenção maluca para ajudar o planeta", genre: "Texto Criativo", description: "Descreva uma máquina incrível que você inventou para limpar os rios ou plantar muitas árvores.", tip: "Explique como sua máquina funciona e quem ela ajuda." },
+                    { title: "Um bilhete especial para o meu melhor amigo", genre: "Bilhete / Carta", description: "Escreva contando qual foi a brincadeira mais legal que vocês já fizeram juntos e convide-o para brincar.", tip: "Lembre-se da data, do nome do amigo e da sua assinatura." },
+                    { title: "O dia em que os brinquedos ganharam vida à noite", genre: "Conto Infantil", description: "Conte o que aconteceu no seu quarto quando todos foram dormir e os brinquedos começaram a conversar.", tip: "Use letras maiúsculas no início das frases." },
+                    { title: "A receita secreta da felicidade", genre: "Texto Instrucional", description: "Crie uma receita divertida com ingredientes como abraços, risadas e amizade.", tip: "Separe os ingredientes e o modo de preparo." },
+                    { title: "Uma viagem mágica dentro de um livro", genre: "Narrativa de Aventura", description: "Imagine que você abriu um livro e entrou dentro da história. Quem você encontrou lá?", tip: "Descreva o lugar onde você chegou." }
+                ],
+                fund2: [
+                    { title: "Um dia sem internet: o que descobri ao desligar o celular", genre: "Crônica do Cotidiano", description: "Conte uma história bem-humorada ou reflexiva sobre como seria passar 24 horas totalmente desconectado.", tip: "Observe os pequenos detalhes do dia a dia para enriquecer sua crônica." },
+                    { title: "Carta aberta à minha escola sobre como tornar o recreio mais inclusivo", genre: "Carta Aberta", description: "Escreva propondo ideias criativas para melhorar a convivência e integrar todos os estudantes.", tip: "Apresente argumentos claros e mantenha um tom respeitoso." },
+                    { title: "O mistério da biblioteca fechada", genre: "Narrativa de Mistério", description: "Imagine que você encontrou um livro antigo com um mapa escondido dentro da escola.", tip: "Crie suspense antes de revelar o final da história." },
+                    { title: "Redes sociais: aproximam ou afastam os adolescentes?", genre: "Artigo de Opinião", description: "Defenda seu ponto de vista sobre como o uso excessivo de telas afeta as amizades reais.", tip: "Use exemplos concretos para defender sua opinião." },
+                    { title: "Se eu fosse prefeito da minha cidade por uma semana", genre: "Texto Reflexivo", description: "Quais seriam suas três primeiras medidas para melhorar os bairros, parques e escolas?", tip: "Organize cada medida em um parágrafo bem explicado." },
+                    { title: "O futuro dos esportes e dos jogos eletrônicos nas escolas", genre: "Artigo de Opinião", description: "Discuta se os e-sports devem fazer parte das atividades escolares junto com os esportes tradicionais.", tip: "Conclua resumindo sua ideia principal." }
+                ],
+                em: [
+                    { title: "Os impactos da inteligência artificial na educação e no futuro do trabalho", genre: "Dissertativo-Argumentativo", description: "Reflita sobre como ferramentas digitais transformam o aprendizado e quais desafios éticos surgem no Brasil.", tip: "Apresente tese clara na introdução e proposta de intervenção na conclusão." },
+                    { title: "O papel da leitura na formação do pensamento crítico dos jovens brasileiros", genre: "Dissertativo-Argumentativo", description: "Discuta os obstáculos para o hábito da leitura no país e caminhos para democratizar o acesso aos livros.", tip: "Use conectivos para articular bem seus argumentos entre os parágrafos." },
+                    { title: "Desafios para a preservação ambiental e o consumo consciente nas grandes cidades", genre: "Dissertativo-Argumentativo", description: "Analise como o estilo de vida urbano afeta o meio ambiente e quais medidas são urgentes.", tip: "Detalhe agente, ação, meio e finalidade na proposta de intervenção." },
+                    { title: "A persistência do cyberbullying e a saúde mental dos jovens na era digital", genre: "Dissertativo-Argumentativo", description: "Aborde as causas da violência virtual e o papel da família, da escola e das plataformas digitais.", tip: "Evite senso comum; fundamente seus argumentos com dados ou exemplos sociais." },
+                    { title: "Mobilidade urbana e o direito à cidade no Brasil contemporâneo", genre: "Dissertativo-Argumentativo", description: "Reflita sobre os desafios do transporte público e a desigualdade de acesso aos espaços urbanos.", tip: "Mantenha rigor gramatical e norma culta em todo o texto." },
+                    { title: "Valorização do patrimônio cultural e da memória histórica brasileira", genre: "Dissertativo-Argumentativo", description: "Discuta por que preservar museus, arquivos e manifestações culturais é essencial para a identidade nacional.", tip: "Relacione o tema com a Constituição ou fatos históricos relevantes." }
+                ]
+            };
+
+            let pool = banks.fund1;
+            if (['6EF', '7EF', '8EF', '9EF'].includes(gradeId)) pool = banks.fund2;
+            if (gradeId.includes('EM')) pool = banks.em;
+
+            const start = dayIndex % pool.length;
+            return [
+                pool[start % pool.length],
+                pool[(start + 1) % pool.length],
+                pool[(start + 2) % pool.length]
+            ];
         }
     </script>
 </body>
