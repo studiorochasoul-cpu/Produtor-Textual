@@ -302,7 +302,7 @@
 
                     <button type="button" onclick="confirmGradeSelection('reading')" class="w-full card-3d hover:bg-purple-50 border-purple-200 text-purple-800 font-extrabold text-sm py-3 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
                         <i data-lucide="book-open-check" class="w-4 h-4 text-purple-600"></i>
-                        <span>Interpretação (15 Q)</span>
+                        <span>Interpretação de texto</span>
                     </button>
                 </div>
             </div>
@@ -377,7 +377,7 @@
             <div id="mode-text" class="space-y-3">
                 <div class="card-3d rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-400 transition">
                     <input type="text" id="essay-title-input"
-                        placeholder="Título da sua redação (opcional)..."
+                        placeholder="Título obrigatório da sua redação..."
                         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false"
                         class="w-full px-4 py-2.5 border-b border-slate-100 text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none bg-indigo-50/40">
                     
@@ -413,66 +413,66 @@
             <div id="correction-content" class="hidden space-y-4">
                 <div id="score-card" class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl p-5 shadow-xl relative overflow-hidden transition-colors">
                     <div class="relative z-10 flex items-center justify-between gap-3">
-                        <div class="space-y-1">
-                            <span class="bg-white/20 text-[11px] font-extrabold px-3 py-0.5 rounded-full">Avaliação da Redação</span>
-                            <h2 class="text-lg sm:text-xl font-extrabold leading-tight pt-1" id="result-headline">Diagnóstico do Texto</h2>
-                            <p class="text-white/90 text-xs" id="result-encouragement">Resumo da avaliação.</p>
-                        </div>
-                        <div id="score-badge" class="bg-white text-indigo-700 rounded-2xl p-3 text-center shadow-lg min-w-[84px] flex-shrink-0">
-                            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Nota</span>
-                            <span class="text-2xl font-black" id="result-score">0.0</span>
-                        </div>
-                    </div>
-
-                    <div class="relative z-10 mt-4 pt-3 border-t border-white/20 flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs text-white/90 font-semibold">Áudio e Relatório:</span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" id="listen-feedback-btn" onclick="toggleFeedbackAudio()" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-95 text-xs font-extrabold px-3 py-2 rounded-xl shadow-md transition flex items-center space-x-1.5">
-                                <i data-lucide="volume-2" id="listen-icon" class="w-4 h-4 text-indigo-600"></i>
-                                <span id="listen-text">Ouvir Feedback</span>
-                            </button>
-                            <button type="button" onclick="downloadEssayPdf()" class="bg-amber-400 text-slate-950 hover:bg-amber-300 active:scale-95 text-xs font-extrabold px-3 py-2 rounded-xl shadow-md transition flex items-center space-x-1.5">
-                                <i data-lucide="file-down" class="w-4 h-4 text-slate-900"></i>
-                                <span>Gerar PDF</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="strengths-card" class="card-3d rounded-2xl p-4 border-l-4 border-l-emerald-500 space-y-2.5">
-                    <h3 class="font-extrabold text-emerald-700 flex items-center text-sm sm:text-base">
-                        <i data-lucide="check-circle" class="w-4 h-4 mr-2 text-emerald-500"></i> Critérios bem atendidos
-                    </h3>
-                    <ul id="result-strengths" class="space-y-1.5 text-xs sm:text-sm text-slate-700"></ul>
-                </div>
-
-                <div class="card-3d rounded-2xl p-4 border-l-4 border-l-rose-500 space-y-2.5">
-                    <h3 class="font-extrabold text-rose-700 flex items-center text-sm sm:text-base">
-                        <i data-lucide="alert-triangle" class="w-4 h-4 mr-2 text-rose-500"></i> Desvios e pontos a melhorar
-                    </h3>
-                    <ul id="result-improvements" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
-                </div>
-
-                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-4 border border-indigo-200 shadow-sm space-y-1.5">
-                    <h3 class="font-extrabold text-indigo-900 flex items-center text-xs sm:text-sm">
-                        <i data-lucide="award" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Orientação Estratégica de Escrita
-                    </h3>
-                    <p id="result-golden-tip" class="text-xs sm:text-sm text-indigo-950 leading-relaxed"></p>
-                </div>
-
-                <button type="button" onclick="downloadEssayPdf()" class="w-full bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold text-sm py-3.5 px-4 rounded-2xl shadow-lg flex items-center justify-center space-x-2 transition">
-                    <i data-lucide="file-down" class="w-5 h-5 text-amber-400"></i>
-                    <span>Baixar Resumo Completo da Redação em PDF</span>
+        <!-- TELA 5: INTERPRETAÇÃO DE TEXTO (5 A 20 QUESTÕES CONFORME A SÉRIE + PDF) -->
+        <section id="step-reading" class="hidden fade-in space-y-4 pb-10">
+            <div class="flex items-center justify-between">
+                <button type="button" onclick="resetToHome()" class="bg-white px-3 py-1.5 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 mr-1"></i> Início
                 </button>
+                <div class="flex items-center space-x-1.5">
+                    <span id="reading-grade-badge" class="text-[11px] font-extrabold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full"></span>
+                    <span id="reading-qcount-badge" class="bg-purple-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">5 Questões</span>
+                </div>
+            </div>
 
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" onclick="generateAnotherTopicAndGo()" class="btn-3d-primary text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                        <span>Novo Tema</span>
+            <div id="reading-loader" class="py-12 flex flex-col items-center justify-center space-y-3">
+                <div class="spinner"></div>
+                <p id="reading-loader-text" class="text-sm font-bold text-purple-700 animate-pulse">Preparando texto e questões para sua série...</p>
+            </div>
+
+            <div id="reading-content" class="hidden space-y-4">
+                <!-- TEXTO BASE -->
+                <div class="card-3d rounded-3xl p-4 sm:p-5 border-t-4 border-t-purple-600 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="bg-purple-100 text-purple-800 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Interpretação de texto</span>
+                        <button type="button" onclick="loadReadingExercise(true)" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center space-x-1 transition">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>Outro Texto</span>
+                        </button>
+                    </div>
+                    <h2 id="reading-title" class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">Título do Texto</h2>
+                    <div id="reading-passage" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2.5 bg-slate-50/80 p-3.5 rounded-2xl border border-slate-100"></div>
+                    <p id="reading-source" class="text-[11px] text-slate-400 italic text-right"></p>
+                </div>
+
+                <!-- RESULTADO DO SIMULADO -->
+                <div id="reading-score-banner" class="hidden bg-gradient-to-br from-purple-600 to-indigo-700 text-white rounded-3xl p-5 shadow-xl space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <span class="bg-white/20 text-[11px] font-extrabold px-3 py-0.5 rounded-full">Resultado Interpretação</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold mt-1" id="reading-result-title">Desempenho na Atividade</h3>
+                            <p class="text-xs text-white/90" id="reading-result-desc">Confira abaixo o gabarito comentado de cada questão.</p>
+                        </div>
+                        <div class="bg-white text-purple-700 rounded-2xl p-3 text-center shadow-lg min-w-[84px]">
+                            <span class="block text-[10px] font-extrabold uppercase text-slate-400">Acertos</span>
+                            <span class="text-2xl font-black" id="reading-score-value">0/5</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="downloadReadingPdf()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm py-3 px-4 rounded-2xl shadow-md flex items-center justify-center space-x-2 transition">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span id="reading-pdf-btn-text">Baixar PDF Completo (Texto + Questões + Gabarito)</span>
                     </button>
-                    <button type="button" onclick="editCurrentEssay()" class="card-3d text-slate-800 font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
-                        <i data-lucide="edit-3" class="w-4 h-4 text-indigo-600"></i>
-                        <span>Reescrever Texto</span>
+                </div>
+
+                <!-- LISTA DAS QUESTÕES -->
+                <div id="reading-questions-list" class="space-y-3.5"></div>
+
+                <!-- BOTÃO FINALIZAR INTERPRETAÇÃO -->
+                <div id="reading-submit-area" class="pt-1">
+                    <button type="button" onclick="gradeReadingQuestions()" class="w-full btn-3d-emerald text-white font-extrabold text-base py-3.5 rounded-2xl flex items-center justify-center space-x-2">
+                        <i data-lucide="check-square" class="w-5 h-5"></i>
+                        <span id="reading-submit-btn-text">Corrigir Questões</span>
                     </button>
                 </div>
             </div>
@@ -632,6 +632,22 @@
             '3EM': { min: 230, max: 400 }
         };
 
+        // QUANTIDADE PROGRESSIVA DE QUESTÕES DE INTERPRETAÇÃO POR SÉRIE (5 NO 1º EF ATÉ 20 NO 3º EM)
+        const READING_QUESTION_COUNT_BY_GRADE = {
+            '1EF': 5,
+            '2EF': 6,
+            '3EF': 8,
+            '4EF': 9,
+            '5EF': 10,
+            '6EF': 11,
+            '7EF': 12,
+            '8EF': 14,
+            '9EF': 15,
+            '1EM': 17,
+            '2EM': 18,
+            '3EM': 20
+        };
+
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             loadSavedProfile();
@@ -657,458 +673,7 @@
         }
 
         // ==========================================
-        // MENU HAMBÚRGUER
-        // ==========================================
-        function toggleNavDrawer() {
-            const drawer = document.getElementById('nav-drawer');
-            const overlay = document.getElementById('nav-drawer-overlay');
-            const isClosed = drawer.classList.contains('translate-x-full');
-
-            const nameInputVal = document.getElementById('student-name-input').value.trim();
-            if (nameInputVal) appState.studentName = nameInputVal;
-
-            document.getElementById('drawer-student-name').textContent = `Aluno(a): ${appState.studentName || 'Não informado'}`;
-            document.getElementById('drawer-student-grade').textContent = `Série: ${appState.selectedGrade ? appState.selectedGrade.label : 'Não selecionada'}`;
-
-            if (isClosed) {
-                overlay.classList.remove('hidden');
-                drawer.classList.remove('translate-x-full');
-            } else {
-                closeNavDrawer();
-            }
-            lucide.createIcons();
-        }
-
-        function closeNavDrawer() {
-            document.getElementById('nav-drawer').classList.add('translate-x-full');
-            document.getElementById('nav-drawer-overlay').classList.add('hidden');
-        }
-
-        function navigateFromMenu(target) {
-            closeNavDrawer();
-            if (target === 'home') {
-                resetToHome();
-                return;
-            }
-            if (!appState.selectedGrade) {
-                const selectEl = document.getElementById('grade-select');
-                if (selectEl.value) {
-                    confirmGradeSelection(target);
-                } else {
-                    showToast("Primeiro informe seu nome e escolha sua série.");
-                    resetToHome();
-                }
-                return;
-            }
-            if (target === 'essay') {
-                showSection('step-topics');
-                if (appState.topicPool.length === 0) loadInitialTopic();
-            } else if (target === 'reading') {
-                showSection('step-reading');
-                if (!appState.readingData) loadReadingExercise(false);
-            }
-        }
-
-        // ==========================================
-        // BLOQUEIO DE SUBSTITUIÇÃO AUTOMÁTICA DO TECLADO + CONTADORES
-        // ==========================================
-        function setupCountersAndAntiAutocorrect() {
-            const titleInput = document.getElementById('essay-title-input');
-            const textarea = document.getElementById('essay-textarea');
-
-            const blockKeyboardAutoReplace = (el) => {
-                el.addEventListener('beforeinput', (e) => {
-                    if (e.inputType === 'insertReplacementText') {
-                        e.preventDefault();
-                        return;
-                    }
-                    if (e.inputType === 'insertText' && e.data && e.data.length > 2 && !e.data.includes('\n')) {
-                        const selStart = el.selectionStart || 0;
-                        const selEnd = el.selectionEnd || 0;
-                        if (selEnd > selStart) {
-                            e.preventDefault();
-                        }
-                    }
-                });
-            };
-
-            blockKeyboardAutoReplace(titleInput);
-            blockKeyboardAutoReplace(textarea);
-
-            textarea.addEventListener('input', () => {
-                const text = textarea.value.trim();
-                const words = text ? text.split(/\s+/).length : 0;
-                const limits = appState.selectedGrade ? (WORD_LIMITS_BY_GRADE[appState.selectedGrade.id] || { min: 150, max: 300 }) : { min: 150, max: 300 };
-
-                const wordEl = document.getElementById('word-count');
-                wordEl.textContent = `${words} ${words === 1 ? 'palavra' : 'palavras'}`;
-                if (words > limits.max) {
-                    wordEl.className = "text-rose-600 font-extrabold";
-                } else if (words >= limits.min) {
-                    wordEl.className = "text-emerald-600 font-extrabold";
-                } else {
-                    wordEl.className = "text-indigo-700 font-bold";
-                }
-
-                document.getElementById('char-count').textContent = `${text.length} carac.`;
-            });
-        }
-
-        // ==========================================
-        // ÍCONES PNG + INSTALAÇÃO NATIVA ANDROID
-        // ==========================================
-        function drawAppIconPngDataUrl(size) {
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-
-            const grad = ctx.createLinearGradient(0, 0, size, size);
-            grad.addColorStop(0, '#4338ca');
-            grad.addColorStop(0.55, '#7c3aed');
-            grad.addColorStop(1, '#db2777');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, size, size);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.roundRect(size * 0.18, size * 0.15, size * 0.50, size * 0.68, size * 0.09);
-            ctx.fill();
-
-            ctx.fillStyle = '#6366f1';
-            ctx.beginPath();
-            ctx.roundRect(size * 0.25, size * 0.24, size * 0.22, size * 0.055, size * 0.025);
-            ctx.fill();
-
-            ctx.fillStyle = '#cbd5e1';
-            ctx.beginPath();
-            ctx.roundRect(size * 0.25, size * 0.35, size * 0.35, size * 0.04, size * 0.02);
-            ctx.roundRect(size * 0.25, size * 0.44, size * 0.35, size * 0.04, size * 0.02);
-            ctx.roundRect(size * 0.25, size * 0.53, size * 0.26, size * 0.04, size * 0.02);
-            ctx.fill();
-
-            ctx.fillStyle = '#fbbf24';
-            ctx.beginPath();
-            ctx.moveTo(size * 0.72, size * 0.34);
-            ctx.lineTo(size * 0.85, size * 0.47);
-            ctx.lineTo(size * 0.55, size * 0.77);
-            ctx.lineTo(size * 0.40, size * 0.81);
-            ctx.lineTo(size * 0.44, size * 0.66);
-            ctx.closePath();
-            ctx.fill();
-
-            return canvas.toDataURL('image/png');
-        }
-
-        function setupPngIconsForInstall() {
-            try {
-                const icon192 = drawAppIconPngDataUrl(192);
-                const favicon = document.getElementById('dynamic-favicon');
-                const appleIcon = document.getElementById('dynamic-apple-icon');
-                if (favicon) favicon.href = icon192;
-                if (appleIcon) appleIcon.href = icon192;
-            } catch (e) {}
-        }
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            appState.deferredPrompt = e;
-            const banner = document.getElementById('install-banner');
-            if (banner) banner.classList.remove('hidden');
-        });
-
-        function checkStandaloneMode() {
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-            if (isStandalone) {
-                const banner = document.getElementById('install-banner');
-                if (banner) banner.classList.add('hidden');
-            }
-        }
-
-        async function triggerInstallApp() {
-            if (appState.deferredPrompt) {
-                appState.deferredPrompt.prompt();
-                const { outcome } = await appState.deferredPrompt.userChoice;
-                if (outcome === 'accepted') dismissInstallBanner();
-                appState.deferredPrompt = null;
-            } else {
-                document.getElementById('install-modal').classList.remove('hidden');
-                lucide.createIcons();
-            }
-        }
-
-        function closeInstallModal() {
-            document.getElementById('install-modal').classList.add('hidden');
-        }
-
-        function dismissInstallBanner() {
-            document.getElementById('install-banner').classList.add('hidden');
-        }
-
-        function registerServiceWorker() {
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
-                    reg.update();
-                }).catch(() => {});
-            }
-        }
-
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            document.getElementById('toast-message').textContent = msg;
-            box.classList.remove('hidden');
-            clearTimeout(window.toastTimeout);
-            window.toastTimeout = setTimeout(() => {
-                box.classList.add('hidden');
-            }, 4000);
-        }
-
-        function showSection(sectionId) {
-            ['step-grade', 'step-topics', 'step-write', 'step-result', 'step-reading'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            document.getElementById(sectionId).classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            lucide.createIcons();
-        }
-
-        function resetToHome() {
-            stopFeedbackAudio();
-            document.getElementById('change-grade-btn').classList.add('hidden');
-            showSection('step-grade');
-        }
-
-        // ==========================================
-        // PASSO 1: NOME E SELEÇÃO DE SÉRIE
-        // ==========================================
-        function confirmGradeSelection(mode = 'essay') {
-            const nameVal = document.getElementById('student-name-input').value.trim();
-            const selectEl = document.getElementById('grade-select');
-            const gradeId = selectEl.value;
-
-            if (!gradeId) {
-                showToast("Por favor, escolha sua série no menu antes de continuar.");
-                selectEl.focus();
-                return;
-            }
-
-            const selectedOption = selectEl.options[selectEl.selectedIndex];
-            const gradeLabel = selectedOption.getAttribute('data-label') || selectedOption.textContent;
-
-            appState.studentName = nameVal;
-            appState.selectedGrade = { id: gradeId, label: gradeLabel };
-            appState.currentTopicIndex = 0;
-            appState.currentReadingIndex = -1;
-
-            try {
-                localStorage.setItem('pt_student_name', nameVal);
-                localStorage.setItem('pt_student_grade', gradeId);
-            } catch (e) {}
-
-            document.getElementById('current-grade-badge').textContent = gradeLabel;
-            document.getElementById('change-grade-btn').classList.remove('hidden');
-            document.getElementById('topic-grade-label').textContent = gradeLabel;
-            document.getElementById('reading-grade-badge').textContent = gradeLabel;
-
-            if (mode === 'reading') {
-                showSection('step-reading');
-                loadReadingExercise(false);
-            } else {
-                showSection('step-topics');
-                loadInitialTopic();
-            }
-        }
-
-        // ==========================================
-        // PASSO 2: TEMAS PROGRESSIVOS + TEMA LIVRE
-        // ==========================================
-        function shuffleArray(array) {
-            const arr = [...array];
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
-        }
-
-        async function loadInitialTopic() {
-            const loader = document.getElementById('topics-loader');
-            const container = document.getElementById('single-topic-container');
-            
-            loader.classList.remove('hidden');
-            container.classList.add('hidden');
-
-            appState.topicPool = shuffleArray(getGradeTopicPool(appState.selectedGrade.id));
-            appState.currentTopicIndex = 0;
-
-            if (apiKey) {
-                try {
-                    const aiTopic = await fetchSingleAiTopic([]);
-                    if (aiTopic) {
-                        appState.topicPool.unshift(aiTopic);
-                        appState.currentTopicIndex = 0;
-                    }
-                } catch (e) {}
-            }
-
-            renderSingleTopic();
-        }
-
-        async function generateAnotherTopic() {
-            const loader = document.getElementById('topics-loader');
-            const container = document.getElementById('single-topic-container');
-            
-            loader.classList.remove('hidden');
-            container.classList.add('hidden');
-
-            if (apiKey) {
-                try {
-                    const usedTitles = appState.topicPool.map(t => t.title);
-                    const aiTopic = await fetchSingleAiTopic(usedTitles);
-                    if (aiTopic) {
-                        appState.topicPool.push(aiTopic);
-                        appState.currentTopicIndex = appState.topicPool.length - 1;
-                        renderSingleTopic();
-                        showToast("Novo tema gerado!");
-                        return;
-                    }
-                } catch (e) {}
-            }
-
-            appState.currentTopicIndex = (appState.currentTopicIndex + 1) % appState.topicPool.length;
-            if (appState.currentTopicIndex === 0) {
-                appState.topicPool = shuffleArray(getGradeTopicPool(appState.selectedGrade.id));
-            }
-            renderSingleTopic();
-            showToast("Novo tema gerado para o " + appState.selectedGrade.label + "!");
-        }
-
-        function generateAnotherTopicAndGo() {
-            stopFeedbackAudio();
-            showSection('step-topics');
-            generateAnotherTopic();
-        }
-
-        async function fetchSingleAiTopic(excludeTitles) {
-            const avoidText = excludeTitles.length > 0 ? `Não repita nenhum destes temas: ${excludeTitles.join(' | ')}.` : '';
-            const prompt = `Gere 1 proposta de tema de redação dissertativo-argumentativa, calibrada exatamente para a idade e maturidade de um estudante brasileiro do ${appState.selectedGrade.label}. Não mencione nomes de vestibulares ou provas. ${avoidText}`;
-
-            const payload = {
-                contents: [{ parts: [{ text: prompt }] }],
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            title: { type: "STRING" },
-                            genre: { type: "STRING" },
-                            description: { type: "STRING" },
-                            tip: { type: "STRING" }
-                        },
-                        required: ["title", "genre", "description", "tip"]
-                    }
-                }
-            };
-
-            const response = await fetchWithBackoff(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
-                payload,
-                2,
-                800
-            );
-
-            const resultText = response.candidates?.[0]?.content?.parts?.[0]?.text;
-            return JSON.parse(resultText);
-        }
-
-        function renderSingleTopic() {
-            const loader = document.getElementById('topics-loader');
-            const container = document.getElementById('single-topic-container');
-            const cardEl = document.getElementById('single-topic-card');
-
-            const topic = appState.topicPool[appState.currentTopicIndex];
-            appState.selectedTopic = topic;
-            appState.isFreeTopic = false;
-
-            cardEl.innerHTML = `
-                <div class="card-3d rounded-3xl p-4 sm:p-5 border-t-4 border-t-indigo-600 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
-                            Desafio de Escrita
-                        </span>
-                        <span class="bg-indigo-50 text-indigo-700 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-indigo-100">
-                            ${topic.genre}
-                        </span>
-                    </div>
-                    <h3 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">
-                        ${topic.title}
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        ${topic.description}
-                    </p>
-                    <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-2.5 flex items-start text-xs text-amber-900 font-semibold">
-                        <i data-lucide="lightbulb" class="w-4 h-4 mr-2 text-amber-500 flex-shrink-0 mt-0.5"></i>
-                        <span><strong>Dica de Ouro:</strong> ${topic.tip}</span>
-                    </div>
-                </div>
-            `;
-
-            loader.classList.add('hidden');
-            container.classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function startWritingCurrentTopic() {
-            appState.isFreeTopic = false;
-            const topic = appState.topicPool[appState.currentTopicIndex];
-            appState.selectedTopic = topic;
-
-            document.getElementById('guided-topic-box').classList.remove('hidden');
-            document.getElementById('free-topic-box').classList.add('hidden');
-
-            document.getElementById('selected-topic-genre').textContent = topic.genre;
-            document.getElementById('selected-topic-title').textContent = topic.title;
-            document.getElementById('selected-topic-desc').textContent = topic.description;
-
-            prepareWritingEditor();
-        }
-
-        function startFreeTopicWriting() {
-            appState.isFreeTopic = true;
-            appState.selectedTopic = {
-                title: "Tema Livre",
-                genre: "Dissertativo-Argumentativo (Tema Livre)",
-                description: "Disserte defendendo um ponto de vista claro sobre o tema escolhido por você, apresentando argumentos e proposta de solução.",
-                tip: "Estruture seu texto em introdução com ideia principal, desenvolvimento argumentativo e conclusão com proposta de solução."
-            };
-
-            document.getElementById('guided-topic-box').classList.add('hidden');
-            document.getElementById('free-topic-box').classList.remove('hidden');
-            document.getElementById('free-topic-input').value = '';
-
-            prepareWritingEditor();
-        }
-
-        function prepareWritingEditor() {
-            const limits = WORD_LIMITS_BY_GRADE[appState.selectedGrade.id] || { min: 150, max: 300 };
-
-            document.getElementById('essay-title-input').value = '';
-            document.getElementById('essay-textarea').value = '';
-            document.getElementById('word-count').textContent = '0 palavras';
-            document.getElementById('word-count').className = 'text-indigo-700 font-bold';
-            document.getElementById('expected-words-label').textContent = `Mín: ${limits.min} | Máx: ${limits.max} palavras`;
-            document.getElementById('char-count').textContent = '0 carac.';
-
-            showSection('step-write');
-        }
-
-        function backToTopics() {
-            stopFeedbackAudio();
-            showSection('step-topics');
-        }
-
-        // ==========================================
-        // PASSO 4: AVALIAÇÃO RIGOROSA EM 5 COMPETÊNCIAS
+        // PASSO 4: AVALIAÇÃO RIGOROSA EM 5 COMPETÊNCIAS (TÍTULO OBRIGATÓRIO)
         // ==========================================
         async function submitEssay() {
             const typedTitle = document.getElementById('essay-title-input').value.trim();
@@ -1122,6 +687,12 @@
                     return;
                 }
                 appState.selectedTopic.title = freeThemeVal;
+            }
+
+            if (typedTitle.length < 2) {
+                showToast("O título da redação é obrigatório! Escreva um título antes de enviar.");
+                document.getElementById('essay-title-input').focus();
+                return;
             }
 
             if (typedText.length < 15) {
@@ -1393,138 +964,19 @@
         }
 
         // ==========================================
-        // PDF COMPLETO DA REDAÇÃO (COM NOME DO ALUNO)
-        // ==========================================
-        function downloadEssayPdf() {
-            if (!appState.lastFeedback || !appState.selectedTopic) {
-                showToast("Conclua a correção antes de baixar o PDF.");
-                return;
-            }
-
-            try {
-                const { jsPDF } = window.jspdf;
-                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-                const pageWidth = doc.internal.pageSize.getWidth();
-                const pageHeight = doc.internal.pageSize.getHeight();
-                const margin = 16;
-                const maxLineWidth = pageWidth - margin * 2;
-                let y = 18;
-
-                const checkPageBreak = (neededHeight) => {
-                    if (y + neededHeight > pageHeight - 16) {
-                        doc.addPage();
-                        y = 18;
-                    }
-                };
-
-                const addWrappedText = (text, fontSize, isBold, colorRgb, lineHeight = 5.5) => {
-                    doc.setFont('helvetica', isBold ? 'bold' : 'normal');
-                    doc.setFontSize(fontSize);
-                    doc.setTextColor(colorRgb[0], colorRgb[1], colorRgb[2]);
-                    const lines = doc.splitTextToSize(String(text), maxLineWidth);
-                    lines.forEach(line => {
-                        checkPageBreak(lineHeight + 1);
-                        doc.text(line, margin, y);
-                        y += lineHeight;
-                    });
-                };
-
-                doc.setFillColor(79, 70, 229);
-                doc.rect(0, 0, pageWidth, 30, 'F');
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(15);
-                doc.setTextColor(255, 255, 255);
-                doc.text('Produtor Textual - Relatorio de Redacao', margin, 11);
-                doc.setFont('helvetica', 'normal');
-                doc.setFontSize(9.5);
-                const todayStr = new Date().toLocaleDateString('pt-BR');
-                const studentDisplay = appState.studentName ? appState.studentName : 'Nao informado';
-                doc.text(`Aluno(a): ${studentDisplay}`, margin, 18);
-                doc.text(`Serie: ${appState.selectedGrade.label}   |   Data: ${todayStr}`, margin, 24);
-
-                y = 38;
-
-                const numericScore = parseFloat(String(appState.lastFeedback.score).replace(',', '.')) || 0;
-                doc.setFillColor(241, 245, 249);
-                doc.roundedRect(margin, y - 5, maxLineWidth, 15, 3, 3, 'F');
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(11.5);
-                doc.setTextColor(30, 41, 59);
-                doc.text(`Nota Final: ${numericScore.toFixed(1)} / 10.0 - ${appState.lastFeedback.headline}`, margin + 4, y + 4);
-                y += 17;
-
-                addWrappedText('TEMA PROPOSTO:', 10, true, [79, 70, 229], 5);
-                addWrappedText(`${appState.selectedTopic.title} (${appState.selectedTopic.genre})`, 10.5, true, [15, 23, 42], 5.5);
-                y += 1;
-                addWrappedText(appState.selectedTopic.description, 9.5, false, [71, 85, 105], 4.8);
-                y += 1.5;
-                addWrappedText(`Orientacao: ${appState.selectedTopic.tip}`, 9.5, true, [180, 83, 9], 4.8);
-                y += 4;
-
-                doc.setDrawColor(203, 213, 225);
-                doc.line(margin, y, pageWidth - margin, y);
-                y += 6;
-
-                addWrappedText('REDACAO DO ALUNO:', 10, true, [79, 70, 229], 5);
-                const displayTitle = appState.lastEssayTitle ? appState.lastEssayTitle : '(Sem titulo)';
-                addWrappedText(`Titulo: ${displayTitle}`, 10.5, true, [15, 23, 42], 5.5);
-                y += 2;
-
-                const essayParagraphs = appState.lastEssayText.split(/\n+/);
-                essayParagraphs.forEach(p => {
-                    if (p.trim()) {
-                        addWrappedText(p.trim(), 10, false, [30, 41, 59], 5.2);
-                        y += 2;
-                    }
-                });
-                y += 3;
-
-                checkPageBreak(15);
-                doc.setDrawColor(203, 213, 225);
-                doc.line(margin, y, pageWidth - margin, y);
-                y += 6;
-
-                addWrappedText('AVALIACAO DETALHADA E COMPETENCIAS:', 10, true, [79, 70, 229], 5.5);
-                addWrappedText(appState.lastFeedback.encouragement, 9.5, false, [51, 65, 85], 4.8);
-                y += 3;
-
-                if (appState.lastFeedback.strengths && appState.lastFeedback.strengths.length > 0) {
-                    addWrappedText('Criterios bem atendidos:', 9.5, true, [5, 150, 105], 5);
-                    appState.lastFeedback.strengths.forEach(item => {
-                        addWrappedText(`• ${item}`, 9, false, [30, 41, 59], 4.6);
-                    });
-                    y += 2.5;
-                }
-
-                addWrappedText('Desvios e pontos a melhorar:', 9.5, true, [225, 29, 72], 5);
-                (appState.lastFeedback.improvements || []).forEach(item => {
-                    addWrappedText(`• ${item}`, 9, false, [30, 41, 59], 4.6);
-                });
-                y += 2.5;
-
-                addWrappedText('Orientacao estrategica:', 9.5, true, [79, 70, 229], 5);
-                addWrappedText(appState.lastFeedback.goldenTip, 9, false, [30, 41, 59], 4.6);
-
-                checkPageBreak(12);
-                y += 6;
-                addWrappedText('Gerado pelo aplicativo Produtor Textual (@rochasoulmusic)', 8.5, false, [148, 163, 184], 4);
-
-                const safeFileName = (appState.studentName || appState.selectedGrade.id).replace(/[^a-zA-Z0-9_-]/g, '_');
-                doc.save(`Redacao_${safeFileName}_${todayStr.replace(/\//g, '-')}.pdf`);
-                showToast("PDF da redação gerado com sucesso!");
-            } catch (err) {
-                showToast("Não foi possível gerar o PDF neste navegador.");
-            }
-        }
-
-        // ==========================================
-        // MODO INTERPRETAÇÃO DE TEXTO (15 QUESTÕES + BOTÃO OUTRO TEXTO FUNCIONAL)
+        // MODO INTERPRETAÇÃO DE TEXTO (5 A 20 QUESTÕES CONFORME A SÉRIE)
         // ==========================================
         async function loadReadingExercise(forceNew) {
             const loader = document.getElementById('reading-loader');
             const content = document.getElementById('reading-content');
             const scoreBanner = document.getElementById('reading-score-banner');
             const submitArea = document.getElementById('reading-submit-area');
+
+            const targetCount = READING_QUESTION_COUNT_BY_GRADE[appState.selectedGrade.id] || 10;
+            document.getElementById('reading-qcount-badge').textContent = `${targetCount} Questões`;
+            document.getElementById('reading-loader-text').textContent = `Preparando texto e ${targetCount} questões para o ${appState.selectedGrade.label}...`;
+            document.getElementById('reading-submit-btn-text').textContent = `Corrigir as ${targetCount} Questões`;
+            document.getElementById('reading-pdf-btn-text').textContent = `Baixar PDF Completo (Texto + ${targetCount} Questões + Gabarito)`;
 
             loader.classList.remove('hidden');
             content.classList.add('hidden');
@@ -1540,29 +992,38 @@
             if (apiKey) {
                 try {
                     const avoidTitle = (forceNew && appState.readingData) ? appState.readingData.title : '';
-                    exercise = await fetchAiReadingExercise(avoidTitle);
+                    exercise = await fetchAiReadingExercise(avoidTitle, targetCount);
                 } catch (e) {}
             }
 
             if (!exercise) {
-                exercise = getLocalReadingExercise(appState.selectedGrade.id, forceNew);
+                exercise = getLocalReadingExercise(appState.selectedGrade.id, forceNew, targetCount);
             }
 
             appState.readingData = exercise;
             renderReadingExercise(exercise);
             if (forceNew) {
-                showToast("Novo texto e 15 questões carregados!");
+                showToast(`Novo texto e ${exercise.questions.length} questões carregados!`);
             }
         }
 
-        async function fetchAiReadingExercise(avoidTitle) {
+        async function fetchAiReadingExercise(avoidTitle, targetCount) {
             const avoidInstruction = avoidTitle ? `NÃO use o tema ou título "${avoidTitle}". Crie um texto totalmente diferente.` : '';
-            const prompt = `Crie uma atividade completa de Interpretação de Texto calibrada exatamente para a idade e série de um aluno brasileiro do ${appState.selectedGrade.label}. Nunca mencione nomes de vestibulares ou provas. ${avoidInstruction}
+            const gradeId = appState.selectedGrade.id;
+            const complexityNote = gradeId === '1EF'
+                ? 'O texto deve ser BEM CURTO (1 ou 2 parágrafos simples, vocabulário infantil acessível) e as perguntas diretas e fáceis de entender.'
+                : ['2EF', '3EF', '4EF', '5EF'].includes(gradeId)
+                ? 'O texto deve ter tamanho moderado (2 a 3 parágrafos) adequado ao Ensino Fundamental I, com perguntas claras e progressivas.'
+                : ['6EF', '7EF', '8EF', '9EF'].includes(gradeId)
+                ? 'O texto deve ser bem desenvolvido (3 a 4 parágrafos) com vocabulário intermediário e questões de compreensão, inferência e sentido contextual.'
+                : 'O texto deve ser LONGO, DENSO e ANALÍTICO (4 a 6 parágrafos complexos) com alto nível de exigência, exigindo inferência profunda, análise discursiva, coesão e pensamento crítico.';
+
+            const prompt = `Crie uma atividade completa de Interpretação de Texto calibrada exatamente para a idade e série de um aluno brasileiro do ${appState.selectedGrade.label}. Nunca mencione nomes de vestibulares ou provas. ${complexityNote} ${avoidInstruction}
             Inclua:
             - title: título do texto
-            - passage: texto envolvente e bem escrito (3 a 5 parágrafos separados por \\n\\n) adequado ao ${appState.selectedGrade.label}
+            - passage: texto adequado ao ${appState.selectedGrade.label} (parágrafos separados por \\n\\n)
             - source: referência ou fonte educacional
-            - questions: EXATAMENTE 15 questões de múltipla escolha baseadas no texto (interpretação literal, inferência, sentido de palavras no contexto, finalidade do texto, recursos linguísticos e análise crítica). Cada questão deve ter:
+            - questions: EXATAMENTE ${targetCount} questões de múltipla escolha baseadas no texto. Cada questão deve ter:
               - q: enunciado claro da questão
               - options: array com EXATAMENTE 5 alternativas (A, B, C, D, E)
               - correct: índice numérico de 0 a 4 da alternativa correta
@@ -1606,8 +1067,8 @@
 
             const resultText = response.candidates?.[0]?.content?.parts?.[0]?.text;
             const parsed = JSON.parse(resultText);
-            if (parsed && Array.isArray(parsed.questions) && parsed.questions.length >= 15) {
-                parsed.questions = parsed.questions.slice(0, 15);
+            if (parsed && Array.isArray(parsed.questions) && parsed.questions.length >= targetCount) {
+                parsed.questions = parsed.questions.slice(0, targetCount);
                 return parsed;
             }
             return null;
@@ -1677,7 +1138,7 @@
             const answeredCount = Object.keys(appState.readingAnswers).length;
 
             if (answeredCount < total) {
-                showToast(`Responda todas as 15 questões antes de corrigir (faltam ${total - answeredCount}).`);
+                showToast(`Responda todas as ${total} questões antes de corrigir (faltam ${total - answeredCount}).`);
                 return;
             }
 
@@ -1784,7 +1245,8 @@
                 const todayStr = new Date().toLocaleDateString('pt-BR');
                 const studentDisplay = appState.studentName ? appState.studentName : 'Nao informado';
                 doc.text(`Aluno(a): ${studentDisplay}`, margin, 18);
-                doc.text(`Serie: ${appState.selectedGrade.label}   |   Acertos: ${appState.readingScore}/15   |   Data: ${todayStr}`, margin, 24);
+                const totalQ = appState.readingData.questions.length;
+                doc.text(`Serie: ${appState.selectedGrade.label}   |   Acertos: ${appState.readingScore}/${totalQ}   |   Data: ${todayStr}`, margin, 24);
 
                 y = 38;
 
@@ -1840,298 +1302,45 @@
         }
 
         // ==========================================
-        // LEITURA EM VOZ ALTA DO FEEDBACK
+        // BANCO LOCAL DE INTERPRETAÇÃO DE TEXTO (TEXTOS CURTOS NO 1º EF ATÉ LONGOS NO 3º EM)
         // ==========================================
-        function stopFeedbackAudio() {
-            if (appState.audioElement) {
-                appState.audioElement.pause();
-                appState.audioElement.currentTime = 0;
-                appState.audioElement = null;
+        function getLocalReadingExercise(gradeId, forceAlternate, targetCount) {
+            let stageKey = 'em';
+            if (gradeId === '1EF') {
+                stageKey = '1ef';
+            } else if (['2EF', '3EF', '4EF', '5EF'].includes(gradeId)) {
+                stageKey = 'fund1';
+            } else if (['6EF', '7EF', '8EF', '9EF'].includes(gradeId)) {
+                stageKey = 'fund2';
             }
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-            appState.isPlayingAudio = false;
-            updateListenButtonUI('idle');
-        }
-
-        function updateListenButtonUI(state) {
-            const btn = document.getElementById('listen-feedback-btn');
-            const textEl = document.getElementById('listen-text');
-            if (!btn || !textEl) return;
-
-            if (state === 'loading') {
-                btn.disabled = true;
-                textEl.textContent = 'Gerando voz...';
-            } else if (state === 'playing') {
-                btn.disabled = false;
-                textEl.textContent = 'Parar leitura';
-            } else {
-                btn.disabled = false;
-                textEl.textContent = 'Ouvir Feedback';
-            }
-        }
-
-        async function toggleFeedbackAudio() {
-            if (appState.isPlayingAudio) {
-                stopFeedbackAudio();
-                return;
-            }
-
-            if (!appState.lastFeedback) return;
-
-            const fb = appState.lastFeedback;
-            const melhoriasTexto = (fb.improvements || []).join('. ');
-            const speechScript = `Sua nota na redação foi ${String(fb.score).replace('.', ' vírgula ')}. ${fb.headline}. ${fb.encouragement}. Pontos a melhorar: ${melhoriasTexto}. Orientação estratégica: ${fb.goldenTip}`;
-
-            if (!apiKey) {
-                speakWithBrowserFallback(speechScript);
-                return;
-            }
-
-            updateListenButtonUI('loading');
-
-            try {
-                const payload = {
-                    contents: [{
-                        parts: [{ text: `Leia com voz clara, amigável e didática de professor em português do Brasil: ${speechScript}` }]
-                    }],
-                    generationConfig: {
-                        responseModalities: ["AUDIO"],
-                        speechConfig: {
-                            voiceConfig: {
-                                prebuiltVoiceConfig: { voiceName: "Aoede" }
-                            }
-                        }
-                    },
-                    model: "gemini-2.5-flash-preview-tts"
-                };
-
-                const response = await fetchWithBackoff(
-                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`,
-                    payload,
-                    2,
-                    800
-                );
-
-                const part = response?.candidates?.[0]?.content?.parts?.[0];
-                const audioData = part?.inlineData?.data;
-                const mimeType = part?.inlineData?.mimeType;
-
-                if (audioData && mimeType && mimeType.startsWith("audio/")) {
-                    const rateMatch = mimeType.match(/rate=(\d+)/);
-                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-                    const pcmBuffer = base64ToArrayBuffer(audioData);
-                    const pcm16 = new Int16Array(pcmBuffer);
-                    const wavBlob = pcmToWav(pcm16, sampleRate);
-                    const audioUrl = URL.createObjectURL(wavBlob);
-
-                    const audio = new Audio(audioUrl);
-                    appState.audioElement = audio;
-                    appState.isPlayingAudio = true;
-                    updateListenButtonUI('playing');
-
-                    audio.onended = () => {
-                        appState.isPlayingAudio = false;
-                        updateListenButtonUI('idle');
-                    };
-                    audio.onerror = () => {
-                        speakWithBrowserFallback(speechScript);
-                    };
-
-                    await audio.play();
-                } else {
-                    throw new Error("Sem dados de áudio");
-                }
-            } catch (err) {
-                speakWithBrowserFallback(speechScript);
-            }
-        }
-
-        function speakWithBrowserFallback(text) {
-            if (!('speechSynthesis' in window)) {
-                updateListenButtonUI('idle');
-                showToast("Seu navegador não suporta leitura em voz alta.");
-                return;
-            }
-
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'pt-BR';
-            utterance.rate = 1.0;
-
-            utterance.onstart = () => {
-                appState.isPlayingAudio = true;
-                updateListenButtonUI('playing');
-            };
-            utterance.onend = () => {
-                appState.isPlayingAudio = false;
-                updateListenButtonUI('idle');
-            };
-            utterance.onerror = () => {
-                appState.isPlayingAudio = false;
-                updateListenButtonUI('idle');
-            };
-
-            window.speechSynthesis.speak(utterance);
-        }
-
-        function base64ToArrayBuffer(base64) {
-            const binaryString = atob(base64);
-            const len = binaryString.length;
-            const bytes = new Uint8Array(len);
-            for (let i = 0; i < len; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-            }
-            return bytes.buffer;
-        }
-
-        function pcmToWav(pcm16Samples, sampleRate) {
-            const numChannels = 1;
-            const bytesPerSample = 2;
-            const blockAlign = numChannels * bytesPerSample;
-            const byteRate = sampleRate * blockAlign;
-            const dataSize = pcm16Samples.length * bytesPerSample;
-            const buffer = new ArrayBuffer(44 + dataSize);
-            const view = new DataView(buffer);
-
-            const writeString = (offset, string) => {
-                for (let i = 0; i < string.length; i++) {
-                    view.setUint8(offset + i, string.charCodeAt(i));
-                }
-            };
-
-            writeString(0, 'RIFF');
-            view.setUint32(4, 36 + dataSize, true);
-            writeString(8, 'WAVE');
-            writeString(12, 'fmt ');
-            view.setUint32(16, 16, true);
-            view.setUint16(20, 1, true);
-            view.setUint16(22, numChannels, true);
-            view.setUint32(24, sampleRate, true);
-            view.setUint32(28, byteRate, true);
-            view.setUint16(32, blockAlign, true);
-            view.setUint16(34, 16, true);
-            writeString(36, 'data');
-            view.setUint32(40, dataSize, true);
-
-            let offset = 44;
-            for (let i = 0; i < pcm16Samples.length; i++, offset += 2) {
-                view.setInt16(offset, pcm16Samples[i], true);
-            }
-
-            return new Blob([buffer], { type: 'audio/wav' });
-        }
-
-        async function fetchWithBackoff(url, payload, retries = 3, delay = 1000) {
-            for (let i = 0; i < retries; i++) {
-                try {
-                    const res = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                    return await res.json();
-                } catch (err) {
-                    if (i === retries - 1) throw err;
-                    await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
-                }
-            }
-        }
-
-        // ==========================================
-        // BANCO PROGRESSIVO DE TEMAS (12 NÍVEIS)
-        // ==========================================
-        function getGradeTopicPool(gradeId) {
-            const gradeTopics = {
-                '1EF': [
-                    { title: "Por que devemos cuidar bem dos nossos brinquedos e livros?", genre: "Opinião Inicial", description: "Explique por que é importante guardar e cuidar dos materiais da escola e de casa.", tip: "Dê uma opinião clara e explique o motivo." },
-                    { title: "A importância de ajudar os colegas na sala de aula", genre: "Relato Reflexivo", description: "Conte como podemos ajudar um amigo que está com dificuldade na escola.", tip: "Escreva com início, meio e fim." },
-                    { title: "Por que comer frutas e verduras faz bem para a saúde?", genre: "Texto Explicativo", description: "Explique por que uma alimentação saudável deixa as crianças mais fortes.", tip: "Use letras maiúsculas e ponto final." },
-                    { title: "Como economizar água na hora de escovar os dentes", genre: "Conscientização", description: "Explique o que devemos fazer com a torneira para não desperdiçar água.", tip: "Apresente uma atitude simples que ajuda o planeta." }
-                ],
-                '2EF': [
-                    { title: "Por que respeitar as regras de convivência na escola?", genre: "Opinião Inicial", description: "Explique como ouvir os professores e esperar a vez de falar melhora a aula para todos.", tip: "Apresente sua opinião e um exemplo prático." },
-                    { title: "O cuidado com os animais domésticos e abandonados", genre: "Texto Conscientizador", description: "Explique de que maneira as famílias devem cuidar de cães e gatos.", tip: "Organize seu texto em dois ou três parágrafos." },
-                    { title: "Brincar ao ar livre ou ficar só no celular?", genre: "Comparação de Ideias", description: "Defenda por que brincar com amigos fora das telas é importante para a infância.", tip: "Dê dois motivos para defender sua ideia." },
-                    { title: "Como manter nossa rua e nossa praça sempre limpas", genre: "Cidadania Inicial", description: "Explique o que cada morador deve fazer com o lixo no dia a dia.", tip: "Conclua dizendo como a cidade fica melhor." }
-                ],
-                '3EF': [
-                    { title: "Por que a leitura de livros transforma nossa imaginação?", genre: "Texto Argumentativo Inicial", description: "Defenda a importância de ler histórias todos os dias para aprender palavras novas.", tip: "Estruture com introdução, argumento e conclusão." },
-                    { title: "O combate ao desperdício de alimentos na merenda escolar", genre: "Proposta de Solução", description: "Explique por que não devemos jogar comida fora e como evitar isso na escola.", tip: "Apresente uma solução prática no final." },
-                    { title: "A importância da amizade e do acolhimento aos alunos novos", genre: "Reflexão Social", description: "Explique como receber bem colegas novos evita a solidão e o bullying.", tip: "Use conectivos como 'Por isso' e 'Além disso'." },
-                    { title: "Preservar as árvores e os rios do nosso município", genre: "Meio Ambiente", description: "Discuta por que derrubar árvores prejudica o clima e os animais da região.", tip: "Apresente causas e consequências." }
-                ],
-                '4EF': [
-                    { title: "O uso equilibrado de jogos eletrônicos e telas na infância", genre: "Artigo de Opinião", description: "Analise os problemas de passar horas seguidas no celular e como organizar o tempo.", tip: "Apresente sua ideia principal logo no primeiro parágrafo." },
-                    { title: "A importância da reciclagem e da coleta seletiva nas escolas", genre: "Texto Dissertativo Inicial", description: "Explique como separar papel, plástico e vidro ajuda o meio ambiente.", tip: "Proponha o que a escola e os alunos podem fazer." },
-                    { title: "Por que o respeito às diferenças torna a sociedade mais justa?", genre: "Cidadania e Direitos", description: "Discuta a importância de respeitar pessoas de diferentes origens, culturas e jeitos.", tip: "Evite gírias e mantenha linguagem clara." },
-                    { title: "O papel do esporte na saúde e no trabalho em equipe", genre: "Dissertação Escolar", description: "Defenda como praticar esportes ensina cooperação e disciplina.", tip: "Desenvolva dois argumentos em parágrafos separados." }
-                ],
-                '5EF': [
-                    { title: "Os desafios do combate ao bullying no ambiente escolar", genre: "Dissertativo-Argumentativo", description: "Analise como apelidos e exclusões afetam os estudantes e como combater essa prática.", tip: "Estruture em introdução, desenvolvimento e proposta de solução." },
-                    { title: "A importância da água potável e do saneamento para a saúde", genre: "Dissertativo-Argumentativo", description: "Discuta como a poluição dos rios prejudica toda a população e como proteger as nascentes.", tip: "Use conectivos entre os parágrafos." },
-                    { title: "Internet segura: como proteger crianças de perigos digitais", genre: "Artigo de Opinião", description: "Reflita sobre cuidados essenciais ao navegar na internet e conversar online.", tip: "Aponte o papel da família e da escola." },
-                    { title: "Valorização dos professores e da educação pública no Brasil", genre: "Dissertativo-Argumentativo", description: "Defenda por que investir na escola é fundamental para o futuro do país.", tip: "Conclua com uma proposta objetiva." }
-                ],
-                '6EF': [
-                    { title: "O impacto das redes sociais na comunicação entre adolescentes", genre: "Dissertativo-Argumentativo", description: "Analise se o uso constante de mensagens virtuais aproxima ou afasta as pessoas.", tip: "Apresente ideia central na introdução e dois argumentos consistentes." },
-                    { title: "Desafios para incentivar o hábito da leitura na era dos vídeos curtos", genre: "Dissertativo-Argumentativo", description: "Discuta como o excesso de telas reduz a concentração e como resgatar o gosto pelos livros.", tip: "Use conectivos como 'Nesse sentido', 'Além disso' e 'Portanto'." },
-                    { title: "O abandono de animais domésticos nas cidades brasileiras", genre: "Dissertativo-Argumentativo", description: "Reflita sobre as causas do abandono e medidas de guarda responsável.", tip: "Apresente agente e ação na conclusão." },
-                    { title: "Mobilidade urbana sustentável e o incentivo ao uso de bicicletas", genre: "Dissertativo-Argumentativo", description: "Discuta como ciclovias e transporte coletivo melhoram o trânsito e reduzem a poluição.", tip: "Mantenha registro formal sem abreviações." }
-                ],
-                '7EF': [
-                    { title: "O desperdício de alimentos frente à insegurança alimentar no Brasil", genre: "Dissertativo-Argumentativo", description: "Analise a contradição entre toneladas de alimentos descartados e milhões de pessoas sem comida.", tip: "Articule causas, consequências e soluções." },
-                    { title: "A influência da publicidade infantil e juvenil no consumismo", genre: "Dissertativo-Argumentativo", description: "Discuta como propagandas digitais estimulam compras desnecessárias entre jovens.", tip: "Evite senso comum; fundamente seus argumentos." },
-                    { title: "Preservação dos biomas brasileiros e combate às queimadas", genre: "Dissertativo-Argumentativo", description: "Reflita sobre os impactos ambientais e climáticos da destruição das florestas.", tip: "Proponha ações do governo e da sociedade." },
-                    { title: "O papel da cultura e do esporte na prevenção da evasão escolar", genre: "Dissertativo-Argumentativo", description: "Analise como atividades culturais e esportivas tornam a escola mais atrativa.", tip: "Estruture em 4 parágrafos bem conectados." }
-                ],
-                '8EF': [
-                    { title: "Cultura do cancelamento e intolerância nas redes sociais", genre: "Dissertativo-Argumentativo", description: "Analise os efeitos dos linchamentos virtuais sobre a saúde mental e o diálogo democrático.", tip: "Apresente tese explícita e proposta de solução detalhada." },
-                    { title: "Desafios no combate à desinformação e às fake news no Brasil", genre: "Dissertativo-Argumentativo", description: "Discuta como notícias falsas manipulam a opinião pública e o papel da educação midiática.", tip: "Use repertório histórico, social ou atual." },
-                    { title: "O sedentarismo juvenil e a falta de espaços públicos de lazer", genre: "Dissertativo-Argumentativo", description: "Reflita sobre a relação entre rotina urbana, telas e doenças ligadas à falta de exercícios.", tip: "Detalhe agente, ação, meio e finalidade na conclusão." },
-                    { title: "Inclusão escolar e acessibilidade para pessoas com deficiência", genre: "Dissertativo-Argumentativo", description: "Analise as barreiras físicas e atitudinais que ainda dificultam a plena inclusão.", tip: "Respeite rigorosamente os direitos humanos." }
-                ],
-                '9EF': [
-                    { title: "Os limites entre liberdade de expressão e discurso de ódio no meio digital", genre: "Dissertativo-Argumentativo", description: "Discuta por que a Constituição garante a livre manifestação, mas proíbe ofensas e preconceitos.", tip: "Construa dois parágrafos de desenvolvimento com argumentos distintos." },
-                    { title: "Ansiedade e pressão acadêmica na adolescência contemporânea", genre: "Dissertativo-Argumentativo", description: "Analise como a cobrança excessiva por resultados afeta o bem-estar emocional dos jovens.", tip: "Use conectivos interparágrafos variados." },
-                    { title: "Trabalho infantil e seus impactos no desenvolvimento educacional brasileiro", genre: "Dissertativo-Argumentativo", description: "Reflita sobre como a desigualdade social empurra jovens ao trabalho precoce e perpetua a pobreza.", tip: "Apresente proposta de solução completa." },
-                    { title: "Inteligência artificial na educação: ferramenta pedagógica ou risco à autonomia?", genre: "Dissertativo-Argumentativo", description: "Avalie os benefícios e perigos do uso indiscriminado de IAs nas tarefas escolares.", tip: "Mantenha norma culta impecável." }
-                ],
-                '1EM': [
-                    { title: "Os impactos da inteligência artificial no mercado de trabalho e na formação juvenil", genre: "Dissertativo-Argumentativo", description: "Reflita sobre a automação de profissões e a necessidade de qualificação educacional.", tip: "Apresente repertório sociocultural legitimado e proposta de solução com 5 elementos." },
-                    { title: "A invisibilidade do trabalho de cuidado realizado pelas mulheres no Brasil", genre: "Dissertativo-Argumentativo", description: "Analise os fatores históricos e econômicos que desvalorizam o trabalho doméstico e de cuidado.", tip: "Relacione o tema à desigualdade de gênero e cidadania." },
-                    { title: "Obstáculos para a democratização do acesso à leitura no Brasil contemporâneo", genre: "Dissertativo-Argumentativo", description: "Discuta a desigualdade na distribuição de bibliotecas e o alto custo dos livros no país.", tip: "Estruture em 4 parágrafos com coesão rigorosa." },
-                    { title: "Desafios para a preservação dos povos originários e das comunidades tradicionais", genre: "Dissertativo-Argumentativo", description: "Aborde a importância sociocultural e ambiental da proteção aos territórios tradicionais.", tip: "Fundamente seus argumentos na Constituição Federal de 1988." }
-                ],
-                '2EM': [
-                    { title: "Os desafios da saúde mental entre os jovens na sociedade do desempenho", genre: "Dissertativo-Argumentativo", description: "Analise como a hiperconectividade e a cultura da produtividade constante adoecem emocionalmente os jovens.", tip: "Articule conceitos filosóficos ou sociológicos pertinentes ao tema." },
-                    { title: "Democratização do acesso ao cinema e aos equipamentos culturais no Brasil", genre: "Dissertativo-Argumentativo", description: "Discuta a concentração de salas de cinema e teatros nos grandes centros e a exclusão periférica.", tip: "Elabore proposta de solução completa respeitando os direitos humanos." },
-                    { title: "O estigma associado às doenças mentais e a busca por tratamento no Brasil", genre: "Dissertativo-Argumentativo", description: "Analise como o preconceito e a desinformação dificultam o diagnóstico e o acolhimento.", tip: "Evite períodos excessivamente longos sem pontuação." },
-                    { title: "Economia circular e gestão de resíduos sólidos nas metrópoles brasileiras", genre: "Dissertativo-Argumentativo", description: "Aborde a baixa taxa de reciclagem no país e a responsabilidade compartilhada entre Estado e sociedade.", tip: "Garanta progressão temática entre todos os parágrafos." }
-                ],
-                '3EM': [
-                    { title: "Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil", genre: "Dissertativo-Argumentativo", description: "Analise os entraves burocráticos e sociais que privam brasileiros de documentos básicos e direitos fundamentais.", tip: "Apresente repertório legitimado, tese explícita e proposta de solução com 5 elementos." },
-                    { title: "Desafios para a valorização de trabalhadores por aplicativos na era da uberização", genre: "Dissertativo-Argumentativo", description: "Discuta a precarização laboral, a ausência de seguridade social e os caminhos para regulamentação justa.", tip: "Relacione o tema à sociologia do trabalho ou à Constituição de 1988." },
-                    { title: "A manipulação do comportamento do usuário pelo controle de dados na internet", genre: "Dissertativo-Argumentativo", description: "Reflita sobre como algoritmos moldam opiniões, consumo e bolhas informacionais na democracia.", tip: "Desenvolva análise crítica aprofundada, evitando soluções simplistas." },
-                    { title: "O etarismo e os desafios da inclusão da população idosa no mercado de trabalho brasileiro", genre: "Dissertativo-Argumentativo", description: "Discuta o envelhecimento populacional do Brasil e o preconceito etário nas relações profissionais e sociais.", tip: "Assegure que os dois argumentos da introdução sejam desenvolvidos na ordem apresentada." }
-                ]
-            };
-
-            return gradeTopics[gradeId] || gradeTopics['1EM'];
-        }
-
-        // ==========================================
-        // BANCO LOCAL DE INTERPRETAÇÃO DE TEXTO (MÚLTIPLOS TEXTOS POR ETAPA)
-        // ==========================================
-        function getLocalReadingExercise(gradeId, forceAlternate) {
-            const isFund1 = ['1EF', '2EF', '3EF', '4EF', '5EF'].includes(gradeId);
-            const isFund2 = ['6EF', '7EF', '8EF', '9EF'].includes(gradeId);
-
-            const stageKey = isFund1 ? 'fund1' : (isFund2 ? 'fund2' : 'em');
 
             const banks = {
+                '1ef': [
+                    {
+                        title: "O Gatinho Bolinha",
+                        source: "Leitura Inicial - 1º Ano do Ensino Fundamental",
+                        passage: "Bolinha é um gatinho branco muito brincalhão. Toda manhã, ele toma leite morno na tigela azul e corre atrás de uma bola de lã vermelha no quintal da casa de Lucas.\n\nQuando fica cansado, Bolinha sobe no sofá macio e tira uma longa soneca ao sol.",
+                        questions: [
+                            { q: "Quem é Bolinha na história?", options: ["Um cachorro grande.", "Um gatinho branco brincalhão.", "Um passarinho azul.", "Um coelho cinza.", "Um peixinho dourado."], correct: 1, explanation: "A primeira frase diz que Bolinha é um gatinho branco muito brincalhão." },
+                            { q: "O que Bolinha toma toda manhã?", options: ["Suco de laranja.", "Água gelada.", "Leite morno na tigela azul.", "Chá doce.", "Caldo de feijão."], correct: 2, explanation: "O texto informa que ele toma leite morno na tigela azul." },
+                            { q: "Com qual brinquedo Bolinha corre no quintal?", options: ["Um carrinho.", "Uma bola de lã vermelha.", "Uma pipa colorida.", "Um ursinho.", "Uma peteca."], correct: 1, explanation: "Ele corre atrás de uma bola de lã vermelha." },
+                            { q: "De quem é a casa onde Bolinha mora?", options: ["De Pedro.", "De Lucas.", "De Ana.", "De Marcos.", "De Júlia."], correct: 1, explanation: "O quintal é da casa de Lucas." },
+                            { q: "Onde Bolinha dorme quando fica cansado?", options: ["Debaixo da cama.", "No sofá macio ao sol.", "Dentro da caixa.", "No tapete da cozinha.", "No jardim."], correct: 1, explanation: "Quando fica cansado, ele sobe no sofá macio e tira uma soneca ao sol." }
+                        ]
+                    },
+                    {
+                        title: "O Piquenique no Parque",
+                        source: "Leitura Inicial - 1º Ano do Ensino Fundamental",
+                        passage: "No domingo de sol, Marina e seu pai foram fazer um piquenique no parque. Eles estenderam uma toalha xadrez na grama verde e colocaram maçãs, sanduíches e suco de uva.\n\nDepois de comer, Marina soltou pipa e observou as borboletas amarelas voando perto das flores.",
+                        questions: [
+                            { q: "Em que dia da semana Marina foi ao parque?", options: ["Na segunda-feira.", "No domingo de sol.", "Na quarta-feira.", "Na sexta-feira.", "No sábado à noite."], correct: 1, explanation: "O texto começa contando que foi no domingo de sol." },
+                            { q: "Com quem Marina foi fazer o piquenique?", options: ["Com a professora.", "Com seu pai.", "Com a vovó.", "Com o primo.", "Com a vizinha."], correct: 1, explanation: "Marina foi ao parque com seu pai." },
+                            { q: "O que eles colocaram sobre a toalha xadrez?", options: ["Brinquedos e livros.", "Maçãs, sanduíches e suco de uva.", "Bolos e sorvete.", "Pipoca e refrigerante.", "Bananas e leite."], correct: 1, explanation: "Eles colocaram maçãs, sanduíches e suco de uva." },
+                            { q: "O que Marina fez depois de comer?", options: ["Foi dormir no carro.", "Soltou pipa no parque.", "Nadou no lago.", "Andou de bicicleta.", "Jogou bola."], correct: 1, explanation: "Depois de comer, Marina soltou pipa." },
+                            { q: "De que cor eram as borboletas que Marina observou?", options: ["Azuis.", "Amarelas.", "Verdes.", "Roxas.", "Pretas."], correct: 1, explanation: "O texto diz que havia borboletas amarelas voando perto das flores." }
+                        ]
+                    }
+                ],
                 fund1: [
                     {
                         title: "A Biblioteca que Viajava de Bicicleta",
@@ -2250,7 +1459,7 @@
                     {
                         title: "A Invisibilidade do Trabalho de Cuidado e a Desigualdade Social",
                         source: "Texto adaptado - Observatório de Políticas Públicas e Sociedade (Ensino Médio)",
-                        passage: "Toda sociedade depende cotidianamente de um conjunto de atividades essenciais para sua reprodução e bem-estar: cuidar de crianças, assistir idosos, zelar por pessoas com deficiência e manter o ambiente doméstico organizado. Embora esse trabalho de cuidado sustente a própria economia — permitindo que milhões de trabalhadores atuem no mercado formal —, ele permanece historicamente invisibilizado e desvalorizado.\n\nNo Brasil, dados demográficos revelam que essa sobrecarga recai de forma marcadamente desigual sobre as mulheres, sobretudo as negras e periféricas. Por ser frequentemente realizado de maneira não remunerada no âmbito familiar ou em condições precarizadas, o trabalho de cuidado limita o tempo disponível para a qualificação profissional, a participação política e a ascensão econômica dessas cidadãs, perpetuando ciclos intergeracionais de desigualdade.\n\nReconhecer o cuidado como pilar estruturante da vida social demanda uma transformação cultural e institucional profunda. É fundamental ampliar a rede pública de creches e centros-dia para idosos, fomentar políticas de corresponsabilidade familiar entre homens e mulheres e valorizar profissionalmente os trabalhadores do setor, convertendo uma tarefa antes silenciada em direito social compartilhado.",
+                        passage: "Toda sociedade depende cotidianamente de um conjunto de atividades essenciais para sua reprodução e bem-estar: cuidar de crianças, assistir idosos, zelar por pessoas com deficiência e manter o ambiente doméstico organizado. Embora esse trabalho de cuidado sustente a própria economia — permitindo que milhões de trabalhadores atuem no mercado formal —, ele permanece historicamente invisibilizado e desvalorizado.\n\nNo Brasil, dados demográficos revelam que essa sobrecarga recai de forma marcadamente desigual sobre as mulheres, sobretudo as negras e periféricas. Por ser frequentemente realizado de maneira não remunerada no âmbito familiar ou em condições precarizadas, o trabalho de cuidado limita o tempo disponível para a qualificação profissional, a participação política e a ascensão econômica dessas cidadãs, perpetuando ciclos intergeracionais de desigualdade.\n\nAlém da dimensão econômica, a naturalização do cuidado como 'vocação feminina' reforça estereótipos de gênero construídos ao longo de séculos. Quando o Estado deixa de ofertar equipamentos públicos suficientes — como creches em tempo integral e centros de acolhimento para pessoas idosas —, a responsabilidade recai quase exclusivamente sobre as famílias, aprofundando a vulnerabilidade social de quem precisa trabalhar e cuidar simultaneamente.\n\nReconhecer o cuidado como pilar estruturante da vida social demanda uma transformação cultural e institucional profunda. É fundamental ampliar a rede pública de creches e centros-dia para idosos, fomentar políticas de corresponsabilidade familiar entre homens e mulheres e valorizar profissionalmente os trabalhadores do setor, convertendo uma tarefa antes silenciada em direito social compartilhado.",
                         questions: [
                             { q: "Qual é o paradoxo apontado no primeiro parágrafo sobre o trabalho de cuidado?", options: ["É uma atividade dispensável, mas muito bem remunerada.", "Sustenta o funcionamento da economia, mas permanece invisibilizado e desvalorizado.", "É realizado apenas por empresas privadas de tecnologia.", "Não exige esforço físico nem emocional.", "Substitui completamente o trabalho industrial."], correct: 1, explanation: "O texto destaca que, embora sustente a economia, o trabalho de cuidado é historicamente invisibilizado." },
                             { q: "Segundo o segundo parágrafo, qual grupo social sofre mais intensamente com a sobrecarga do trabalho de cuidado no Brasil?", options: ["Jovens universitários de classe alta.", "Mulheres, especialmente as negras e periféricas.", "Trabalhadores aposentados do setor financeiro.", "Empresários do setor de serviços.", "Estudantes estrangeiros."], correct: 1, explanation: "O segundo parágrafo aponta explicitamente as mulheres, sobretudo negras e periféricas." },
@@ -2258,14 +1467,19 @@
                             { q: "No trecho 'perpetuando ciclos intergeracionais de desigualdade', a palavra INTERGERACIONAIS significa:", options: ["Que duram apenas alguns dias.", "Que se transmitem e se mantêm de uma geração para outra.", "Que ocorrem exclusivamente entre crianças.", "Que foram superados no século passado.", "Que dependem de avanços tecnológicos."], correct: 1, explanation: "Intergeracional refere-se ao que atravessa diferentes gerações de uma mesma família ou grupo." },
                             { q: "O conectivo 'Embora', que inicia o segundo período do texto, estabelece uma relação semântica de:", options: ["Causa.", "Concessão.", "Finalidade.", "Proporção.", "Alternância."], correct: 1, explanation: "'Embora' contrapõe a importância econômica do cuidado à sua desvalorização social." },
                             { q: "Por que o autor afirma que o trabalho de cuidado 'sustenta a própria economia'?", options: ["Porque gera lucros diretos na bolsa de valores.", "Porque garante as condições básicas para que outras pessoas possam trabalhar fora de casa.", "Porque é totalmente automatizado.", "Porque não envolve relações humanas.", "Porque elimina o desemprego."], correct: 1, explanation: "Sem quem cuide das crianças, dos idosos e do lar, a força de trabalho não consegue atuar no mercado." },
-                            { q: "No terceiro parágrafo, a expressão 'corresponsabilidade familiar' defende que:", options: ["Apenas o Estado deve cuidar das famílias.", "Homens e mulheres devem dividir de forma equilibrada as tarefas domésticas e de cuidado.", "As crianças devem trabalhar desde cedo.", "As escolas devem substituir totalmente as famílias.", "O cuidado deve permanecer exclusivo das mulheres."], correct: 1, explanation: "O texto propõe políticas de corresponsabilidade entre homens e mulheres." },
+                            { q: "Segundo o terceiro parágrafo, o que ocorre quando o Estado não oferta equipamentos públicos suficientes?", options: ["As empresas privadas assumem todos os custos familiares.", "A responsabilidade recai quase exclusivamente sobre as famílias, aprofundando a vulnerabilidade social.", "As desigualdades de gênero desaparecem automaticamente.", "O trabalho doméstico deixa de existir.", "Os salários aumentam em todos os setores."], correct: 1, explanation: "O terceiro parágrafo explica que a ausência estatal sobrecarrega as famílias." },
+                            { q: "A expressão 'naturalização do cuidado como vocação feminina' critica:", options: ["O direito das mulheres à licença-maternidade.", "A ideia cultural falsa de que cuidar seria uma obrigação biológica exclusiva das mulheres.", "A existência de creches comunitárias.", "A profissionalização de cuidadores de idosos.", "O estudo da demografia brasileira."], correct: 1, explanation: "Critica a construção cultural que atribui o cuidado apenas às mulheres." },
+                            { q: "No quarto parágrafo, a expressão 'corresponsabilidade familiar' defende que:", options: ["Apenas o Estado deve cuidar das famílias.", "Homens e mulheres devem dividir de forma equilibrada as tarefas domésticas e de cuidado.", "As crianças devem trabalhar desde cedo.", "As escolas devem substituir totalmente as famílias.", "O cuidado deve permanecer exclusivo das mulheres."], correct: 1, explanation: "O texto propõe políticas de corresponsabilidade entre homens e mulheres." },
                             { q: "Quais políticas públicas são sugeridas no último parágrafo para enfrentar o problema?", options: ["Privatização de todas as escolas.", "Ampliação de creches públicas, centros-dia para idosos e valorização profissional do setor.", "Redução do salário mínimo.", "Extinção dos direitos trabalhistas.", "Criação de impostos sobre famílias."], correct: 1, explanation: "Essas medidas estão detalhadas no segundo período do último parágrafo." },
-                            { q: "O termo 'pilar estruturante', no início do terceiro parágrafo, caracteriza o trabalho de cuidado como:", options: ["Um detalhe secundário da vida moderna.", "Uma base indispensável sobre a qual a sociedade se apoia.", "Um obstáculo ao crescimento econômico.", "Uma tradição ultrapassada.", "Uma atividade restrita ao lazer."], correct: 1, explanation: "Pilar estruturante indica algo essencial para a sustentação da estrutura social." },
+                            { q: "O termo 'pilar estruturante', no início do último parágrafo, caracteriza o trabalho de cuidado como:", options: ["Um detalhe secundário da vida moderna.", "Uma base indispensável sobre a qual a sociedade se apoia.", "Um obstáculo ao crescimento econômico.", "Uma tradição ultrapassada.", "Uma atividade restrita ao lazer."], correct: 1, explanation: "Pilar estruturante indica algo essencial para a sustentação da estrutura social." },
                             { q: "No trecho 'convertendo uma tarefa antes silenciada em direito social compartilhado', observa-se a defesa de:", options: ["Manter o trabalho doméstico na informalidade.", "Dar visibilidade institucional e proteção social às atividades de cuidado.", "Proibir o trabalho remunerado de cuidadores.", "Transferir toda a responsabilidade aos idosos.", "Ignorar os dados demográficos."], correct: 1, explanation: "Defende transformar uma atividade invisível em política pública e direito social." },
                             { q: "O pronome 'ele', em 'ele permanece historicamente invisibilizado', retoma:", options: ["O mercado formal.", "O trabalho de cuidado.", "O ambiente doméstico.", "O bem-estar.", "O Brasil."], correct: 1, explanation: "Retoma o sujeito 'esse trabalho de cuidado' da oração anterior." },
                             { q: "A linguagem empregada no texto caracteriza-se pelo predomínio da:", options: ["Variante coloquial com gírias regionais.", "Norma culta formal, objetiva e analítica.", "Linguagem poética cheia de rimas.", "Oralidade informal típica de conversas rápidas.", "Terminologia exclusivamente médica."], correct: 1, explanation: "O texto utiliza registro culto formal próprio de artigos sociológicos e dissertativos." },
                             { q: "Infere-se do texto que a desvalorização do trabalho de cuidado possui raízes:", options: ["Puramente climáticas.", "Históricas e culturais, ligadas à divisão desigual de papéis de gênero.", "Exclusivamente biológicas.", "Recentes, surgidas apenas com a internet.", "Inexistentes no Brasil."], correct: 1, explanation: "O texto menciona que o fenômeno é histórico e exige transformação cultural e institucional." },
-                            { q: "Qual relação lógica existe entre o 2º e o 3º parágrafo?", options: ["O 2º diagnostica a desigualdade no Brasil e o 3º apresenta caminhos de superação.", "O 3º nega os dados apresentados no 2º.", "Ambos repetem exatamente as mesmas frases.", "O 2º trata de meio ambiente e o 3º de esportes.", "Não há conexão argumentativa entre eles."], correct: 0, explanation: "Segue a progressão clássica de problematização seguida de propostas de intervenção." },
+                            { q: "Qual relação lógica existe entre o 2º e o 4º parágrafo?", options: ["O 2º diagnostica a desigualdade no Brasil e o 4º apresenta caminhos de superação.", "O 4º nega os dados apresentados no 2º.", "Ambos repetem exatamente as mesmas frases.", "O 2º trata de meio ambiente e o 4º de esportes.", "Não há conexão argumentativa entre eles."], correct: 0, explanation: "Segue a progressão clássica de problematização seguida de propostas de intervenção." },
+                            { q: "O conectivo 'Além da dimensão econômica', que abre o terceiro parágrafo, introduz:", options: ["Uma contradição que anula os parágrafos anteriores.", "Um novo argumento somado à análise feita anteriormente.", "Uma conclusão definitiva sem novos dados.", "Uma citação literária.", "Uma dúvida sobre a existência do problema."], correct: 1, explanation: "Funciona como operador argumentativo de adição de perspectiva." },
+                            { q: "A expressão 'condições precarizadas', no segundo parágrafo, refere-se a trabalhos exercidos:", options: ["Com altos salários e estabilidade garantida.", "Sem garantias trabalhistas adequadas, baixa remuneração e pouca proteção social.", "Exclusivamente no exterior.", "Apenas por voluntários de alta renda.", "Com jornada reduzida e férias remuneradas."], correct: 1, explanation: "Precarização indica falta de direitos, baixa remuneração e vulnerabilidade laboral." },
+                            { q: "De acordo com o texto, transformar a realidade do cuidado exige atuação conjunta de:", options: ["Apenas empresas estrangeiras.", "Estado (políticas públicas), famílias (corresponsabilidade) e sociedade (mudança cultural).", "Exclusivamente organizações esportivas.", "Somente escolas particulares.", "Apenas trabalhadores aposentados."], correct: 1, explanation: "O texto articula transformação cultural, corresponsabilidade familiar e ação estatal." },
                             { q: "A tese central do texto pode ser resumida na afirmação de que:", options: ["O trabalho de cuidado é uma questão privada sem impacto econômico.", "Valorizar e compartilhar socialmente o trabalho de cuidado é indispensável para reduzir desigualdades.", "Apenas políticas individuais resolvem a sobrecarga feminina.", "O mercado formal não depende da organização doméstica.", "As creches públicas são desnecessárias nas grandes cidades."], correct: 1, explanation: "Sintetiza o argumento central defendido da introdução à conclusão." }
                         ]
                     }
@@ -2278,7 +1492,9 @@
             } else if (appState.currentReadingIndex < 0) {
                 appState.currentReadingIndex = Math.floor(Math.random() * list.length);
             }
-            return list[appState.currentReadingIndex];
+            const selected = { ...list[appState.currentReadingIndex] };
+            selected.questions = selected.questions.slice(0, targetCount);
+            return selected;
         }
     </script>
 </body>
