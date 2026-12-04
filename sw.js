@@ -1,5 +1,5 @@
 ```javascript
-const CACHE_NAME = 'produtor-textual-v14';
+const CACHE_NAME = 'produtor-textual-v15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
