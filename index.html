@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Produtor Textual">
-    <title>Produtor Textual - Preparatório ENEM e Interpretação</title>
+    <title>Produtor Textual - Prática de Escrita e Interpretação</title>
     
     <!-- Manifesto PWA e Ícones -->
     <link rel="manifest" id="pwa-manifest-link" href="./manifest.json">
@@ -140,7 +140,7 @@
                 </div>
                 <div>
                     <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none">Produtor Textual</h1>
-                    <span class="text-[11px] text-indigo-100 font-semibold">Preparatório ENEM Progressivo</span>
+                    <span class="text-[11px] text-indigo-100 font-semibold">Escrita e Leitura Inteligente</span>
                 </div>
             </div>
             
@@ -181,7 +181,7 @@
                     <i data-lucide="pen-tool" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <p class="font-extrabold text-slate-800 text-sm">Redação (Foco ENEM)</p>
+                    <p class="font-extrabold text-slate-800 text-sm">Produção de Redação</p>
                     <p class="text-[11px] text-slate-500">Tema guiado ou tema livre</p>
                 </div>
             </button>
@@ -192,7 +192,7 @@
                 </div>
                 <div>
                     <p class="font-extrabold text-slate-800 text-sm">Interpretação de Texto</p>
-                    <p class="text-[11px] text-slate-500">Texto + 15 questões estilo ENEM</p>
+                    <p class="text-[11px] text-slate-500">Leitura + 15 questões com gabarito</p>
                 </div>
             </button>
 
@@ -208,7 +208,7 @@
         </div>
 
         <div class="p-4 border-t border-slate-100 text-center">
-            <p class="text-[11px] text-slate-400">Rumo à nota 1000 no ENEM</p>
+            <p class="text-[11px] text-slate-400">Evolua sua escrita a cada dia</p>
         </div>
     </aside>
 
@@ -239,10 +239,10 @@
 
                 <div>
                     <span class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[10px] font-extrabold px-3 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
-                        Treino Progressivo ENEM
+                        Oficina de Escrita & Leitura
                     </span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">Prepare-se para o ENEM</h2>
-                    <p class="text-slate-500 text-xs mt-0.5">Informe seu nome e série para treinar redação dissertativa e interpretação de texto.</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">Vamos praticar hoje?</h2>
+                    <p class="text-slate-500 text-xs mt-0.5">Informe seu nome e série para treinar redação e interpretação de texto no seu nível.</p>
                 </div>
             </div>
 
@@ -265,7 +265,7 @@
                         <select id="grade-select" class="w-full appearance-none bg-slate-50 border-2 border-indigo-200 hover:border-indigo-400 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-3 pr-11 text-sm font-bold text-slate-800 focus:outline-none transition cursor-pointer shadow-inner">
                             <option value="" disabled selected>Toque para escolher sua série...</option>
                             
-                            <optgroup label="Ensino Fundamental I (Base Argumentativa)">
+                            <optgroup label="Ensino Fundamental I">
                                 <option value="1EF" data-label="1º Ano - Fundamental">1º Ano do Ensino Fundamental</option>
                                 <option value="2EF" data-label="2º Ano - Fundamental">2º Ano do Ensino Fundamental</option>
                                 <option value="3EF" data-label="3º Ano - Fundamental">3º Ano do Ensino Fundamental</option>
@@ -273,14 +273,14 @@
                                 <option value="5EF" data-label="5º Ano - Fundamental">5º Ano do Ensino Fundamental</option>
                             </optgroup>
 
-                            <optgroup label="Ensino Fundamental II (Transição Dissertativa)">
+                            <optgroup label="Ensino Fundamental II">
                                 <option value="6EF" data-label="6º Ano - Fundamental">6º Ano do Ensino Fundamental</option>
                                 <option value="7EF" data-label="7º Ano - Fundamental">7º Ano do Ensino Fundamental</option>
                                 <option value="8EF" data-label="8º Ano - Fundamental">8º Ano do Ensino Fundamental</option>
                                 <option value="9EF" data-label="9º Ano - Fundamental">9º Ano do Ensino Fundamental</option>
                             </optgroup>
 
-                            <optgroup label="Ensino Médio (Padrão ENEM Rigoroso)">
+                            <optgroup label="Ensino Médio">
                                 <option value="1EM" data-label="1º Ano - Ensino Médio">1º Ano do Ensino Médio</option>
                                 <option value="2EM" data-label="2º Ano - Ensino Médio">2º Ano do Ensino Médio</option>
                                 <option value="3EM" data-label="3º Ano - Ensino Médio">3º Ano do Ensino Médio</option>
@@ -297,7 +297,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     <button type="button" onclick="confirmGradeSelection('essay')" class="w-full btn-3d-primary text-white font-extrabold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
                         <i data-lucide="pen-tool" class="w-4 h-4 text-amber-300"></i>
-                        <span>Treinar Redação</span>
+                        <span>Escrever Redação</span>
                     </button>
 
                     <button type="button" onclick="confirmGradeSelection('reading')" class="w-full card-3d hover:bg-purple-50 border-purple-200 text-purple-800 font-extrabold text-sm py-3 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
@@ -317,14 +317,14 @@
                 <div class="flex items-center space-x-1.5">
                     <span id="topic-grade-label" class="text-[11px] font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-full"></span>
                     <span class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
-                        Proposta ENEM
+                        Proposta do Dia
                     </span>
                 </div>
             </div>
 
             <div id="topics-loader" class="py-10 flex flex-col items-center justify-center space-y-3">
                 <div class="spinner"></div>
-                <p class="text-sm font-bold text-indigo-600 animate-pulse">Gerando proposta no padrão ENEM...</p>
+                <p class="text-sm font-bold text-indigo-600 animate-pulse">Preparando proposta de escrita...</p>
             </div>
 
             <div id="single-topic-container" class="hidden space-y-2.5">
@@ -357,12 +357,12 @@
                 <button type="button" onclick="backToTopics()" class="bg-white px-3 py-1.5 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5 mr-1"></i> Voltar ao tema
                 </button>
-                <span class="bg-indigo-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">Redação ENEM</span>
+                <span class="bg-indigo-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">Folha de Redação</span>
             </div>
 
             <!-- CARD DO TEMA (OU CAMPO PARA DIGITAR O TEMA LIVRE) -->
             <div id="guided-topic-box" class="card-3d border-l-4 border-l-indigo-600 rounded-2xl p-3.5 space-y-1">
-                <span class="inline-block bg-indigo-100 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md" id="selected-topic-genre">Dissertativo-Argumentativo (ENEM)</span>
+                <span class="inline-block bg-indigo-100 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md" id="selected-topic-genre">Dissertativo-Argumentativo</span>
                 <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug" id="selected-topic-title">Título do Tema</h3>
                 <p class="text-xs text-slate-600 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
             </div>
@@ -377,12 +377,12 @@
             <div id="mode-text" class="space-y-3">
                 <div class="card-3d rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-400 transition">
                     <input type="text" id="essay-title-input"
-                        placeholder="Título da sua redação (opcional no ENEM)..."
+                        placeholder="Título da sua redação (opcional)..."
                         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false"
                         class="w-full px-4 py-2.5 border-b border-slate-100 text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none bg-indigo-50/40">
                     
                     <textarea id="essay-textarea" rows="10"
-                        placeholder="Escreva sua redação estruturada (Introdução com tese, Desenvolvimento com argumentos e Conclusão com proposta de intervenção)..."
+                        placeholder="Escreva seu texto organizado em parágrafos (Introdução com ideia principal, Desenvolvimento com argumentos e Conclusão com solução)..."
                         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false"
                         class="w-full p-4 text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none resize-y leading-relaxed bg-white"></textarea>
                     
@@ -396,17 +396,17 @@
 
             <button type="button" onclick="submitEssay()" id="submit-btn" class="w-full btn-3d-emerald text-white font-extrabold text-base py-3.5 rounded-2xl flex items-center justify-center space-x-2">
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                <span>Avaliar Redação (Critério ENEM)</span>
+                <span>Corrigir Minha Redação</span>
             </button>
         </section>
 
-        <!-- TELA 4: FEEDBACK E CORREÇÃO DETALHADA (PADRÃO ENEM) -->
+        <!-- TELA 4: FEEDBACK E CORREÇÃO DETALHADA -->
         <section id="step-result" class="hidden fade-in space-y-4 pb-8">
             <div id="correction-loader" class="py-16 flex flex-col items-center justify-center text-center space-y-4">
                 <div class="spinner"></div>
                 <div class="space-y-1">
-                    <h3 class="font-extrabold text-slate-800 text-lg">Avaliando nas 5 competências do ENEM...</h3>
-                    <p class="text-xs text-slate-500 max-w-xs mx-auto">Verificando norma culta, tese, argumentação, coesão, proposta de intervenção e limites de palavras.</p>
+                    <h3 class="font-extrabold text-slate-800 text-lg">Analisando sua redação com rigor...</h3>
+                    <p class="text-xs text-slate-500 max-w-xs mx-auto">Verificando norma culta, tese, argumentação, coesão, proposta de solução e limites de palavras.</p>
                 </div>
             </div>
 
@@ -414,7 +414,7 @@
                 <div id="score-card" class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl p-5 shadow-xl relative overflow-hidden transition-colors">
                     <div class="relative z-10 flex items-center justify-between gap-3">
                         <div class="space-y-1">
-                            <span class="bg-white/20 text-[11px] font-extrabold px-3 py-0.5 rounded-full">Correção Padrão ENEM</span>
+                            <span class="bg-white/20 text-[11px] font-extrabold px-3 py-0.5 rounded-full">Avaliação da Redação</span>
                             <h2 class="text-lg sm:text-xl font-extrabold leading-tight pt-1" id="result-headline">Diagnóstico do Texto</h2>
                             <p class="text-white/90 text-xs" id="result-encouragement">Resumo da avaliação.</p>
                         </div>
@@ -441,21 +441,21 @@
 
                 <div id="strengths-card" class="card-3d rounded-2xl p-4 border-l-4 border-l-emerald-500 space-y-2.5">
                     <h3 class="font-extrabold text-emerald-700 flex items-center text-sm sm:text-base">
-                        <i data-lucide="check-circle" class="w-4 h-4 mr-2 text-emerald-500"></i> Competências atendidas
+                        <i data-lucide="check-circle" class="w-4 h-4 mr-2 text-emerald-500"></i> Critérios bem atendidos
                     </h3>
                     <ul id="result-strengths" class="space-y-1.5 text-xs sm:text-sm text-slate-700"></ul>
                 </div>
 
                 <div class="card-3d rounded-2xl p-4 border-l-4 border-l-rose-500 space-y-2.5">
                     <h3 class="font-extrabold text-rose-700 flex items-center text-sm sm:text-base">
-                        <i data-lucide="alert-triangle" class="w-4 h-4 mr-2 text-rose-500"></i> Desvios e pontos a melhorar (ENEM)
+                        <i data-lucide="alert-triangle" class="w-4 h-4 mr-2 text-rose-500"></i> Desvios e pontos a melhorar
                     </h3>
                     <ul id="result-improvements" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
                 </div>
 
                 <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-4 border border-indigo-200 shadow-sm space-y-1.5">
                     <h3 class="font-extrabold text-indigo-900 flex items-center text-xs sm:text-sm">
-                        <i data-lucide="award" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Orientação Estratégica ENEM
+                        <i data-lucide="award" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Orientação Estratégica de Escrita
                     </h3>
                     <p id="result-golden-tip" class="text-xs sm:text-sm text-indigo-950 leading-relaxed"></p>
                 </div>
@@ -478,7 +478,7 @@
             </div>
         </section>
 
-        <!-- TELA 5: INTERPRETAÇÃO DE TEXTO (15 QUESTÕES ESTILO ENEM + PDF) -->
+        <!-- TELA 5: INTERPRETAÇÃO DE TEXTO (15 QUESTÕES + PDF) -->
         <section id="step-reading" class="hidden fade-in space-y-4 pb-10">
             <div class="flex items-center justify-between">
                 <button type="button" onclick="resetToHome()" class="bg-white px-3 py-1.5 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
@@ -486,13 +486,13 @@
                 </button>
                 <div class="flex items-center space-x-1.5">
                     <span id="reading-grade-badge" class="text-[11px] font-extrabold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full"></span>
-                    <span class="bg-purple-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">15 Questões ENEM</span>
+                    <span class="bg-purple-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">15 Questões</span>
                 </div>
             </div>
 
             <div id="reading-loader" class="py-12 flex flex-col items-center justify-center space-y-3">
                 <div class="spinner"></div>
-                <p class="text-sm font-bold text-purple-700 animate-pulse">Gerando texto e 15 questões para sua série...</p>
+                <p class="text-sm font-bold text-purple-700 animate-pulse">Preparando texto e 15 questões para sua série...</p>
             </div>
 
             <div id="reading-content" class="hidden space-y-4">
@@ -500,7 +500,7 @@
                 <div class="card-3d rounded-3xl p-4 sm:p-5 border-t-4 border-t-purple-600 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="bg-purple-100 text-purple-800 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Texto para Interpretação</span>
-                        <button type="button" onclick="loadReadingExercise(true)" class="text-xs font-extrabold text-indigo-600 hover:text-indigo-800 flex items-center space-x-1">
+                        <button type="button" onclick="loadReadingExercise(true)" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center space-x-1 transition">
                             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                             <span>Outro Texto</span>
                         </button>
@@ -515,7 +515,7 @@
                     <div class="flex items-center justify-between gap-3">
                         <div>
                             <span class="bg-white/20 text-[11px] font-extrabold px-3 py-0.5 rounded-full">Resultado Interpretação</span>
-                            <h3 class="text-lg sm:text-xl font-extrabold mt-1" id="reading-result-title">Desempenho no Simulado</h3>
+                            <h3 class="text-lg sm:text-xl font-extrabold mt-1" id="reading-result-title">Desempenho na Atividade</h3>
                             <p class="text-xs text-white/90" id="reading-result-desc">Confira abaixo o gabarito comentado de cada questão.</p>
                         </div>
                         <div class="bg-white text-purple-700 rounded-2xl p-3 text-center shadow-lg min-w-[84px]">
@@ -607,6 +607,7 @@
             lastEssayText: '',
             lastFeedback: null,
             readingData: null,
+            currentReadingIndex: -1,
             readingAnswers: {},
             readingGraded: false,
             readingScore: 0,
@@ -615,7 +616,7 @@
             deferredPrompt: null
         };
 
-        // FAIXA DE PALAVRAS (MÍNIMO E MÁXIMO) POR ANO ESCOLAR RUMO AO ENEM
+        // FAIXA DE PALAVRAS (MÍNIMO E MÁXIMO) POR ANO ESCOLAR
         const WORD_LIMITS_BY_GRADE = {
             '1EF': { min: 25, max: 60 },
             '2EF': { min: 35, max: 80 },
@@ -897,6 +898,7 @@
             appState.studentName = nameVal;
             appState.selectedGrade = { id: gradeId, label: gradeLabel };
             appState.currentTopicIndex = 0;
+            appState.currentReadingIndex = -1;
 
             try {
                 localStorage.setItem('pt_student_name', nameVal);
@@ -918,7 +920,7 @@
         }
 
         // ==========================================
-        // PASSO 2: TEMAS PROGRESSIVOS RUMO AO ENEM + TEMA LIVRE
+        // PASSO 2: TEMAS PROGRESSIVOS + TEMA LIVRE
         // ==========================================
         function shuffleArray(array) {
             const arr = [...array];
@@ -989,7 +991,7 @@
 
         async function fetchSingleAiTopic(excludeTitles) {
             const avoidText = excludeTitles.length > 0 ? `Não repita nenhum destes temas: ${excludeTitles.join(' | ')}.` : '';
-            const prompt = `Gere 1 proposta de tema de redação dissertativo-argumentativa preparatória para o ENEM, calibrada exatamente para a idade e maturidade de um estudante brasileiro do ${appState.selectedGrade.label}. ${avoidText}`;
+            const prompt = `Gere 1 proposta de tema de redação dissertativo-argumentativa, calibrada exatamente para a idade e maturidade de um estudante brasileiro do ${appState.selectedGrade.label}. Não mencione nomes de vestibulares ou provas. ${avoidText}`;
 
             const payload = {
                 contents: [{ parts: [{ text: prompt }] }],
@@ -1032,7 +1034,7 @@
                 <div class="card-3d rounded-3xl p-4 sm:p-5 border-t-4 border-t-indigo-600 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
-                            Desafio ENEM
+                            Desafio de Escrita
                         </span>
                         <span class="bg-indigo-50 text-indigo-700 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-indigo-100">
                             ${topic.genre}
@@ -1046,7 +1048,7 @@
                     </p>
                     <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-2.5 flex items-start text-xs text-amber-900 font-semibold">
                         <i data-lucide="lightbulb" class="w-4 h-4 mr-2 text-amber-500 flex-shrink-0 mt-0.5"></i>
-                        <span><strong>Foco ENEM:</strong> ${topic.tip}</span>
+                        <span><strong>Dica de Ouro:</strong> ${topic.tip}</span>
                     </div>
                 </div>
             `;
@@ -1077,7 +1079,7 @@
                 title: "Tema Livre",
                 genre: "Dissertativo-Argumentativo (Tema Livre)",
                 description: "Disserte defendendo um ponto de vista claro sobre o tema escolhido por você, apresentando argumentos e proposta de solução.",
-                tip: "Estruture seu texto em introdução com tese, desenvolvimento argumentativo e conclusão com proposta de intervenção."
+                tip: "Estruture seu texto em introdução com ideia principal, desenvolvimento argumentativo e conclusão com proposta de solução."
             };
 
             document.getElementById('guided-topic-box').classList.add('hidden');
@@ -1106,7 +1108,7 @@
         }
 
         // ==========================================
-        // PASSO 4: AVALIAÇÃO RIGOROSA NO PADRÃO ENEM
+        // PASSO 4: AVALIAÇÃO RIGOROSA EM 5 COMPETÊNCIAS
         // ==========================================
         async function submitEssay() {
             const typedTitle = document.getElementById('essay-title-input').value.trim();
@@ -1139,20 +1141,21 @@
             try {
                 if (!apiKey) {
                     await new Promise(r => setTimeout(r, 900));
-                    const localFeedback = evaluateTextLocallyEnem(typedText, typedTitle);
+                    const localFeedback = evaluateTextLocally(typedText, typedTitle);
                     renderFeedback(localFeedback);
                     return;
                 }
                 
-                const systemInstruction = `Você é um corretor oficial rigoroso e pedagógico de Redação do ENEM no aplicativo "Produtor Textual".
-                Seu objetivo é treinar o aluno do ${appState.selectedGrade.label} rumo ao ENEM, avaliando com base nas 5 Competências do ENEM (1: Norma culta; 2: Compreensão do tema e estrutura dissertativo-argumentativa com repertório; 3: Seleção e organização de argumentos; 4: Coesão e conectivos; 5: Proposta de intervenção respeitando os direitos humanos), calibrando a complexidade para a idade do ${appState.selectedGrade.label}.
+                const systemInstruction = `Você é um corretor oficial rigoroso e pedagógico de redação no aplicativo "Produtor Textual".
+                Avalie o texto de um aluno do ${appState.selectedGrade.label} com base em 5 competências fundamentais (Competência 1: Norma culta; Competência 2: Compreensão do tema e estrutura dissertativo-argumentativa com repertório; Competência 3: Seleção e organização de argumentos; Competência 4: Coesão e conectivos; Competência 5: Proposta de solução respeitando os direitos humanos), calibrando a complexidade para a idade do ${appState.selectedGrade.label}.
+                IMPORTANTE: Nunca mencione nomes de vestibulares ou provas oficiais (como ENEM) na resposta.
                 Tema proposto: "${appState.selectedTopic.title}".
                 Faixa de palavras esperada para esta série: mínimo de ${limits.min} palavras e máximo de ${limits.max} palavras.
 
                 REGRAS RIGOROSAS:
                 1. Atribua uma nota justa e rigorosa de 0.0 a 10.0. NÃO infle notas de textos ruins, curtos demais (abaixo de ${limits.min} palavras), longos demais (acima de ${limits.max} palavras), sem tese, sem argumentação, sem conclusão/proposta ou com erros gramaticais.
                 2. Se o texto estiver fraco ou incompleto para o ${appState.selectedGrade.label}, dê nota baixa real (0.5 a 4.0).
-                3. Aponte especificamente em quais competências do ENEM o aluno perdeu pontos e como corrigir.`;
+                3. Aponte especificamente em quais competências o aluno perdeu pontos e como corrigir.`;
 
                 const userParts = [
                     { text: `Título dado pelo aluno: ${typedTitle || '(Sem título)'}\n\nTexto da redação:\n${typedText}` }
@@ -1188,12 +1191,12 @@
                 renderFeedback(feedback);
 
             } catch (error) {
-                const localFeedback = evaluateTextLocallyEnem(typedText, typedTitle);
+                const localFeedback = evaluateTextLocally(typedText, typedTitle);
                 renderFeedback(localFeedback);
             }
         }
 
-        function evaluateTextLocallyEnem(text, title) {
+        function evaluateTextLocally(text, title) {
             const cleanText = text.trim();
             const words = cleanText.split(/\s+/).filter(Boolean);
             const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-zà-ú0-9]/g, '')));
@@ -1214,7 +1217,7 @@
             } else if (words.length > limits.max) {
                 const excessRatio = Math.min(1, (words.length - limits.max) / limits.max);
                 score -= (1.2 + excessRatio * 2.5);
-                improvements.push(`[Competência 2 e 3 - Síntese] Excesso de palavras: você escreveu ${words.length} palavras, ultrapassando o limite máximo de ${limits.max} palavras (no ENEM há limite rígido de linhas).`);
+                improvements.push(`[Competência 2 e 3 - Síntese] Excesso de palavras: você escreveu ${words.length} palavras, ultrapassando o limite máximo de ${limits.max} palavras da sua série.`);
             } else {
                 strengths.push(`Extensão ideal (${words.length} palavras), respeitando a faixa de ${limits.min} a ${limits.max} palavras da sua série.`);
             }
@@ -1223,7 +1226,7 @@
             const lexicalDiversity = words.length > 0 ? uniqueWords.size / words.length : 0;
             if (words.length >= 10 && lexicalDiversity < 0.45) {
                 score -= 2.2;
-                improvements.push("[Competência 1 e 4 - Vocabulário] Repetição excessiva de palavras. No ENEM, evite repetir os mesmos termos usando sinônimos e pronomes.");
+                improvements.push("[Competência 1 e 4 - Vocabulário] Repetição excessiva de palavras. Evite repetir os mesmos termos usando sinônimos e pronomes.");
             }
 
             // Aderência ao tema
@@ -1241,15 +1244,15 @@
                 strengths.push("[Competência 2] Manteve foco direto no tema proposto.");
             }
 
-            // Estrutura dissertativa em parágrafos (Introdução, Desenvolvimento, Conclusão)
+            // Estrutura dissertativa em parágrafos
             if (paragraphs.length < 3 && !['1EF', '2EF', '3EF'].includes(gradeId)) {
                 score -= 2.0;
-                improvements.push("[Competência 2 e 3 - Estrutura ENEM] Faltam parágrafos bem definidos. Estruture em pelo menos 3 ou 4 parágrafos: Introdução (tese), Desenvolvimento (argumentos) e Conclusão (proposta).");
+                improvements.push("[Competência 2 e 3 - Estrutura] Faltam parágrafos bem definidos. Estruture em pelo menos 3 ou 4 parágrafos: Introdução (ideia principal), Desenvolvimento (argumentos) e Conclusão (solução).");
             } else if (paragraphs.length >= 3) {
                 strengths.push("[Competência 2] Boa divisão estrutural em parágrafos (introdução, desenvolvimento e conclusão).");
             }
 
-            // Coesão e Conectivos estilo ENEM
+            // Coesão e Conectivos
             const connectivesRegex = /\b(portanto|além disso|ademais|contudo|entretanto|todavia|no entanto|dessa forma|desse modo|nesse sentido|por conseguinte|em primeiro lugar|sob essa ótica|diante disso|logo|assim|porque|pois)\b/gi;
             const connectivesFound = cleanText.match(connectivesRegex) || [];
             if (connectivesFound.length < 2 && !['1EF', '2EF', '3EF'].includes(gradeId)) {
@@ -1259,15 +1262,15 @@
                 strengths.push("[Competência 4] Bom emprego de conectivos para articular frases e parágrafos.");
             }
 
-            // Proposta de intervenção na conclusão (para Fundamental II e Ensino Médio)
+            // Proposta de solução na conclusão
             if (!['1EF', '2EF', '3EF', '4EF', '5EF'].includes(gradeId)) {
                 const interventionRegex = /\b(governo|estado|ministério|escola|escolas|mídia|sociedade|família|leis|políticas públicas|campanhas|conscientização|investir|promover|garantir|cabe ao|é necessário|portanto)\b/gi;
                 const interventionMatches = cleanText.match(interventionRegex) || [];
                 if (interventionMatches.length < 2) {
                     score -= 1.5;
-                    improvements.push("[Competência 5 - Proposta de Intervenção] A conclusão precisa apresentar uma solução clara para o problema (quem deve agir, o que fazer, como fazer e para quê).");
+                    improvements.push("[Competência 5 - Proposta de Solução] A conclusão precisa apresentar uma solução clara para o problema (quem deve agir, o que fazer, como fazer e para quê).");
                 } else {
-                    strengths.push("[Competência 5] Apresentou elementos de intervenção/solução para a problemática discutida.");
+                    strengths.push("[Competência 5] Apresentou elementos de solução para a problemática discutida.");
                 }
             }
 
@@ -1282,7 +1285,7 @@
             }
 
             const commonErrors = [
-                { regex: /\b(vc|vcs|tb|tbm|pq|kd|oq|hj|mto|blz|flw|nd|qdo)\b/gi, penalty: 1.3, msg: "[Competência 1 - Registro Formal] Uso de abreviações informais ('vc', 'tb', 'pq', 'hj'), penalizado severamente no ENEM." },
+                { regex: /\b(vc|vcs|tb|tbm|pq|kd|oq|hj|mto|blz|flw|nd|qdo)\b/gi, penalty: 1.3, msg: "[Competência 1 - Registro Formal] Uso de abreviações informais ('vc', 'tb', 'pq', 'hj'), penalizado severamente na escrita formal." },
                 { regex: /\b(agente)\b/gi, penalty: 0.9, msg: "[Competência 1 - Ortografia] Erro gráfico: 'agente' (espião) no lugar de 'a gente' (locução)." },
                 { regex: /\b(menas)\b/gi, penalty: 1.0, msg: "[Competência 1] Desvio gramatical grave: 'menas' não existe; utilize 'menos'." },
                 { regex: /\b(concerteza|derrepente)\b/gi, penalty: 0.9, msg: "[Competência 1] Grafia incorreta: escreva 'com certeza' e 'de repente' separados." },
@@ -1305,14 +1308,14 @@
             score = Math.max(0.5, Math.min(9.6, score));
 
             if (improvements.length === 0) {
-                improvements.push("Aprimore ainda mais o repertório sociocultural (citações históricas, filosóficas ou dados) para buscar a nota máxima no ENEM.");
+                improvements.push("Aprimore ainda mais seu repertório cultural (referências históricas, literárias ou dados) para alcançar a nota máxima.");
             }
 
-            let headline = "Bom alinhamento ao modelo ENEM";
-            let encouragement = "Seu texto apresenta boa estrutura dissertativa para sua série, mas pode alcançar um patamar ainda mais alto.";
+            let headline = "Excelente estrutura textual";
+            let encouragement = "Seu texto apresenta boa organização dissertativa para sua série, mas pode evoluir ainda mais.";
             if (score < 4.0) {
-                headline = "Desempenho insuficiente no critério ENEM";
-                encouragement = "Seu texto não atingiu a extensão ou a estrutura dissertativa mínima esperada para sua série. Corrija os desvios apontados.";
+                headline = "Desempenho insuficiente para a série";
+                encouragement = "Seu texto não atingiu a extensão ou a estrutura mínima esperada. Revise com atenção os desvios apontados.";
             } else if (score < 6.0) {
                 headline = "Abaixo da média esperada";
                 encouragement = "Faltou aprofundamento argumentativo, conectivos ou cuidado com a norma culta.";
@@ -1327,7 +1330,7 @@
                 encouragement,
                 strengths,
                 improvements,
-                goldenTip: `Para o ${appState.selectedGrade.label}, mantenha seu texto entre ${limits.min} e ${limits.max} palavras. Use 4 parágrafos (Introdução com tese, Desenvolvimento 1, Desenvolvimento 2 e Conclusão com Agente + Ação + Meio + Finalidade).`
+                goldenTip: `Para o ${appState.selectedGrade.label}, mantenha seu texto entre ${limits.min} e ${limits.max} palavras. Use 4 parágrafos (Introdução com ideia central, Desenvolvimento 1, Desenvolvimento 2 e Conclusão com Agente + Ação + Meio + Finalidade).`
             };
         }
 
@@ -1431,7 +1434,7 @@
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(15);
                 doc.setTextColor(255, 255, 255);
-                doc.text('Produtor Textual - Relatorio de Redacao (Padrao ENEM)', margin, 11);
+                doc.text('Produtor Textual - Relatorio de Redacao', margin, 11);
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(9.5);
                 const todayStr = new Date().toLocaleDateString('pt-BR');
@@ -1455,7 +1458,7 @@
                 y += 1;
                 addWrappedText(appState.selectedTopic.description, 9.5, false, [71, 85, 105], 4.8);
                 y += 1.5;
-                addWrappedText(`Orientacao ENEM: ${appState.selectedTopic.tip}`, 9.5, true, [180, 83, 9], 4.8);
+                addWrappedText(`Orientacao: ${appState.selectedTopic.tip}`, 9.5, true, [180, 83, 9], 4.8);
                 y += 4;
 
                 doc.setDrawColor(203, 213, 225);
@@ -1481,12 +1484,12 @@
                 doc.line(margin, y, pageWidth - margin, y);
                 y += 6;
 
-                addWrappedText('AVALIACAO E COMPETENCIAS ENEM:', 10, true, [79, 70, 229], 5.5);
+                addWrappedText('AVALIACAO DETALHADA E COMPETENCIAS:', 10, true, [79, 70, 229], 5.5);
                 addWrappedText(appState.lastFeedback.encouragement, 9.5, false, [51, 65, 85], 4.8);
                 y += 3;
 
                 if (appState.lastFeedback.strengths && appState.lastFeedback.strengths.length > 0) {
-                    addWrappedText('Competencias atendidas:', 9.5, true, [5, 150, 105], 5);
+                    addWrappedText('Criterios bem atendidos:', 9.5, true, [5, 150, 105], 5);
                     appState.lastFeedback.strengths.forEach(item => {
                         addWrappedText(`• ${item}`, 9, false, [30, 41, 59], 4.6);
                     });
@@ -1507,7 +1510,7 @@
                 addWrappedText('Gerado pelo aplicativo Produtor Textual (@rochasoulmusic)', 8.5, false, [148, 163, 184], 4);
 
                 const safeFileName = (appState.studentName || appState.selectedGrade.id).replace(/[^a-zA-Z0-9_-]/g, '_');
-                doc.save(`Redacao_ENEM_${safeFileName}_${todayStr.replace(/\//g, '-')}.pdf`);
+                doc.save(`Redacao_${safeFileName}_${todayStr.replace(/\//g, '-')}.pdf`);
                 showToast("PDF da redação gerado com sucesso!");
             } catch (err) {
                 showToast("Não foi possível gerar o PDF neste navegador.");
@@ -1515,7 +1518,7 @@
         }
 
         // ==========================================
-        // MODO INTERPRETAÇÃO DE TEXTO (15 QUESTÕES + PDF)
+        // MODO INTERPRETAÇÃO DE TEXTO (15 QUESTÕES + BOTÃO OUTRO TEXTO FUNCIONAL)
         // ==========================================
         async function loadReadingExercise(forceNew) {
             const loader = document.getElementById('reading-loader');
@@ -1536,7 +1539,8 @@
 
             if (apiKey) {
                 try {
-                    exercise = await fetchAiReadingExercise();
+                    const avoidTitle = (forceNew && appState.readingData) ? appState.readingData.title : '';
+                    exercise = await fetchAiReadingExercise(avoidTitle);
                 } catch (e) {}
             }
 
@@ -1546,14 +1550,18 @@
 
             appState.readingData = exercise;
             renderReadingExercise(exercise);
+            if (forceNew) {
+                showToast("Novo texto e 15 questões carregados!");
+            }
         }
 
-        async function fetchAiReadingExercise() {
-            const prompt = `Crie uma atividade completa de Interpretação de Texto no estilo ENEM calibrada exatamente para a idade e série de um aluno brasileiro do ${appState.selectedGrade.label}.
+        async function fetchAiReadingExercise(avoidTitle) {
+            const avoidInstruction = avoidTitle ? `NÃO use o tema ou título "${avoidTitle}". Crie um texto totalmente diferente.` : '';
+            const prompt = `Crie uma atividade completa de Interpretação de Texto calibrada exatamente para a idade e série de um aluno brasileiro do ${appState.selectedGrade.label}. Nunca mencione nomes de vestibulares ou provas. ${avoidInstruction}
             Inclua:
             - title: título do texto
             - passage: texto envolvente e bem escrito (3 a 5 parágrafos separados por \\n\\n) adequado ao ${appState.selectedGrade.label}
-            - source: referência ou fonte fictícia/educacional
+            - source: referência ou fonte educacional
             - questions: EXATAMENTE 15 questões de múltipla escolha baseadas no texto (interpretação literal, inferência, sentido de palavras no contexto, finalidade do texto, recursos linguísticos e análise crítica). Cada questão deve ter:
               - q: enunciado claro da questão
               - options: array com EXATAMENTE 5 alternativas (A, B, C, D, E)
@@ -1719,7 +1727,7 @@
                 hits >= 8 ? `Bom resultado! ${percent}% de aproveitamento` :
                 `Atenção! ${percent}% de aproveitamento`;
             document.getElementById('reading-result-desc').textContent =
-                `Você acertou ${hits} de ${total} questões estilo ENEM. Revise os comentários abaixo ou baixe o PDF completo.`;
+                `Você acertou ${hits} de ${total} questões. Revise os comentários abaixo ou baixe o PDF completo.`;
 
             document.getElementById('reading-submit-area').classList.add('hidden');
             document.getElementById('reading-score-banner').classList.remove('hidden');
@@ -1770,7 +1778,7 @@
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(14.5);
                 doc.setTextColor(255, 255, 255);
-                doc.text('Produtor Textual - Simulado de Interpretacao (ENEM)', margin, 11);
+                doc.text('Produtor Textual - Atividade de Interpretacao', margin, 11);
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(9.5);
                 const todayStr = new Date().toLocaleDateString('pt-BR');
@@ -1824,7 +1832,7 @@
                 addWrappedText('Gerado pelo aplicativo Produtor Textual (@rochasoulmusic)', 8.5, false, [148, 163, 184], 4);
 
                 const safeFileName = (appState.studentName || appState.selectedGrade.id).replace(/[^a-zA-Z0-9_-]/g, '_');
-                doc.save(`Interpretacao_ENEM_${safeFileName}_${todayStr.replace(/\//g, '-')}.pdf`);
+                doc.save(`Interpretacao_${safeFileName}_${todayStr.replace(/\//g, '-')}.pdf`);
                 showToast("PDF completo de interpretação baixado!");
             } catch (err) {
                 showToast("Não foi possível gerar o PDF neste navegador.");
@@ -1874,7 +1882,7 @@
 
             const fb = appState.lastFeedback;
             const melhoriasTexto = (fb.improvements || []).join('. ');
-            const speechScript = `Sua nota no padrão ENEM foi ${String(fb.score).replace('.', ' vírgula ')}. ${fb.headline}. ${fb.encouragement}. Pontos a melhorar: ${melhoriasTexto}. Orientação estratégica: ${fb.goldenTip}`;
+            const speechScript = `Sua nota na redação foi ${String(fb.score).replace('.', ' vírgula ')}. ${fb.headline}. ${fb.encouragement}. Pontos a melhorar: ${melhoriasTexto}. Orientação estratégica: ${fb.goldenTip}`;
 
             if (!apiKey) {
                 speakWithBrowserFallback(speechScript);
@@ -2033,18 +2041,18 @@
         }
 
         // ==========================================
-        // BANCO PROGRESSIVO DE TEMAS RUMO AO ENEM (12 NÍVEIS)
+        // BANCO PROGRESSIVO DE TEMAS (12 NÍVEIS)
         // ==========================================
         function getGradeTopicPool(gradeId) {
             const gradeTopics = {
                 '1EF': [
-                    { title: "Por que devemos cuidar bem dos nossos brinquedos e livros?", genre: "Opinião Inicial (Base ENEM)", description: "Explique por que é importante guardar e cuidar dos materiais da escola e de casa.", tip: "Dê uma opinião clara e explique o motivo." },
+                    { title: "Por que devemos cuidar bem dos nossos brinquedos e livros?", genre: "Opinião Inicial", description: "Explique por que é importante guardar e cuidar dos materiais da escola e de casa.", tip: "Dê uma opinião clara e explique o motivo." },
                     { title: "A importância de ajudar os colegas na sala de aula", genre: "Relato Reflexivo", description: "Conte como podemos ajudar um amigo que está com dificuldade na escola.", tip: "Escreva com início, meio e fim." },
                     { title: "Por que comer frutas e verduras faz bem para a saúde?", genre: "Texto Explicativo", description: "Explique por que uma alimentação saudável deixa as crianças mais fortes.", tip: "Use letras maiúsculas e ponto final." },
                     { title: "Como economizar água na hora de escovar os dentes", genre: "Conscientização", description: "Explique o que devemos fazer com a torneira para não desperdiçar água.", tip: "Apresente uma atitude simples que ajuda o planeta." }
                 ],
                 '2EF': [
-                    { title: "Por que respeitar as regras de convivência na escola?", genre: "Opinião Inicial (Base ENEM)", description: "Explique como ouvir os professores e esperar a vez de falar melhora a aula para todos.", tip: "Apresente sua opinião e um exemplo prático." },
+                    { title: "Por que respeitar as regras de convivência na escola?", genre: "Opinião Inicial", description: "Explique como ouvir os professores e esperar a vez de falar melhora a aula para todos.", tip: "Apresente sua opinião e um exemplo prático." },
                     { title: "O cuidado com os animais domésticos e abandonados", genre: "Texto Conscientizador", description: "Explique de que maneira as famílias devem cuidar de cães e gatos.", tip: "Organize seu texto em dois ou três parágrafos." },
                     { title: "Brincar ao ar livre ou ficar só no celular?", genre: "Comparação de Ideias", description: "Defenda por que brincar com amigos fora das telas é importante para a infância.", tip: "Dê dois motivos para defender sua ideia." },
                     { title: "Como manter nossa rua e nossa praça sempre limpas", genre: "Cidadania Inicial", description: "Explique o que cada morador deve fazer com o lixo no dia a dia.", tip: "Conclua dizendo como a cidade fica melhor." }
@@ -2056,58 +2064,58 @@
                     { title: "Preservar as árvores e os rios do nosso município", genre: "Meio Ambiente", description: "Discuta por que derrubar árvores prejudica o clima e os animais da região.", tip: "Apresente causas e consequências." }
                 ],
                 '4EF': [
-                    { title: "O uso equilibrado de jogos eletrônicos e telas na infância", genre: "Artigo de Opinião (Base ENEM)", description: "Analise os problemas de passar horas seguidas no celular e como organizar o tempo.", tip: "Apresente sua tese logo no primeiro parágrafo." },
+                    { title: "O uso equilibrado de jogos eletrônicos e telas na infância", genre: "Artigo de Opinião", description: "Analise os problemas de passar horas seguidas no celular e como organizar o tempo.", tip: "Apresente sua ideia principal logo no primeiro parágrafo." },
                     { title: "A importância da reciclagem e da coleta seletiva nas escolas", genre: "Texto Dissertativo Inicial", description: "Explique como separar papel, plástico e vidro ajuda o meio ambiente.", tip: "Proponha o que a escola e os alunos podem fazer." },
                     { title: "Por que o respeito às diferenças torna a sociedade mais justa?", genre: "Cidadania e Direitos", description: "Discuta a importância de respeitar pessoas de diferentes origens, culturas e jeitos.", tip: "Evite gírias e mantenha linguagem clara." },
                     { title: "O papel do esporte na saúde e no trabalho em equipe", genre: "Dissertação Escolar", description: "Defenda como praticar esportes ensina cooperação e disciplina.", tip: "Desenvolva dois argumentos em parágrafos separados." }
                 ],
                 '5EF': [
-                    { title: "Os desafios do combate ao bullying no ambiente escolar", genre: "Dissertativo-Argumentativo (Base ENEM)", description: "Analise como apelidos e exclusões afetam os estudantes e como combater essa prática.", tip: "Estruture em introdução, desenvolvimento e proposta de solução." },
+                    { title: "Os desafios do combate ao bullying no ambiente escolar", genre: "Dissertativo-Argumentativo", description: "Analise como apelidos e exclusões afetam os estudantes e como combater essa prática.", tip: "Estruture em introdução, desenvolvimento e proposta de solução." },
                     { title: "A importância da água potável e do saneamento para a saúde", genre: "Dissertativo-Argumentativo", description: "Discuta como a poluição dos rios prejudica toda a população e como proteger as nascentes.", tip: "Use conectivos entre os parágrafos." },
                     { title: "Internet segura: como proteger crianças de perigos digitais", genre: "Artigo de Opinião", description: "Reflita sobre cuidados essenciais ao navegar na internet e conversar online.", tip: "Aponte o papel da família e da escola." },
                     { title: "Valorização dos professores e da educação pública no Brasil", genre: "Dissertativo-Argumentativo", description: "Defenda por que investir na escola é fundamental para o futuro do país.", tip: "Conclua com uma proposta objetiva." }
                 ],
                 '6EF': [
-                    { title: "O impacto das redes sociais na comunicação entre adolescentes", genre: "Dissertativo-Argumentativo (Rumo ENEM)", description: "Analise se o uso constante de mensagens virtuais aproxima ou afasta as pessoas.", tip: "Apresente tese na introdução e dois argumentos consistentes." },
+                    { title: "O impacto das redes sociais na comunicação entre adolescentes", genre: "Dissertativo-Argumentativo", description: "Analise se o uso constante de mensagens virtuais aproxima ou afasta as pessoas.", tip: "Apresente ideia central na introdução e dois argumentos consistentes." },
                     { title: "Desafios para incentivar o hábito da leitura na era dos vídeos curtos", genre: "Dissertativo-Argumentativo", description: "Discuta como o excesso de telas reduz a concentração e como resgatar o gosto pelos livros.", tip: "Use conectivos como 'Nesse sentido', 'Além disso' e 'Portanto'." },
                     { title: "O abandono de animais domésticos nas cidades brasileiras", genre: "Dissertativo-Argumentativo", description: "Reflita sobre as causas do abandono e medidas de guarda responsável.", tip: "Apresente agente e ação na conclusão." },
                     { title: "Mobilidade urbana sustentável e o incentivo ao uso de bicicletas", genre: "Dissertativo-Argumentativo", description: "Discuta como ciclovias e transporte coletivo melhoram o trânsito e reduzem a poluição.", tip: "Mantenha registro formal sem abreviações." }
                 ],
                 '7EF': [
-                    { title: "O desperdício de alimentos frente à insegurança alimentar no Brasil", genre: "Dissertativo-Argumentativo (Rumo ENEM)", description: "Analise a contradição entre toneladas de alimentos descartados e milhões de pessoas sem comida.", tip: "Articule causas, consequências e soluções." },
+                    { title: "O desperdício de alimentos frente à insegurança alimentar no Brasil", genre: "Dissertativo-Argumentativo", description: "Analise a contradição entre toneladas de alimentos descartados e milhões de pessoas sem comida.", tip: "Articule causas, consequências e soluções." },
                     { title: "A influência da publicidade infantil e juvenil no consumismo", genre: "Dissertativo-Argumentativo", description: "Discuta como propagandas digitais estimulam compras desnecessárias entre jovens.", tip: "Evite senso comum; fundamente seus argumentos." },
                     { title: "Preservação dos biomas brasileiros e combate às queimadas", genre: "Dissertativo-Argumentativo", description: "Reflita sobre os impactos ambientais e climáticos da destruição das florestas.", tip: "Proponha ações do governo e da sociedade." },
                     { title: "O papel da cultura e do esporte na prevenção da evasão escolar", genre: "Dissertativo-Argumentativo", description: "Analise como atividades culturais e esportivas tornam a escola mais atrativa.", tip: "Estruture em 4 parágrafos bem conectados." }
                 ],
                 '8EF': [
-                    { title: "Cultura do cancelamento e intolerância nas redes sociais", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Analise os efeitos dos linchamentos virtuais sobre a saúde mental e o diálogo democrático.", tip: "Apresente tese explícita e proposta de intervenção detalhada." },
-                    { title: "Desafios no combate à desinformação e às fake news no Brasil", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Discuta como notícias falsas manipulam a opinião pública e o papel da educação midiática.", tip: "Use repertório histórico, social ou atual." },
-                    { title: "O sedentarismo juvenil e a falta de espaços públicos de lazer", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Reflita sobre a relação entre rotina urbana, telas e doenças ligadas à falta de exercícios.", tip: "Detalhe agente, ação, meio e finalidade na conclusão." },
-                    { title: "Inclusão escolar e acessibilidade para pessoas com deficiência", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Analise as barreiras físicas e atitudinais que ainda dificultam a plena inclusão.", tip: "Respeite rigorosamente os direitos humanos." }
+                    { title: "Cultura do cancelamento e intolerância nas redes sociais", genre: "Dissertativo-Argumentativo", description: "Analise os efeitos dos linchamentos virtuais sobre a saúde mental e o diálogo democrático.", tip: "Apresente tese explícita e proposta de solução detalhada." },
+                    { title: "Desafios no combate à desinformação e às fake news no Brasil", genre: "Dissertativo-Argumentativo", description: "Discuta como notícias falsas manipulam a opinião pública e o papel da educação midiática.", tip: "Use repertório histórico, social ou atual." },
+                    { title: "O sedentarismo juvenil e a falta de espaços públicos de lazer", genre: "Dissertativo-Argumentativo", description: "Reflita sobre a relação entre rotina urbana, telas e doenças ligadas à falta de exercícios.", tip: "Detalhe agente, ação, meio e finalidade na conclusão." },
+                    { title: "Inclusão escolar e acessibilidade para pessoas com deficiência", genre: "Dissertativo-Argumentativo", description: "Analise as barreiras físicas e atitudinais que ainda dificultam a plena inclusão.", tip: "Respeite rigorosamente os direitos humanos." }
                 ],
                 '9EF': [
-                    { title: "Os limites entre liberdade de expressão e discurso de ódio no meio digital", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Discuta por que a Constituição garante a livre manifestação, mas proíbe ofensas e preconceitos.", tip: "Construa dois parágrafos de desenvolvimento com argumentos distintos." },
-                    { title: "Ansiedade e pressão acadêmica na adolescência contemporânea", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Analise como a cobrança excessiva por resultados afeta o bem-estar emocional dos jovens.", tip: "Use conectivos interparágrafos variados." },
-                    { title: "Trabalho infantil e seus impactos no desenvolvimento educacional brasileiro", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Reflita sobre como a desigualdade social empurra jovens ao trabalho precoce e perpetua a pobreza.", tip: "Apresente proposta de intervenção completa." },
-                    { title: "Inteligência artificial na educação: ferramenta pedagógica ou risco à autonomia?", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Avalie os benefícios e perigos do uso indiscriminado de IAs nas tarefas escolares.", tip: "Mantenha norma culta impecável." }
+                    { title: "Os limites entre liberdade de expressão e discurso de ódio no meio digital", genre: "Dissertativo-Argumentativo", description: "Discuta por que a Constituição garante a livre manifestação, mas proíbe ofensas e preconceitos.", tip: "Construa dois parágrafos de desenvolvimento com argumentos distintos." },
+                    { title: "Ansiedade e pressão acadêmica na adolescência contemporânea", genre: "Dissertativo-Argumentativo", description: "Analise como a cobrança excessiva por resultados afeta o bem-estar emocional dos jovens.", tip: "Use conectivos interparágrafos variados." },
+                    { title: "Trabalho infantil e seus impactos no desenvolvimento educacional brasileiro", genre: "Dissertativo-Argumentativo", description: "Reflita sobre como a desigualdade social empurra jovens ao trabalho precoce e perpetua a pobreza.", tip: "Apresente proposta de solução completa." },
+                    { title: "Inteligência artificial na educação: ferramenta pedagógica ou risco à autonomia?", genre: "Dissertativo-Argumentativo", description: "Avalie os benefícios e perigos do uso indiscriminado de IAs nas tarefas escolares.", tip: "Mantenha norma culta impecável." }
                 ],
                 '1EM': [
-                    { title: "Os impactos da inteligência artificial no mercado de trabalho e na formação juvenil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Reflita sobre a automação de profissões e a necessidade de qualificação educacional.", tip: "Apresente repertório sociocultural legitimado e proposta de intervenção com 5 elementos." },
-                    { title: "A invisibilidade do trabalho de cuidado realizado pelas mulheres no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise os fatores históricos e econômicos que desvalorizam o trabalho doméstico e de cuidado.", tip: "Relacione o tema à desigualdade de gênero e cidadania." },
-                    { title: "Obstáculos para a democratização do acesso à leitura no Brasil contemporâneo", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta a desigualdade na distribuição de bibliotecas e o alto custo dos livros no país.", tip: "Estruture em 4 parágrafos com coesão rigorosa." },
-                    { title: "Desafios para a preservação dos povos originários e das comunidades tradicionais", genre: "Dissertativo-Argumentativo (ENEM)", description: "Aborde a importância sociocultural e ambiental da proteção aos territórios tradicionais.", tip: "Fundamente seus argumentos na Constituição Federal de 1988." }
+                    { title: "Os impactos da inteligência artificial no mercado de trabalho e na formação juvenil", genre: "Dissertativo-Argumentativo", description: "Reflita sobre a automação de profissões e a necessidade de qualificação educacional.", tip: "Apresente repertório sociocultural legitimado e proposta de solução com 5 elementos." },
+                    { title: "A invisibilidade do trabalho de cuidado realizado pelas mulheres no Brasil", genre: "Dissertativo-Argumentativo", description: "Analise os fatores históricos e econômicos que desvalorizam o trabalho doméstico e de cuidado.", tip: "Relacione o tema à desigualdade de gênero e cidadania." },
+                    { title: "Obstáculos para a democratização do acesso à leitura no Brasil contemporâneo", genre: "Dissertativo-Argumentativo", description: "Discuta a desigualdade na distribuição de bibliotecas e o alto custo dos livros no país.", tip: "Estruture em 4 parágrafos com coesão rigorosa." },
+                    { title: "Desafios para a preservação dos povos originários e das comunidades tradicionais", genre: "Dissertativo-Argumentativo", description: "Aborde a importância sociocultural e ambiental da proteção aos territórios tradicionais.", tip: "Fundamente seus argumentos na Constituição Federal de 1988." }
                 ],
                 '2EM': [
-                    { title: "Os desafios da saúde mental entre os jovens na sociedade do desempenho", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise como a hiperconectividade e a cultura da produtividade constante adoecem emocionalmente os jovens.", tip: "Articule conceitos filosóficos ou sociológicos pertinentes ao tema." },
-                    { title: "Democratização do acesso ao cinema e aos equipamentos culturais no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta a concentração de salas de cinema e teatros nos grandes centros e a exclusão periférica.", tip: "Elabore proposta de intervenção completa respeitando os direitos humanos." },
-                    { title: "O estigma associado às doenças mentais e a busca por tratamento no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise como o preconceito e a desinformação dificultam o diagnóstico e o acolhimento.", tip: "Evite períodos excessivamente longos sem pontuação." },
-                    { title: "Economia circular e gestão de resíduos sólidos nas metrópoles brasileiras", genre: "Dissertativo-Argumentativo (ENEM)", description: "Aborde a baixa taxa de reciclagem no país e a responsabilidade compartilhada entre Estado e sociedade.", tip: "Garanta progressão temática entre todos os parágrafos." }
+                    { title: "Os desafios da saúde mental entre os jovens na sociedade do desempenho", genre: "Dissertativo-Argumentativo", description: "Analise como a hiperconectividade e a cultura da produtividade constante adoecem emocionalmente os jovens.", tip: "Articule conceitos filosóficos ou sociológicos pertinentes ao tema." },
+                    { title: "Democratização do acesso ao cinema e aos equipamentos culturais no Brasil", genre: "Dissertativo-Argumentativo", description: "Discuta a concentração de salas de cinema e teatros nos grandes centros e a exclusão periférica.", tip: "Elabore proposta de solução completa respeitando os direitos humanos." },
+                    { title: "O estigma associado às doenças mentais e a busca por tratamento no Brasil", genre: "Dissertativo-Argumentativo", description: "Analise como o preconceito e a desinformação dificultam o diagnóstico e o acolhimento.", tip: "Evite períodos excessivamente longos sem pontuação." },
+                    { title: "Economia circular e gestão de resíduos sólidos nas metrópoles brasileiras", genre: "Dissertativo-Argumentativo", description: "Aborde a baixa taxa de reciclagem no país e a responsabilidade compartilhada entre Estado e sociedade.", tip: "Garanta progressão temática entre todos os parágrafos." }
                 ],
                 '3EM': [
-                    { title: "Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise os entraves burocráticos e sociais que privam brasileiros de documentos básicos e direitos fundamentais.", tip: "Apresente repertório legitimado, tese explícita e proposta de intervenção com 5 elementos." },
-                    { title: "Desafios para a valorização de trabalhadores por aplicativos na era da uberização", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta a precarização laboral, a ausência de seguridade social e os caminhos para regulamentação justa.", tip: "Relacione o tema à sociologia do trabalho ou à Constituição de 1988." },
-                    { title: "A manipulação do comportamento do usuário pelo controle de dados na internet", genre: "Dissertativo-Argumentativo (ENEM)", description: "Reflita sobre como algoritmos moldam opiniões, consumo e bolhas informacionais na democracia.", tip: "Desenvolva análise crítica aprofundada, evitando soluções simplistas." },
-                    { title: "O etarismo e os desafios da inclusão da população idosa no mercado de trabalho brasileiro", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta o envelhecimento populacional do Brasil e o preconceito etário nas relações profissionais e sociais.", tip: "Assegure que os dois argumentos da introdução sejam desenvolvidos na ordem apresentada." }
+                    { title: "Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil", genre: "Dissertativo-Argumentativo", description: "Analise os entraves burocráticos e sociais que privam brasileiros de documentos básicos e direitos fundamentais.", tip: "Apresente repertório legitimado, tese explícita e proposta de solução com 5 elementos." },
+                    { title: "Desafios para a valorização de trabalhadores por aplicativos na era da uberização", genre: "Dissertativo-Argumentativo", description: "Discuta a precarização laboral, a ausência de seguridade social e os caminhos para regulamentação justa.", tip: "Relacione o tema à sociologia do trabalho ou à Constituição de 1988." },
+                    { title: "A manipulação do comportamento do usuário pelo controle de dados na internet", genre: "Dissertativo-Argumentativo", description: "Reflita sobre como algoritmos moldam opiniões, consumo e bolhas informacionais na democracia.", tip: "Desenvolva análise crítica aprofundada, evitando soluções simplistas." },
+                    { title: "O etarismo e os desafios da inclusão da população idosa no mercado de trabalho brasileiro", genre: "Dissertativo-Argumentativo", description: "Discuta o envelhecimento populacional do Brasil e o preconceito etário nas relações profissionais e sociais.", tip: "Assegure que os dois argumentos da introdução sejam desenvolvidos na ordem apresentada." }
                 ]
             };
 
@@ -2115,85 +2123,162 @@
         }
 
         // ==========================================
-        // BANCO LOCAL DE INTERPRETAÇÃO DE TEXTO (15 QUESTÕES ESTILO ENEM POR ETAPA)
+        // BANCO LOCAL DE INTERPRETAÇÃO DE TEXTO (MÚLTIPLOS TEXTOS POR ETAPA)
         // ==========================================
         function getLocalReadingExercise(gradeId, forceAlternate) {
             const isFund1 = ['1EF', '2EF', '3EF', '4EF', '5EF'].includes(gradeId);
             const isFund2 = ['6EF', '7EF', '8EF', '9EF'].includes(gradeId);
 
-            if (isFund1) {
-                return {
-                    title: "A Biblioteca que Viajava de Bicicleta",
-                    source: "Texto adaptado - Coleção Leitores do Futuro (Nível Ensino Fundamental I)",
-                    passage: "Na pequena cidade de Vila Verde, não havia nenhuma biblioteca perto da escola. Muitas crianças gostavam de ouvir histórias, mas quase não tinham livros em casa. Foi então que dona Helena, uma professora aposentada, teve uma ideia criativa: adaptou um carrinho colorido na parte de trás de sua bicicleta e encheu-o com dezenas de livros ilustrados.\n\nToda quarta-feira à tarde, dona Helena pedalava até a praça central e estendia um tapete azul debaixo da grande árvore. As crianças chegavam curiosas, escolhiam uma história e sentavam-se para ler juntas. Quem terminava um livro podia levá-lo emprestado por uma semana, desde que prometesse cuidar bem das páginas.\n\nCom o passar dos meses, os moradores do bairro começaram a doar outros livros para aumentar o acervo da bicicleta. Os alunos da escola passaram a ler melhor, escrever histórias mais criativas e conversar sobre os personagens que conheciam. A pequena bicicleta provou que a leitura pode chegar a qualquer lugar quando existe vontade de compartilhar conhecimento.",
-                    questions: [
-                        { q: "Qual era o principal problema enfrentado pelas crianças de Vila Verde no início da história?", options: ["Não havia escola na cidade.", "Não havia biblioteca perto da escola e faltavam livros em casa.", "As crianças não gostavam de ouvir histórias.", "A praça central estava fechada.", "Não existiam bicicletas no bairro."], correct: 1, explanation: "O primeiro parágrafo afirma que não havia biblioteca perto da escola e as crianças quase não tinham livros em casa." },
-                        { q: "Quem teve a ideia de criar a biblioteca na bicicleta?", options: ["O diretor da escola.", "Os moradores do bairro.", "Dona Helena, uma professora aposentada.", "Um grupo de alunos.", "O prefeito da cidade."], correct: 2, explanation: "O texto informa claramente que dona Helena, professora aposentada, teve essa ideia." },
-                        { q: "Como dona Helena transportava os livros até a praça?", options: ["Em uma mochila pesada.", "Em um ônibus escolar.", "Em um carrinho colorido adaptado na bicicleta.", "Em caixas de papelão carregadas na mão.", "Em um carro antigo."], correct: 2, explanation: "Ela adaptou um carrinho colorido na parte de trás de sua bicicleta." },
-                        { q: "Em qual dia da semana dona Helena ia até a praça central?", options: ["Segunda-feira de manhã.", "Quarta-feira à tarde.", "Sexta-feira à noite.", "Domingo de manhã.", "Sábado à tarde."], correct: 1, explanation: "Segundo o segundo parágrafo, ela pedalava até a praça toda quarta-feira à tarde." },
-                        { q: "Onde as crianças se sentavam para ler juntas na praça?", options: ["Nos bancos de pedra.", "Dentro da escola.", "Em um tapete azul debaixo de uma grande árvore.", "Na calçada da rua.", "Na casa de dona Helena."], correct: 2, explanation: "Dona Helena estendia um tapete azul debaixo da grande árvore da praça." },
-                        { q: "Qual era a condição para uma criança levar um livro emprestado para casa?", options: ["Pagar uma moeda pelo empréstimo.", "Prometer cuidar bem das páginas e devolver em uma semana.", "Comprar outro livro novo.", "Fazer uma prova antes de levar.", "Pedalar a bicicleta pela praça."], correct: 1, explanation: "O empréstimo durava uma semana, desde que a criança prometesse cuidar bem das páginas." },
-                        { q: "No trecho 'aumentar o acervo da bicicleta', a palavra ACERVO significa:", options: ["Velocidade da bicicleta.", "Conjunto ou coleção de livros.", "Tamanho do tapete azul.", "Número de árvores da praça.", "Pintura do carrinho."], correct: 1, explanation: "Acervo refere-se ao conjunto de livros reunidos na biblioteca." },
-                        { q: "Como os moradores do bairro ajudaram o projeto com o passar dos meses?", options: ["Construíram um prédio enorme.", "Doaram outros livros para a bicicleta.", "Compraram bicicletas novas para todos.", "Proibiram o uso da praça.", "Venderam os livros da escola."], correct: 1, explanation: "O terceiro parágrafo conta que os moradores começaram a doar outros livros." },
-                        { q: "Qual foi o resultado da leitura na vida dos alunos da escola?", options: ["Eles deixaram de brincar na praça.", "Passaram a ler melhor e escrever histórias mais criativas.", "Pararam de conversar com os colegas.", "Esqueceram os personagens das histórias.", "Não quiseram mais estudar."], correct: 1, explanation: "O texto destaca que eles passaram a ler melhor, escrever histórias criativas e conversar sobre os personagens." },
-                        { q: "Qual é a principal mensagem (ideia central) transmitida pelo texto?", options: ["Bicicletas são melhores que carros.", "A leitura transforma as pessoas e pode ser compartilhada com criatividade.", "Toda praça precisa ter um tapete azul.", "Professores aposentados não devem trabalhar.", "Livros ilustrados são apenas para adultos."], correct: 1, explanation: "A conclusão resume que a leitura chega a qualquer lugar quando há vontade de compartilhar conhecimento." },
-                        { q: "No trecho 'ele encheu-o com dezenas de livros', a palavra destacada refere-se a:", options: ["Ao tapete azul.", "Ao carrinho colorido.", "Ao bairro.", "Ao personagem.", "À árvore."], correct: 1, explanation: "O pronome 'o' retoma o 'carrinho colorido' mencionado anteriormente." },
-                        { q: "Por que as crianças chegavam 'curiosas' à praça?", options: ["Porque nunca tinham visto uma bicicleta.", "Porque queriam descobrir quais histórias novas estavam no carrinho.", "Porque tinham medo da árvore.", "Porque não sabiam onde ficava a praça.", "Porque queriam ir embora rápido."], correct: 1, explanation: "A curiosidade vinha do interesse em escolher e conhecer os livros trazidos." },
-                        { q: "O gênero textual predominante nesse texto é:", options: ["Receita culinária.", "Narrativa ficcional/educativa.", "Bula de remédio.", "Anúncio de venda.", "Lista de compras."], correct: 1, explanation: "O texto narra uma história com personagens, tempo, espaço e enredo." },
-                        { q: "Qual atitude dos moradores demonstra solidariedade comunitária?", options: ["Ficar em casa assistindo televisão.", "Doar livros para que mais crianças pudessem ler.", "Cobrar ingresso na praça.", "Guardar os livros trancados.", "Reclamar do barulho na praça."], correct: 1, explanation: "A doação espontânea de livros fortaleceu o projeto coletivo." },
-                        { q: "Se dona Helena não tivesse tido essa iniciativa, o que provavelmente continuaria acontecendo?", options: ["As crianças teriam muitos livros em casa.", "As crianças continuariam com pouco acesso à leitura em Vila Verde.", "A praça teria uma biblioteca gigante.", "Os moradores doariam bicicletas.", "Ninguém saberia andar de bicicleta."], correct: 1, explanation: "Sem a iniciativa, persistiria a falta de acesso aos livros descrita no início." }
-                    ]
-                };
-            }
+            const stageKey = isFund1 ? 'fund1' : (isFund2 ? 'fund2' : 'em');
 
-            if (isFund2) {
-                return {
-                    title: "A Economia da Atenção e o Desafio da Leitura Profunda",
-                    source: "Texto adaptado - Caderno de Educação e Cultura Digital (Nível Ensino Fundamental II)",
-                    passage: "Vivemos em uma época em que a informação chega até nós em frações de segundo. Vídeos de quinze segundos, notificações constantes e manchetes resumidas disputam cada minuto do nosso tempo livre. Especialistas chamam esse fenômeno de 'economia da atenção', um modelo digital projetado para manter o usuário deslizando a tela continuamente em busca de estímulos rápidos.\n\nEmbora a internet facilite o acesso ao conhecimento, o hábito de consumir apenas conteúdos fragmentados pode prejudicar a chamada 'leitura profunda'. Ler um livro, um artigo extenso ou uma reportagem exige concentração contínua, paciência para conectar ideias e capacidade de refletir sobre argumentos complexos sem interrupções a cada minuto.\n\nNa escola e na preparação para exames como o ENEM, a leitura profunda é uma ferramenta indispensável. Compreender um texto não significa apenas decodificar palavras soltas, mas perceber intenções, identificar ironias, relacionar causas e consequências e construir senso crítico. Por isso, reservar momentos diários longe das telas para ler com calma é um exercício essencial de autonomia intelectual.",
-                    questions: [
-                        { q: "Segundo o texto, o que caracteriza a chamada 'economia da atenção'?", options: ["O preço elevado dos aparelhos celulares.", "A disputa constante das plataformas digitais pelo tempo e foco dos usuários.", "A venda de livros digitais nas escolas.", "A redução do tempo de aula nas escolas públicas.", "O estudo sobre economia financeira."], correct: 1, explanation: "O primeiro parágrafo define a economia da atenção como o modelo que disputa cada minuto do usuário com estímulos rápidos." },
-                        { q: "Qual é a consequência do consumo exclusivo de conteúdos muito curtos e fragmentados?", options: ["Aumento imediato da memória.", "Prejuízo à capacidade de realizar leitura profunda e concentração contínua.", "Melhora automática na escrita de redações.", "Eliminação total das notificações.", "Desinteresse completo pela internet."], correct: 1, explanation: "O segundo parágrafo aponta que conteúdos fragmentados podem prejudicar a leitura profunda." },
-                        { q: "De acordo com o segundo parágrafo, o que a 'leitura profunda' exige do leitor?", options: ["Apenas velocidade para passar as páginas.", "Concentração contínua, paciência para conectar ideias e reflexão.", "Uso simultâneo de várias redes sociais.", "Leitura em voz alta para outras pessoas.", "Memorização mecânica sem entendimento."], correct: 1, explanation: "O texto lista concentração contínua, paciência para conectar ideias e reflexão sem interrupções." },
-                        { q: "No trecho 'Embora a internet facilite o acesso ao conhecimento', a palavra EMBORA expressa ideia de:", options: ["Causa.", "Concessão / contraste.", "Tempo.", "Conclusão.", "Condição."], correct: 1, explanation: "'Embora' é uma conjunção concessiva que introduz uma ressalva/contraste." },
-                        { q: "Segundo o texto, compreender bem um texto em exames como o ENEM envolve:", options: ["Apenas saber o significado isolado de cada palavra.", "Perceber intenções, identificar ironias, relacionar causas e ter senso crítico.", "Ler somente o título e a última linha.", "Decorar fórmulas matemáticas.", "Evitar textos longos."], correct: 1, explanation: "O terceiro parágrafo explica que compreender vai além de decodificar palavras soltas." },
-                        { q: "O texto assume uma postura de:", options: ["Condenação total de qualquer tecnologia.", "Alerta equilibrado sobre os efeitos do excesso de estímulos rápidos na leitura.", "Incentivo ao abandono dos livros impressos.", "Propaganda de aplicativos de vídeos curtos.", "Indiferença em relação aos estudantes."], correct: 1, explanation: "O autor reconhece que a internet facilita o acesso, mas alerta para a necessidade de preservar a leitura profunda." },
-                        { q: "No último período, 'autonomia intelectual' refere-se à capacidade de:", options: ["Comprar os próprios livros.", "Pensar e analisar informações de forma independente e crítica.", "Navegar na internet sem ajuda.", "Desligar o celular apenas durante o sono.", "Copiar resumos prontos."], correct: 1, explanation: "Autonomia intelectual significa desenvolver pensamento próprio e crítico." },
-                        { q: "Qual palavra poderia substituir 'indispensável' no terceiro parágrafo sem alterar o sentido?", options: ["Supérflua.", "Essencial.", "Duvidosa.", "Passageira.", "Desnecessária."], correct: 1, explanation: "Indispensável tem o mesmo sentido de essencial ou fundamental." },
-                        { q: "A expressão 'deslizando a tela continuamente' sugere um comportamento marcado por:", options: ["Reflexão demorada sobre cada tema.", "Automatismo e busca incessante por novidades rápidas.", "Cansaço físico extremo.", "Estudo aprofundado de ciências.", "Falta de acesso à internet."], correct: 1, explanation: "Refere-se ao ato automático de rolar feeds sem aprofundamento." },
-                        { q: "Qual é a principal tese defendida pelo autor do texto?", options: ["Vídeos curtos devem ser proibidos por lei.", "Praticar a leitura profunda longe das telas é fundamental para o pensamento crítico e o sucesso escolar.", "A internet não traz nenhum benefício educacional.", "O ENEM deveria cobrar apenas textos de quinze segundos.", "Ler livros tornou-se uma prática ultrapassada."], correct: 1, explanation: "A tese central defende o resgate da leitura profunda como exercício de autonomia intelectual." },
-                        { q: "No trecho 'disputam cada minuto do nosso tempo livre', o uso de 'nosso' tem o efeito de:", options: ["Excluir o leitor do problema.", "Incluir o leitor na reflexão, mostrando que o fenômeno afeta a todos.", "Indicar que apenas o autor usa celular.", "Criticar exclusivamente os professores.", "Referir-se apenas a crianças pequenas."], correct: 1, explanation: "A primeira pessoa do plural aproxima o autor do leitor." },
-                        { q: "Qual relação existe entre o 1º e o 2º parágrafo?", options: ["O 1º apresenta o fenômeno digital e o 2º analisa seus efeitos na leitura.", "O 2º contradiz totalmente o 1º.", "Ambos tratam exclusivamente de esportes.", "O 1º apresenta a conclusão e o 2º o título.", "Não há ligação temática entre eles."], correct: 0, explanation: "Há progressão lógica: descrição do cenário digital seguida da análise de impacto." },
-                        { q: "Por que o autor afirma que compreender um texto não é apenas 'decodificar palavras soltas'?", options: ["Porque palavras soltas não existem no dicionário.", "Porque o sentido completo depende do contexto, das relações lógicas e das intenções do autor.", "Porque ler é uma atividade exclusivamente visual.", "Porque textos não possuem estrutura.", "Porque apenas imagens comunicam ideias."], correct: 1, explanation: "A interpretação exige integrar contexto, inferências e relações causais." },
-                        { q: "Qual medida prática o texto sugere ao final para fortalecer a concentração?", options: ["Assistir a mais vídeos acelerados.", "Reservar momentos diários longe das telas para ler com calma.", "Estudar apenas na véspera das provas.", "Trocar livros por manchetes resumidas.", "Manter todas as notificações ativadas."], correct: 1, explanation: "O último período recomenda reservar momentos diários longe das telas." },
-                        { q: "A finalidade comunicativa principal desse texto é:", options: ["Entreter o leitor com uma história de humor.", "Informar e conscientizar sobre a importância da leitura profunda na era digital.", "Vender cursos de leitura dinâmica.", "Ensinar a configurar notificações no celular.", "Narrar a biografia de um escritor."], correct: 1, explanation: "Trata-se de um texto expositivo-argumentativo de conscientização educacional." }
-                    ]
-                };
-            }
-
-            // Nível Ensino Médio (1EM, 2EM, 3EM - Rigor ENEM)
-            return {
-                title: "Algoritmos, Bolhas Informacionais e o Espaço Público Democrático",
-                source: "Texto adaptado - Revista Brasileira de Sociologia Contemporânea (Padrão ENEM - Ensino Médio)",
-                passage: "A arquitetura das redes sociais contemporâneas não é neutra. Por trás da aparente gratuidade das plataformas digitais operam sistemas algorítmicos sofisticados, programados para maximizar o tempo de permanência dos usuários. Para atingir esse objetivo, tais mecanismos priorizam conteúdos que despertam emoções intensas — como indignação, medo ou euforia — em detrimento de análises ponderadas e complexas.\n\nComo consequência direta dessa lógica, forma-se o que pesquisadores denominam 'bolhas informacionais' ou câmaras de eco. Ao receber majoritariamente publicações que confirmam suas próprias crenças prévias, o indivíduo passa a enxergar sua visão de mundo como consenso absoluto, tornando-se menos tolerante ao contraditório. Esse isolamento cognitivo fragiliza o espaço público democrático, que depende justamente do debate plural e do confronto respeitoso de ideias para construir soluções coletivas.\n\nSuperar esse impasse exige mais do que escolhas individuais de desconexão. Torna-se imprescindível promover a educação midiática nas escolas, capacitando os jovens a verificar fontes e compreender o funcionamento dos algoritmos, aliada à regulação transparente das plataformas digitais para assegurar que a tecnologia fortaleça — e não corroa — a cidadania.",
-                questions: [
-                    { q: "Ao afirmar que 'a arquitetura das redes sociais contemporâneas não é neutra', o autor sustenta que:", options: ["As plataformas são construídas sem planejamento técnico.", "Os algoritmos possuem critérios intencionais voltados a prender a atenção do usuário.", "Todos os usuários recebem exatamente as mesmas notícias.", "As redes sociais são financiadas exclusivamente pelo Estado.", "A internet impede qualquer forma de interação."], correct: 1, explanation: "O texto explica que os algoritmos são programados deliberadamente para maximizar o engajamento e o tempo de uso." },
-                    { q: "Segundo o primeiro parágrafo, que tipo de conteúdo tende a ser priorizado pelos algoritmos?", options: ["Artigos científicos extensos e imparciais.", "Publicações que provocam emoções intensas, como indignação ou medo.", "Textos sem qualquer apelo emocional.", "Documentos oficiais do governo.", "Notícias locais sem repercussão."], correct: 1, explanation: "O texto destaca que emoções intensas superam análises ponderadas na lógica algorítmica." },
-                    { q: "O conceito de 'câmaras de eco' ou 'bolhas informacionais', no segundo parágrafo, caracteriza-se pela:", options: ["Exposição constante a opiniões divergentes e pluralidade de fontes.", "Repetição de conteúdos alinhados às crenças prévias do usuário, reforçando certezas isoladas.", "Proibição de comentários nas redes sociais.", "Ausência de conexão de internet em áreas rurais.", "Troca frequente de plataformas digitais."], correct: 1, explanation: "As bolhas filtram informações para confirmar o que o indivíduo já pensa." },
-                    { q: "De que maneira as bolhas informacionais afetam a democracia, segundo o texto?", options: ["Aumentam a participação popular nas assembleias.", "Fragilizam o debate plural e reduzem a tolerância ao contraditório.", "Eliminam completamente a necessidade de leis.", "Garantem consenso verdadeiro entre todos os cidadãos.", "Tornam as eleições mais rápidas."], correct: 1, explanation: "A democracia depende do confronto respeitoso de ideias diferentes, prejudicado pelo isolamento cognitivo." },
-                    { q: "No trecho 'em detrimento de análises ponderadas', a locução destacada significa:", options: ["Em benefício de.", "Com prejuízo ou em desfavor de.", "Por meio de.", "Em conjunto com.", "A respeito de."], correct: 1, explanation: "'Em detrimento de' indica que algo é prejudicado ou preterido em favor de outra coisa." },
-                    { q: "O conectivo 'Como consequência direta dessa lógica', que inicia o segundo parágrafo, estabelece relação de:", options: ["Oposição.", "Causalidade / consequência.", "Temporalidade.", "Concessão.", "Finalidade."], correct: 1, explanation: "Articula os efeitos (bolhas informacionais) decorrentes da programação algorítmica descrita antes." },
-                    { q: "Qual é a função do travessão duplo em '— como indignação, medo ou euforia —'?", options: ["Indicar mudança de interlocutor em um diálogo.", "Isolar uma enumeração explicativa que exemplifica as emoções intensas.", "Marcar o fim do parágrafo.", "Substituir uma citação direta.", "Corrigir um erro de digitação."], correct: 1, explanation: "Os travessões intercalam exemplos esclarecedores no interior do período." },
-                    { q: "No último parágrafo, o autor considera que soluções puramente individuais são:", options: ["Suficientes para resolver todo o problema digital.", "Insuficientes, sendo necessárias políticas educacionais e regulação transparente.", "Totalmente inúteis e proibidas.", "Mais eficazes que qualquer ação escolar.", "A única alternativa viável."], correct: 1, explanation: "O texto afirma que superar o impasse 'exige mais do que escolhas individuais de desconexão'." },
-                    { q: "A proposta de 'educação midiática nas escolas' visa principalmente:", options: ["Substituir todas as disciplinas por aulas de informática.", "Capacitar os estudantes a checar fontes e entender como os algoritmos operam.", "Proibir o acesso de adolescentes à internet.", "Ensinar programação avançada para criar redes sociais.", "Incentivar o compartilhamento rápido sem leitura."], correct: 1, explanation: "O objetivo explícito é capacitar jovens a verificar fontes e compreender algoritmos." },
-                    { q: "No trecho 'assegurar que a tecnologia fortaleça — e não corroa — a cidadania', o verbo CORROER foi usado em sentido:", options: ["Literal, referindo-se à ferrugem de metais.", "Figurado, significando desgastar ou enfraquecer gradualmente.", "Jurídico, indicando aprovação de lei.", "Matemático, expressando divisão.", "Coloquial, sem relação com o tema."], correct: 1, explanation: "Metáfora que expressa o desgaste gradual dos valores cidadãos e democráticos." },
-                    { q: "A expressão 'isolamento cognitivo' remete à ideia de:", options: ["Falta de contato físico com familiares.", "Fechamento mental a perspectivas diferentes das próprias convicções.", "Dificuldade técnica de acesso ao Wi-Fi.", "Estudo solitário em bibliotecas.", "Esquecimento de fatos históricos."], correct: 1, explanation: "Refere-se ao enclausuramento intelectual dentro das próprias crenças." },
-                    { q: "Qual estrutura textual predominante organiza o texto lido?", options: ["Narrativa literária com clímax e desfecho.", "Dissertação-argumentativa (contextualização, problematização e proposta de intervenção).", "Poema lírico em prosa.", "Manual técnico de instruções.", "Crônica humorística."], correct: 1, explanation: "O texto segue exatamente a arquitetura dissertativo-argumentativa cobrada no ENEM." },
-                    { q: "O termo 'tais mecanismos', no primeiro parágrafo, retoma por coesão referencial:", options: ["Os usuários das plataformas.", "Os sistemas algorítmicos sofisticados.", "As emoções intensas.", "Os pesquisadores.", "As escolas."], correct: 1, explanation: "Retoma diretamente 'sistemas algorítmicos sofisticados' mencionado na frase anterior." },
-                    { q: "Infere-se da leitura que a 'aparente gratuidade' das redes sociais:", options: ["Significa que as empresas não visam lucro.", "Oculta um modelo de negócios baseado na captura e monetização da atenção e dos dados.", "Garante neutralidade editorial absoluta.", "É financiada por doações anônimas.", "Dispensa qualquer tipo de publicidade."], correct: 1, explanation: "Ao chamar a gratuidade de 'aparente', o texto sugere que o usuário paga com seu tempo e atenção." },
-                    { q: "A tese central defendida ao longo do texto é que:", options: ["A democracia moderna funciona melhor sem debate público.", "A lógica algorítmica das redes cria bolhas que ameaçam a democracia, exigindo educação midiática e regulação.", "Os usuários devem abandonar definitivamente qualquer tecnologia.", "Emoções humanas não influenciam o comportamento online.", "As escolas não têm papel na formação digital dos jovens."], correct: 1, explanation: "Sintetiza a problematização (algoritmos e bolhas) e os caminhos apontados na conclusão." }
+            const banks = {
+                fund1: [
+                    {
+                        title: "A Biblioteca que Viajava de Bicicleta",
+                        source: "Texto adaptado - Coleção Leitores do Futuro (Ensino Fundamental I)",
+                        passage: "Na pequena cidade de Vila Verde, não havia nenhuma biblioteca perto da escola. Muitas crianças gostavam de ouvir histórias, mas quase não tinham livros em casa. Foi então que dona Helena, uma professora aposentada, teve uma ideia criativa: adaptou um carrinho colorido na parte de trás de sua bicicleta e encheu-o com dezenas de livros ilustrados.\n\nToda quarta-feira à tarde, dona Helena pedalava até a praça central e estendia um tapete azul debaixo da grande árvore. As crianças chegavam curiosas, escolhiam uma história e sentavam-se para ler juntas. Quem terminava um livro podia levá-lo emprestado por uma semana, desde que prometesse cuidar bem das páginas.\n\nCom o passar dos meses, os moradores do bairro começaram a doar outros livros para aumentar o acervo da bicicleta. Os alunos da escola passaram a ler melhor, escrever histórias mais criativas e conversar sobre os personagens que conheciam. A pequena bicicleta provou que a leitura pode chegar a qualquer lugar quando existe vontade de compartilhar conhecimento.",
+                        questions: [
+                            { q: "Qual era o principal problema enfrentado pelas crianças de Vila Verde no início da história?", options: ["Não havia escola na cidade.", "Não havia biblioteca perto da escola e faltavam livros em casa.", "As crianças não gostavam de ouvir histórias.", "A praça central estava fechada.", "Não existiam bicicletas no bairro."], correct: 1, explanation: "O primeiro parágrafo afirma que não havia biblioteca perto da escola e as crianças quase não tinham livros em casa." },
+                            { q: "Quem teve a ideia de criar a biblioteca na bicicleta?", options: ["O diretor da escola.", "Os moradores do bairro.", "Dona Helena, uma professora aposentada.", "Um grupo de alunos.", "O prefeito da cidade."], correct: 2, explanation: "O texto informa claramente que dona Helena, professora aposentada, teve essa ideia." },
+                            { q: "Como dona Helena transportava os livros até a praça?", options: ["Em uma mochila pesada.", "Em um ônibus escolar.", "Em um carrinho colorido adaptado na bicicleta.", "Em caixas de papelão carregadas na mão.", "Em um carro antigo."], correct: 2, explanation: "Ela adaptou um carrinho colorido na parte de trás de sua bicicleta." },
+                            { q: "Em qual dia da semana dona Helena ia até a praça central?", options: ["Segunda-feira de manhã.", "Quarta-feira à tarde.", "Sexta-feira à noite.", "Domingo de manhã.", "Sábado à tarde."], correct: 1, explanation: "Segundo o segundo parágrafo, ela pedalava até a praça toda quarta-feira à tarde." },
+                            { q: "Onde as crianças se sentavam para ler juntas na praça?", options: ["Nos bancos de pedra.", "Dentro da escola.", "Em um tapete azul debaixo de uma grande árvore.", "Na calçada da rua.", "Na casa de dona Helena."], correct: 2, explanation: "Dona Helena estendia um tapete azul debaixo da grande árvore da praça." },
+                            { q: "Qual era a condição para uma criança levar um livro emprestado para casa?", options: ["Pagar uma moeda pelo empréstimo.", "Prometer cuidar bem das páginas e devolver em uma semana.", "Comprar outro livro novo.", "Fazer uma prova antes de levar.", "Pedalar a bicicleta pela praça."], correct: 1, explanation: "O empréstimo durava uma semana, desde que a criança prometesse cuidar bem das páginas." },
+                            { q: "No trecho 'aumentar o acervo da bicicleta', a palavra ACERVO significa:", options: ["Velocidade da bicicleta.", "Conjunto ou coleção de livros.", "Tamanho do tapete azul.", "Número de árvores da praça.", "Pintura do carrinho."], correct: 1, explanation: "Acervo refere-se ao conjunto de livros reunidos na biblioteca." },
+                            { q: "Como os moradores do bairro ajudaram o projeto com o passar dos meses?", options: ["Construíram um prédio enorme.", "Doaram outros livros para a bicicleta.", "Compraram bicicletas novas para todos.", "Proibiram o uso da praça.", "Venderam os livros da escola."], correct: 1, explanation: "O terceiro parágrafo conta que os moradores começaram a doar outros livros." },
+                            { q: "Qual foi o resultado da leitura na vida dos alunos da escola?", options: ["Eles deixaram de brincar na praça.", "Passaram a ler melhor e escrever histórias mais criativas.", "Pararam de conversar com os colegas.", "Esqueceram os personagens das histórias.", "Não quiseram mais estudar."], correct: 1, explanation: "O texto destaca que eles passaram a ler melhor, escrever histórias criativas e conversar sobre os personagens." },
+                            { q: "Qual é a principal mensagem (ideia central) transmitida pelo texto?", options: ["Bicicletas são melhores que carros.", "A leitura transforma as pessoas e pode ser compartilhada com criatividade.", "Toda praça precisa ter um tapete azul.", "Professores aposentados não devem trabalhar.", "Livros ilustrados são apenas para adultos."], correct: 1, explanation: "A conclusão resume que a leitura chega a qualquer lugar quando há vontade de compartilhar conhecimento." },
+                            { q: "No trecho 'ele encheu-o com dezenas de livros', a palavra destacada refere-se a:", options: ["Ao tapete azul.", "Ao carrinho colorido.", "Ao bairro.", "Ao personagem.", "À árvore."], correct: 1, explanation: "O pronome 'o' retoma o 'carrinho colorido' mencionado anteriormente." },
+                            { q: "Por que as crianças chegavam 'curiosas' à praça?", options: ["Porque nunca tinham visto uma bicicleta.", "Porque queriam descobrir quais histórias novas estavam no carrinho.", "Porque tinham medo da árvore.", "Porque não sabiam onde ficava a praça.", "Porque queriam ir embora rápido."], correct: 1, explanation: "A curiosidade vinha do interesse em escolher e conhecer os livros trazidos." },
+                            { q: "O gênero textual predominante nesse texto é:", options: ["Receita culinária.", "Narrativa ficcional/educativa.", "Bula de remédio.", "Anúncio de venda.", "Lista de compras."], correct: 1, explanation: "O texto narra uma história com personagens, tempo, espaço e enredo." },
+                            { q: "Qual atitude dos moradores demonstra solidariedade comunitária?", options: ["Ficar em casa assistindo televisão.", "Doar livros para que mais crianças pudessem ler.", "Cobrar ingresso na praça.", "Guardar os livros trancados.", "Reclamar do barulho na praça."], correct: 1, explanation: "A doação espontânea de livros fortaleceu o projeto coletivo." },
+                            { q: "Se dona Helena não tivesse tido essa iniciativa, o que provavelmente continuaria acontecendo?", options: ["As crianças teriam muitos livros em casa.", "As crianças continuariam com pouco acesso à leitura em Vila Verde.", "A praça teria uma biblioteca gigante.", "Os moradores doariam bicicletas.", "Ninguém saberia andar de bicicleta."], correct: 1, explanation: "Sem a iniciativa, persistiria a falta de acesso aos livros descrita no início." }
+                        ]
+                    },
+                    {
+                        title: "O Segredo da Horta da Escola",
+                        source: "Texto adaptado - Histórias da Natureza (Ensino Fundamental I)",
+                        passage: "No fundo do pátio da Escola Primavera havia um terreno cheio de mato e pedras que ninguém usava. Um dia, a professora Camila convidou os alunos do terceiro ano para transformar aquele espaço abandonado em uma horta comunitária. No começo, algumas crianças acharam que seria difícil demais cuidar das plantas todos os dias.\n\nCom a ajuda do zelador seu Antônio, a turma limpou a terra, preparou canteiros e plantou sementes de alface, cenoura, tomate e manjericão. Cada grupo ficou responsável por regar um canteiro pela manhã e observar o crescimento das folhas. Logo os primeiros brotos verdes começaram a aparecer, enchendo a turma de alegria.\n\nDois meses depois, chegou o dia da primeira colheita. Os vegetais frescos foram usados na merenda da própria escola, e até quem dizia não gostar de salada quis experimentar o que havia ajudado a cultivar. A horta ensinou que paciência, trabalho em equipe e cuidado com a terra trazem ótimos frutos.",
+                        questions: [
+                            { q: "Como era o terreno no fundo do pátio antes do projeto?", options: ["Era um campo de futebol moderno.", "Estava cheio de mato e pedras e ninguém usava.", "Tinha muitas árvores frutíferas.", "Era uma piscina coberta.", "Servia de estacionamento."], correct: 1, explanation: "O primeiro parágrafo descreve o terreno como cheio de mato e pedras e sem uso." },
+                            { q: "Quem convidou os alunos para criar a horta?", options: ["O prefeito da cidade.", "A professora Camila.", "Os pais dos alunos.", "O motorista do ônibus.", "A diretora da outra escola."], correct: 1, explanation: "A professora Camila convidou os alunos para transformar o espaço." },
+                            { q: "Qual foi a reação inicial de algumas crianças?", options: ["Ficaram com medo de insetos.", "Acharam que seria difícil demais cuidar das plantas todos os dias.", "Não quiseram sair da sala.", "Pediram para plantar apenas flores.", "Foram embora mais cedo."], correct: 1, explanation: "O texto diz que algumas crianças acharam que seria difícil cuidar das plantas diariamente." },
+                            { q: "Quem ajudou a turma a limpar a terra e preparar os canteiros?", options: ["Um jardineiro famoso.", "O zelador seu Antônio.", "Um engenheiro.", "O padeiro do bairro.", "O professor de música."], correct: 1, explanation: "O segundo parágrafo cita a ajuda do zelador seu Antônio." },
+                            { q: "Quais plantas foram semeadas nos canteiros?", options: ["Milho, feijão e arroz.", "Alface, cenoura, tomate e manjericão.", "Maçã, banana e uva.", "Rosas, margaridas e girassóis.", "Batata, cebola e alho."], correct: 1, explanation: "Foram plantadas sementes de alface, cenoura, tomate e manjericão." },
+                            { q: "Em qual período do dia os grupos regavam os canteiros?", options: ["À noite.", "Pela manhã.", "Na hora da saída.", "Aos domingos.", "No meio da madrugada."], correct: 1, explanation: "Cada grupo regava um canteiro pela manhã." },
+                            { q: "Quanto tempo levou até chegar o dia da primeira colheita?", options: ["Uma semana.", "Dois meses.", "Um ano inteiro.", "Três dias.", "Seis meses."], correct: 1, explanation: "O terceiro parágrafo informa que a colheita ocorreu dois meses depois." },
+                            { q: "O que foi feito com os vegetais colhidos na horta?", options: ["Foram vendidos na feira.", "Foram usados na merenda da própria escola.", "Foram guardados na biblioteca.", "Foram jogados fora.", "Foram levados para outra cidade."], correct: 1, explanation: "Os vegetais frescos foram usados na merenda escolar." },
+                            { q: "O que aconteceu com os alunos que diziam não gostar de salada?", options: ["Continuaram sem comer nada.", "Quiseram experimentar o que haviam ajudado a cultivar.", "Reclamaram da merenda.", "Saíram do refeitório.", "Pediram doces no lugar."], correct: 1, explanation: "O texto mostra que até eles quiseram experimentar os alimentos que cultivaram." },
+                            { q: "No trecho 'Logo os primeiros brotos verdes começaram a aparecer', a palavra BROTOS significa:", options: ["Pedras grandes.", "Plantinhas novas que acabaram de nascer.", "Ferramentas de jardinagem.", "Insetos da terra.", "Folhas secas caídas."], correct: 1, explanation: "Brotos são os primeiros rebentos/plantas recém-germinadas." },
+                            { q: "Qual é a principal lição ensinada pela horta da escola?", options: ["Que plantar é muito rápido e não dá trabalho.", "Que paciência, trabalho em equipe e cuidado com a terra trazem ótimos frutos.", "Que só adultos sabem cuidar de plantas.", "Que a escola não precisa de merenda.", "Que o mato cresce mais rápido que a alface."], correct: 1, explanation: "Essa lição está explícita na última frase do texto." },
+                            { q: "Por que a horta foi chamada de 'comunitária'?", options: ["Porque apenas uma pessoa trabalhava nela.", "Porque foi construída e cuidada coletivamente pela turma e funcionários.", "Porque ficava fora da escola.", "Porque era paga pelos alunos.", "Porque ninguém podia entrar."], correct: 1, explanation: "Comunitária indica cooperação e benefício compartilhado por todos." },
+                            { q: "O texto está organizado em quantos parágrafos?", options: ["Dois parágrafos.", "Três parágrafos.", "Cinco parágrafos.", "Um único parágrafo.", "Seis parágrafos."], correct: 1, explanation: "O texto possui três parágrafos bem estruturados (início, meio e fim)." },
+                            { q: "A expressão 'cheio de mato e pedras' descreve um lugar que estava:", options: ["Bem cuidado.", "Abandonado e sem manutenção.", "Pronto para plantar.", "Coberto de flores.", "Limpo e organizado."], correct: 1, explanation: "Indica que o terreno estava descuidado antes do projeto." },
+                            { q: "Como os alunos se sentiram quando viram os primeiros brotos?", options: ["Tristes e cansados.", "Cheios de alegria.", "Com raiva do zelador.", "Preocupados com a chuva.", "Desanimados."], correct: 1, explanation: "O texto afirma que o surgimento dos brotos encheu a turma de alegria." }
+                        ]
+                    }
+                ],
+                fund2: [
+                    {
+                        title: "A Economia da Atenção e o Desafio da Leitura Profunda",
+                        source: "Texto adaptado - Caderno de Educação e Cultura Digital (Ensino Fundamental II)",
+                        passage: "Vivemos em uma época em que a informação chega até nós em frações de segundo. Vídeos de quinze segundos, notificações constantes e manchetes resumidas disputam cada minuto do nosso tempo livre. Especialistas chamam esse fenômeno de 'economia da atenção', um modelo digital projetado para manter o usuário deslizando a tela continuamente em busca de estímulos rápidos.\n\nEmbora a internet facilite o acesso ao conhecimento, o hábito de consumir apenas conteúdos fragmentados pode prejudicar a chamada 'leitura profunda'. Ler um livro, um artigo extenso ou uma reportagem exige concentração contínua, paciência para conectar ideias e capacidade de refletir sobre argumentos complexos sem interrupções a cada minuto.\n\nNa escola e na vida cidadã, a leitura profunda é uma ferramenta indispensável. Compreender um texto não significa apenas decodificar palavras soltas, mas perceber intenções, identificar ironias, relacionar causas e consequências e construir senso crítico. Por isso, reservar momentos diários longe das telas para ler com calma é um exercício essencial de autonomia intelectual.",
+                        questions: [
+                            { q: "Segundo o texto, o que caracteriza a chamada 'economia da atenção'?", options: ["O preço elevado dos aparelhos celulares.", "A disputa constante das plataformas digitais pelo tempo e foco dos usuários.", "A venda de livros digitais nas escolas.", "A redução do tempo de aula nas escolas públicas.", "O estudo sobre economia financeira."], correct: 1, explanation: "O primeiro parágrafo define a economia da atenção como o modelo que disputa cada minuto do usuário com estímulos rápidos." },
+                            { q: "Qual é a consequência do consumo exclusivo de conteúdos muito curtos e fragmentados?", options: ["Aumento imediato da memória.", "Prejuízo à capacidade de realizar leitura profunda e concentração contínua.", "Melhora automática na escrita de redações.", "Eliminação total das notificações.", "Desinteresse completo pela internet."], correct: 1, explanation: "O segundo parágrafo aponta que conteúdos fragmentados podem prejudicar a leitura profunda." },
+                            { q: "De acordo com o segundo parágrafo, o que a 'leitura profunda' exige do leitor?", options: ["Apenas velocidade para passar as páginas.", "Concentração contínua, paciência para conectar ideias e reflexão.", "Uso simultâneo de várias redes sociais.", "Leitura em voz alta para outras pessoas.", "Memorização mecânica sem entendimento."], correct: 1, explanation: "O texto lista concentração contínua, paciência para conectar ideias e reflexão sem interrupções." },
+                            { q: "No trecho 'Embora a internet facilite o acesso ao conhecimento', a palavra EMBORA expressa ideia de:", options: ["Causa.", "Concessão / contraste.", "Tempo.", "Conclusão.", "Condição."], correct: 1, explanation: "'Embora' é uma conjunção concessiva que introduz uma ressalva/contraste." },
+                            { q: "Segundo o texto, compreender bem um texto envolve:", options: ["Apenas saber o significado isolado de cada palavra.", "Perceber intenções, identificar ironias, relacionar causas e ter senso crítico.", "Ler somente o título e a última linha.", "Decorar fórmulas matemáticas.", "Evitar textos longos."], correct: 1, explanation: "O terceiro parágrafo explica que compreender vai além de decodificar palavras soltas." },
+                            { q: "O texto assume uma postura de:", options: ["Condenação total de qualquer tecnologia.", "Alerta equilibrado sobre os efeitos do excesso de estímulos rápidos na leitura.", "Incentivo ao abandono dos livros impressos.", "Propaganda de aplicativos de vídeos curtos.", "Indiferença em relação aos estudantes."], correct: 1, explanation: "O autor reconhece que a internet facilita o acesso, mas alerta para a necessidade de preservar a leitura profunda." },
+                            { q: "No último período, 'autonomia intelectual' refere-se à capacidade de:", options: ["Comprar os próprios livros.", "Pensar e analisar informações de forma independente e crítica.", "Navegar na internet sem ajuda.", "Desligar o celular apenas durante o sono.", "Copiar resumos prontos."], correct: 1, explanation: "Autonomia intelectual significa desenvolver pensamento próprio e crítico." },
+                            { q: "Qual palavra poderia substituir 'indispensável' no terceiro parágrafo sem alterar o sentido?", options: ["Supérflua.", "Essencial.", "Duvidosa.", "Passageira.", "Desnecessária."], correct: 1, explanation: "Indispensável tem o mesmo sentido de essencial ou fundamental." },
+                            { q: "A expressão 'deslizando a tela continuamente' sugere um comportamento marcado por:", options: ["Reflexão demorada sobre cada tema.", "Automatismo e busca incessante por novidades rápidas.", "Cansaço físico extremo.", "Estudo aprofundado de ciências.", "Falta de acesso à internet."], correct: 1, explanation: "Refere-se ao ato automático de rolar feeds sem aprofundamento." },
+                            { q: "Qual é a principal tese defendida pelo autor do texto?", options: ["Vídeos curtos devem ser proibidos por lei.", "Praticar a leitura profunda longe das telas é fundamental para o pensamento crítico e o aprendizado.", "A internet não traz nenhum benefício educacional.", "As escolas deveriam usar apenas vídeos de quinze segundos.", "Ler livros tornou-se uma prática ultrapassada."], correct: 1, explanation: "A tese central defende o resgate da leitura profunda como exercício de autonomia intelectual." },
+                            { q: "No trecho 'disputam cada minuto do nosso tempo livre', o uso de 'nosso' tem o efeito de:", options: ["Excluir o leitor do problema.", "Incluir o leitor na reflexão, mostrando que o fenômeno afeta a todos.", "Indicar que apenas o autor usa celular.", "Criticar exclusivamente os professores.", "Referir-se apenas a crianças pequenas."], correct: 1, explanation: "A primeira pessoa do plural aproxima o autor do leitor." },
+                            { q: "Qual relação existe entre o 1º e o 2º parágrafo?", options: ["O 1º apresenta o fenômeno digital e o 2º analisa seus efeitos na leitura.", "O 2º contradiz totalmente o 1º.", "Ambos tratam exclusivamente de esportes.", "O 1º apresenta a conclusão e o 2º o título.", "Não há ligação temática entre eles."], correct: 0, explanation: "Há progressão lógica: descrição do cenário digital seguida da análise de impacto." },
+                            { q: "Por que o autor afirma que compreender um texto não é apenas 'decodificar palavras soltas'?", options: ["Porque palavras soltas não existem no dicionário.", "Porque o sentido completo depende do contexto, das relações lógicas e das intenções do autor.", "Porque ler é uma atividade exclusivamente visual.", "Porque textos não possuem estrutura.", "Porque apenas imagens comunicam ideias."], correct: 1, explanation: "A interpretação exige integrar contexto, inferências e relações causais." },
+                            { q: "Qual medida prática o texto sugere ao final para fortalecer a concentração?", options: ["Assistir a mais vídeos acelerados.", "Reservar momentos diários longe das telas para ler com calma.", "Estudar apenas na véspera das provas.", "Trocar livros por manchetes resumidas.", "Manter todas as notificações ativadas."], correct: 1, explanation: "O último período recomenda reservar momentos diários longe das telas." },
+                            { q: "A finalidade comunicativa principal desse texto é:", options: ["Entreter o leitor com uma história de humor.", "Informar e conscientizar sobre a importância da leitura profunda na era digital.", "Vender cursos de leitura dinâmica.", "Ensinar a configurar notificações no celular.", "Narrar a biografia de um escritor."], correct: 1, explanation: "Trata-se de um texto expositivo-argumentativo de conscientização educacional." }
+                        ]
+                    },
+                    {
+                        title: "Cidades Esponja: Como a Natureza Ajuda a Combater Enchentes Urbanas",
+                        source: "Texto adaptado - Revista Ciência e Meio Ambiente (Ensino Fundamental II)",
+                        passage: "Durante décadas, o crescimento acelerado das grandes cidades seguiu um modelo baseado em cobrir o solo com asfalto e concreto. Embora essa urbanização tenha facilitado o transporte de veículos, ela impermeabilizou a terra, impedindo que a água da chuva seja absorvida naturalmente. Como resultado, temporais cada vez mais intensos provocam enchentes graves, prejuízos materiais e transtornos à população.\n\nPara reverter esse cenário, arquitetos e urbanistas vêm adotando o conceito de 'cidades esponja'. Em vez de tentar expulsar a água rapidamente por bueiros insuficientes, esse planejamento busca absorver, filtrar e armazenar a chuva no próprio espaço urbano. Isso é feito por meio de parques alagáveis, jardins de chuva, calçadas permeáveis, telhados verdes e recuperação de córregos.\n\nAlém de reduzir drasticamente o risco de inundações, as cidades esponja diminuem as ilhas de calor urbano, aumentam a biodiversidade e melhoram a qualidade de vida dos moradores. Investir em soluções baseadas na natureza demonstra que o desenvolvimento urbano sustentável depende da integração inteligente entre infraestrutura e meio ambiente.",
+                        questions: [
+                            { q: "Qual foi a principal consequência de cobrir o solo urbano com asfalto e concreto?", options: ["Aumento da absorção natural da chuva.", "Impermeabilização da terra, dificultando o escoamento natural da água.", "Eliminação total das enchentes.", "Redução do número de veículos nas cidades.", "Diminuição das chuvas nos centros urbanos."], correct: 1, explanation: "O primeiro parágrafo explica que o asfalto e o concreto impermeabilizaram a terra." },
+                            { q: "Qual é o objetivo central do conceito de 'cidades esponja'?", options: ["Cobrir todos os parques com cimento.", "Absorver, filtrar e armazenar a água da chuva no próprio espaço urbano.", "Construir mais rodovias asfaltadas.", "Canalizar e esconder todos os rios.", "Impedir que chova nas metrópoles."], correct: 1, explanation: "Segundo o segundo parágrafo, as cidades esponja absorvem, filtram e armazenam a água." },
+                            { q: "Quais exemplos de estruturas são citados como parte de uma cidade esponja?", options: ["Viadutos duplos e túneis fechados.", "Parques alagáveis, jardins de chuva, calçadas permeáveis e telhados verdes.", "Estacionamentos subterrâneos de concreto.", "Muros altos e pistas expressas.", "Prédios espelhados sem áreas verdes."], correct: 1, explanation: "Esses quatro exemplos estão listados no segundo parágrafo." },
+                            { q: "No trecho 'Embora essa urbanização tenha facilitado o transporte', a conjunção EMBORA indica:", options: ["Adição.", "Concessão / contraste.", "Explicação.", "Conclusão.", "Tempo."], correct: 1, explanation: "'Embora' introduz uma ideia de contraste em relação ao problema da impermeabilização." },
+                            { q: "Além de evitar inundações, quais outros benefícios as cidades esponja oferecem?", options: ["Aumentam o tráfego de caminhões.", "Diminuem as ilhas de calor e aumentam a biodiversidade.", "Encarecem o transporte público.", "Reduzem o número de árvores.", "Eliminam a necessidade de saneamento."], correct: 1, explanation: "O terceiro parágrafo destaca a redução das ilhas de calor e o aumento da biodiversidade." },
+                            { q: "O que significa a expressão 'ilhas de calor urbano' no contexto do texto?", options: ["Praias turísticas muito quentes.", "Áreas das cidades com temperaturas mais elevadas devido ao excesso de concreto e pouca vegetação.", "Usinas de energia solar.", "Parques aquáticos urbanos.", "Incêndios florestais distantes."], correct: 1, explanation: "Ilhas de calor são regiões urbanas superaquecidas pela falta de áreas verdes e permeáveis." },
+                            { q: "No segundo parágrafo, a palavra 'reverter' tem o sentido de:", options: ["Agravar.", "Transformar / mudar para o sentido oposto.", "Ignorar.", "Repetir.", "Esconder."], correct: 1, explanation: "Reverter significa mudar a situação negativa causada pela impermeabilização." },
+                            { q: "Por que o modelo antigo de apenas abrir bueiros mostrou-se insuficiente?", options: ["Porque bueiros não existem nas cidades.", "Porque o solo impermeabilizado gera volumes enormes de água superficial durante temporais.", "Porque a água evapora antes de cair.", "Porque ninguém mora perto de córregos.", "Porque as chuvas acabaram."], correct: 1, explanation: "Sem infiltração no solo, toda a água escorre pela superfície e sobrecarrega os bueiros." },
+                            { q: "A expressão 'soluções baseadas na natureza' refere-se a:", options: ["Tecnologias que imitam e integram processos naturais ao planejamento urbano.", "Abandono completo das cidades.", "Uso exclusivo de máquinas pesadas.", "Substituição de parques por shopping centers.", "Proibição de construções residenciais."], correct: 0, explanation: "São intervenções urbanas que usam vegetação e solo permeável para resolver problemas ambientais." },
+                            { q: "Qual é a ideia principal defendida no último parágrafo?", options: ["O desenvolvimento sustentável exige integrar infraestrutura urbana e meio ambiente.", "As cidades devem parar de crescer imediatamente.", "Apenas arquitetos podem plantar árvores.", "O asfalto é mais ecológico que os jardins.", "As enchentes não têm solução."], correct: 0, explanation: "O fechamento conclui que a sustentabilidade depende dessa integração inteligente." },
+                            { q: "No trecho 'isso é feito por meio de parques alagáveis', o pronome ISSO retoma:", options: ["O transporte de veículos.", "O ato de absorver, filtrar e armazenar a chuva.", "O prejuízo material.", "O asfalto antigo.", "A ilha de calor."], correct: 1, explanation: "Retoma o processo descrito na frase imediatamente anterior." },
+                            { q: "O texto apresentado pertence predominantemente ao tipo:", options: ["Narrativo de aventura.", "Expositivo-argumentativo de divulgação científica.", "Poético em versos.", "Instrucional de receitas.", "Dramático teatral."], correct: 1, explanation: "Apresenta dados, conceitos urbanísticos e defende uma tese sobre sustentabilidade." },
+                            { q: "A metáfora 'cidades esponja' foi escolhida porque uma esponja:", options: ["É macia e colorida.", "Tem capacidade de absorver e reter água em vez de deixá-la escorrer.", "Serve apenas para limpeza doméstica.", "É feita de concreto.", "Não muda de tamanho."], correct: 1, explanation: "A comparação ilustra a capacidade do solo urbano permeável de reter a água pluvial." },
+                            { q: "Qual palavra substitui 'drasticamente' sem perda de sentido no terceiro parágrafo?", options: ["Levemente.", "Intensamente / consideravelmente.", "Raramente.", "Lentamente.", "Acidentalmente."], correct: 1, explanation: "Drasticamente indica uma redução forte e significativa." },
+                            { q: "Infere-se do texto que o planejamento urbano do passado:", options: ["Priorizou a circulação de automóveis sem prever os impactos ambientais da impermeabilização.", "Foi totalmente voltado à preservação de rios.", "Já utilizava telhados verdes em todas as casas.", "Impedia o crescimento das cidades.", "Eliminou o uso de concreto."], correct: 0, explanation: "O texto afirma que a urbanização facilitou o transporte de veículos, mas impermeabilizou a terra." }
+                        ]
+                    }
+                ],
+                em: [
+                    {
+                        title: "Algoritmos, Bolhas Informacionais e o Espaço Público Democrático",
+                        source: "Texto adaptado - Revista Brasileira de Sociologia Contemporânea (Ensino Médio)",
+                        passage: "A arquitetura das redes sociais contemporâneas não é neutra. Por trás da aparente gratuidade das plataformas digitais operam sistemas algorítmicos sofisticados, programados para maximizar o tempo de permanência dos usuários. Para atingir esse objetivo, tais mecanismos priorizam conteúdos que despertam emoções intensas — como indignação, medo ou euforia — em detrimento de análises ponderadas e complexas.\n\nComo consequência direta dessa lógica, forma-se o que pesquisadores denominam 'bolhas informacionais' ou câmaras de eco. Ao receber majoritariamente publicações que confirmam suas próprias crenças prévias, o indivíduo passa a enxergar sua visão de mundo como consenso absoluto, tornando-se menos tolerante ao contraditório. Esse isolamento cognitivo fragiliza o espaço público democrático, que depende justamente do debate plural e do confronto respeitoso de ideias para construir soluções coletivas.\n\nSuperar esse impasse exige mais do que escolhas individuais de desconexão. Torna-se imprescindível promover a educação midiática nas escolas, capacitando os jovens a verificar fontes e compreender o funcionamento dos algoritmos, aliada à regulação transparente das plataformas digitais para assegurar que a tecnologia fortaleça — e não corroa — a cidadania.",
+                        questions: [
+                            { q: "Ao afirmar que 'a arquitetura das redes sociais contemporâneas não é neutra', o autor sustenta que:", options: ["As plataformas são construídas sem planejamento técnico.", "Os algoritmos possuem critérios intencionais voltados a prender a atenção do usuário.", "Todos os usuários recebem exatamente as mesmas notícias.", "As redes sociais são financiadas exclusivamente pelo Estado.", "A internet impede qualquer forma de interação."], correct: 1, explanation: "O texto explica que os algoritmos são programados deliberadamente para maximizar o engajamento e o tempo de uso." },
+                            { q: "Segundo o primeiro parágrafo, que tipo de conteúdo tende a ser priorizado pelos algoritmos?", options: ["Artigos científicos extensos e imparciais.", "Publicações que provocam emoções intensas, como indignação ou medo.", "Textos sem qualquer apelo emocional.", "Documentos oficiais do governo.", "Notícias locais sem repercussão."], correct: 1, explanation: "O texto destaca que emoções intensas superam análises ponderadas na lógica algorítmica." },
+                            { q: "O conceito de 'câmaras de eco' ou 'bolhas informacionais', no segundo parágrafo, caracteriza-se pela:", options: ["Exposição constante a opiniões divergentes e pluralidade de fontes.", "Repetição de conteúdos alinhados às crenças prévias do usuário, reforçando certezas isoladas.", "Proibição de comentários nas redes sociais.", "Ausência de conexão de internet em áreas rurais.", "Troca frequente de plataformas digitais."], correct: 1, explanation: "As bolhas filtram informações para confirmar o que o indivíduo já pensa." },
+                            { q: "De que maneira as bolhas informacionais afetam a democracia, segundo o texto?", options: ["Aumentam a participação popular nas assembleias.", "Fragilizam o debate plural e reduzem a tolerância ao contraditório.", "Eliminam completamente a necessidade de leis.", "Garantem consenso verdadeiro entre todos os cidadãos.", "Tornam as eleições mais rápidas."], correct: 1, explanation: "A democracia depende do confronto respeitoso de ideias diferentes, prejudicado pelo isolamento cognitivo." },
+                            { q: "No trecho 'em detrimento de análises ponderadas', a locução destacada significa:", options: ["Em benefício de.", "Com prejuízo ou em desfavor de.", "Por meio de.", "Em conjunto com.", "A respeito de."], correct: 1, explanation: "'Em detrimento de' indica que algo é prejudicado ou preterido em favor de outra coisa." },
+                            { q: "O conectivo 'Como consequência direta dessa lógica', que inicia o segundo parágrafo, estabelece relação de:", options: ["Oposição.", "Causalidade / consequência.", "Temporalidade.", "Concessão.", "Finalidade."], correct: 1, explanation: "Articula os efeitos (bolhas informacionais) decorrentes da programação algorítmica descrita antes." },
+                            { q: "Qual é a função do travessão duplo em '— como indignação, medo ou euforia —'?", options: ["Indicar mudança de interlocutor em um diálogo.", "Isolar uma enumeração explicativa que exemplifica as emoções intensas.", "Marcar o fim do parágrafo.", "Substituir uma citação direta.", "Corrigir um erro de digitação."], correct: 1, explanation: "Os travessões intercalam exemplos esclarecedores no interior do período." },
+                            { q: "No último parágrafo, o autor considera que soluções puramente individuais são:", options: ["Suficientes para resolver todo o problema digital.", "Insuficientes, sendo necessárias políticas educacionais e regulação transparente.", "Totalmente inúteis e proibidas.", "Mais eficazes que qualquer ação escolar.", "A única alternativa viável."], correct: 1, explanation: "O texto afirma que superar o impasse 'exige mais do que escolhas individuais de desconexão'." },
+                            { q: "A proposta de 'educação midiática nas escolas' visa principalmente:", options: ["Substituir todas as disciplinas por aulas de informática.", "Capacitar os estudantes a checar fontes e entender como os algoritmos operam.", "Proibir o acesso de adolescentes à internet.", "Ensinar programação avançada para criar redes sociais.", "Incentivar o compartilhamento rápido sem leitura."], correct: 1, explanation: "O objetivo explícito é capacitar jovens a verificar fontes e compreender algoritmos." },
+                            { q: "No trecho 'assegurar que a tecnologia fortaleça — e não corroa — a cidadania', o verbo CORROER foi usado em sentido:", options: ["Literal, referindo-se à ferrugem de metais.", "Figurado, significando desgastar ou enfraquecer gradualmente.", "Jurídico, indicando aprovação de lei.", "Matemático, expressando divisão.", "Coloquial, sem relação com o tema."], correct: 1, explanation: "Metáfora que expressa o desgaste gradual dos valores cidadãos e democráticos." },
+                            { q: "A expressão 'isolamento cognitivo' remete à ideia de:", options: ["Falta de contato físico com familiares.", "Fechamento mental a perspectivas diferentes das próprias convicções.", "Dificuldade técnica de acesso ao Wi-Fi.", "Estudo solitário em bibliotecas.", "Esquecimento de fatos históricos."], correct: 1, explanation: "Refere-se ao enclausuramento intelectual dentro das próprias crenças." },
+                            { q: "Qual estrutura textual predominante organiza o texto lido?", options: ["Narrativa literária com clímax e desfecho.", "Dissertação-argumentativa (contextualização, problematização e proposta de solução).", "Poema lírico em prosa.", "Manual técnico de instruções.", "Crônica humorística."], correct: 1, explanation: "O texto segue a arquitetura dissertativo-argumentativa clássica." },
+                            { q: "O termo 'tais mecanismos', no primeiro parágrafo, retoma por coesão referencial:", options: ["Os usuários das plataformas.", "Os sistemas algorítmicos sofisticados.", "As emoções intensas.", "Os pesquisadores.", "As escolas."], correct: 1, explanation: "Retoma diretamente 'sistemas algorítmicos sofisticados' mencionado na frase anterior." },
+                            { q: "Infere-se da leitura que a 'aparente gratuidade' das redes sociais:", options: ["Significa que as empresas não visam lucro.", "Oculta um modelo de negócios baseado na captura e monetização da atenção e dos dados.", "Garante neutralidade editorial absoluta.", "É financiada por doações anônimas.", "Dispensa qualquer tipo de publicidade."], correct: 1, explanation: "Ao chamar a gratuidade de 'aparente', o texto sugere que o usuário paga com seu tempo e atenção." },
+                            { q: "A tese central defendida ao longo do texto é que:", options: ["A democracia moderna funciona melhor sem debate público.", "A lógica algorítmica das redes cria bolhas que ameaçam a democracia, exigindo educação midiática e regulação.", "Os usuários devem abandonar definitivamente qualquer tecnologia.", "Emoções humanas não influenciam o comportamento online.", "As escolas não têm papel na formação digital dos jovens."], correct: 1, explanation: "Sintetiza a problematização (algoritmos e bolhas) e os caminhos apontados na conclusão." }
+                        ]
+                    },
+                    {
+                        title: "A Invisibilidade do Trabalho de Cuidado e a Desigualdade Social",
+                        source: "Texto adaptado - Observatório de Políticas Públicas e Sociedade (Ensino Médio)",
+                        passage: "Toda sociedade depende cotidianamente de um conjunto de atividades essenciais para sua reprodução e bem-estar: cuidar de crianças, assistir idosos, zelar por pessoas com deficiência e manter o ambiente doméstico organizado. Embora esse trabalho de cuidado sustente a própria economia — permitindo que milhões de trabalhadores atuem no mercado formal —, ele permanece historicamente invisibilizado e desvalorizado.\n\nNo Brasil, dados demográficos revelam que essa sobrecarga recai de forma marcadamente desigual sobre as mulheres, sobretudo as negras e periféricas. Por ser frequentemente realizado de maneira não remunerada no âmbito familiar ou em condições precarizadas, o trabalho de cuidado limita o tempo disponível para a qualificação profissional, a participação política e a ascensão econômica dessas cidadãs, perpetuando ciclos intergeracionais de desigualdade.\n\nReconhecer o cuidado como pilar estruturante da vida social demanda uma transformação cultural e institucional profunda. É fundamental ampliar a rede pública de creches e centros-dia para idosos, fomentar políticas de corresponsabilidade familiar entre homens e mulheres e valorizar profissionalmente os trabalhadores do setor, convertendo uma tarefa antes silenciada em direito social compartilhado.",
+                        questions: [
+                            { q: "Qual é o paradoxo apontado no primeiro parágrafo sobre o trabalho de cuidado?", options: ["É uma atividade dispensável, mas muito bem remunerada.", "Sustenta o funcionamento da economia, mas permanece invisibilizado e desvalorizado.", "É realizado apenas por empresas privadas de tecnologia.", "Não exige esforço físico nem emocional.", "Substitui completamente o trabalho industrial."], correct: 1, explanation: "O texto destaca que, embora sustente a economia, o trabalho de cuidado é historicamente invisibilizado." },
+                            { q: "Segundo o segundo parágrafo, qual grupo social sofre mais intensamente com a sobrecarga do trabalho de cuidado no Brasil?", options: ["Jovens universitários de classe alta.", "Mulheres, especialmente as negras e periféricas.", "Trabalhadores aposentados do setor financeiro.", "Empresários do setor de serviços.", "Estudantes estrangeiros."], correct: 1, explanation: "O segundo parágrafo aponta explicitamente as mulheres, sobretudo negras e periféricas." },
+                            { q: "Quais consequências a sobrecarga do cuidado não remunerado provoca na vida dessas mulheres?", options: ["Aumento imediato de renda e tempo livre.", "Limitação do tempo para qualificação profissional, participação política e ascensão econômica.", "Facilidade de acesso a cargos de liderança.", "Redução das responsabilidades familiares.", "Isenção de impostos."], correct: 1, explanation: "O texto enumera a restrição à qualificação, à política e à ascensão econômica." },
+                            { q: "No trecho 'perpetuando ciclos intergeracionais de desigualdade', a palavra INTERGERACIONAIS significa:", options: ["Que duram apenas alguns dias.", "Que se transmitem e se mantêm de uma geração para outra.", "Que ocorrem exclusivamente entre crianças.", "Que foram superados no século passado.", "Que dependem de avanços tecnológicos."], correct: 1, explanation: "Intergeracional refere-se ao que atravessa diferentes gerações de uma mesma família ou grupo." },
+                            { q: "O conectivo 'Embora', que inicia o segundo período do texto, estabelece uma relação semântica de:", options: ["Causa.", "Concessão.", "Finalidade.", "Proporção.", "Alternância."], correct: 1, explanation: "'Embora' contrapõe a importância econômica do cuidado à sua desvalorização social." },
+                            { q: "Por que o autor afirma que o trabalho de cuidado 'sustenta a própria economia'?", options: ["Porque gera lucros diretos na bolsa de valores.", "Porque garante as condições básicas para que outras pessoas possam trabalhar fora de casa.", "Porque é totalmente automatizado.", "Porque não envolve relações humanas.", "Porque elimina o desemprego."], correct: 1, explanation: "Sem quem cuide das crianças, dos idosos e do lar, a força de trabalho não consegue atuar no mercado." },
+                            { q: "No terceiro parágrafo, a expressão 'corresponsabilidade familiar' defende que:", options: ["Apenas o Estado deve cuidar das famílias.", "Homens e mulheres devem dividir de forma equilibrada as tarefas domésticas e de cuidado.", "As crianças devem trabalhar desde cedo.", "As escolas devem substituir totalmente as famílias.", "O cuidado deve permanecer exclusivo das mulheres."], correct: 1, explanation: "O texto propõe políticas de corresponsabilidade entre homens e mulheres." },
+                            { q: "Quais políticas públicas são sugeridas no último parágrafo para enfrentar o problema?", options: ["Privatização de todas as escolas.", "Ampliação de creches públicas, centros-dia para idosos e valorização profissional do setor.", "Redução do salário mínimo.", "Extinção dos direitos trabalhistas.", "Criação de impostos sobre famílias."], correct: 1, explanation: "Essas medidas estão detalhadas no segundo período do último parágrafo." },
+                            { q: "O termo 'pilar estruturante', no início do terceiro parágrafo, caracteriza o trabalho de cuidado como:", options: ["Um detalhe secundário da vida moderna.", "Uma base indispensável sobre a qual a sociedade se apoia.", "Um obstáculo ao crescimento econômico.", "Uma tradição ultrapassada.", "Uma atividade restrita ao lazer."], correct: 1, explanation: "Pilar estruturante indica algo essencial para a sustentação da estrutura social." },
+                            { q: "No trecho 'convertendo uma tarefa antes silenciada em direito social compartilhado', observa-se a defesa de:", options: ["Manter o trabalho doméstico na informalidade.", "Dar visibilidade institucional e proteção social às atividades de cuidado.", "Proibir o trabalho remunerado de cuidadores.", "Transferir toda a responsabilidade aos idosos.", "Ignorar os dados demográficos."], correct: 1, explanation: "Defende transformar uma atividade invisível em política pública e direito social." },
+                            { q: "O pronome 'ele', em 'ele permanece historicamente invisibilizado', retoma:", options: ["O mercado formal.", "O trabalho de cuidado.", "O ambiente doméstico.", "O bem-estar.", "O Brasil."], correct: 1, explanation: "Retoma o sujeito 'esse trabalho de cuidado' da oração anterior." },
+                            { q: "A linguagem empregada no texto caracteriza-se pelo predomínio da:", options: ["Variante coloquial com gírias regionais.", "Norma culta formal, objetiva e analítica.", "Linguagem poética cheia de rimas.", "Oralidade informal típica de conversas rápidas.", "Terminologia exclusivamente médica."], correct: 1, explanation: "O texto utiliza registro culto formal próprio de artigos sociológicos e dissertativos." },
+                            { q: "Infere-se do texto que a desvalorização do trabalho de cuidado possui raízes:", options: ["Puramente climáticas.", "Históricas e culturais, ligadas à divisão desigual de papéis de gênero.", "Exclusivamente biológicas.", "Recentes, surgidas apenas com a internet.", "Inexistentes no Brasil."], correct: 1, explanation: "O texto menciona que o fenômeno é histórico e exige transformação cultural e institucional." },
+                            { q: "Qual relação lógica existe entre o 2º e o 3º parágrafo?", options: ["O 2º diagnostica a desigualdade no Brasil e o 3º apresenta caminhos de superação.", "O 3º nega os dados apresentados no 2º.", "Ambos repetem exatamente as mesmas frases.", "O 2º trata de meio ambiente e o 3º de esportes.", "Não há conexão argumentativa entre eles."], correct: 0, explanation: "Segue a progressão clássica de problematização seguida de propostas de intervenção." },
+                            { q: "A tese central do texto pode ser resumida na afirmação de que:", options: ["O trabalho de cuidado é uma questão privada sem impacto econômico.", "Valorizar e compartilhar socialmente o trabalho de cuidado é indispensável para reduzir desigualdades.", "Apenas políticas individuais resolvem a sobrecarga feminina.", "O mercado formal não depende da organização doméstica.", "As creches públicas são desnecessárias nas grandes cidades."], correct: 1, explanation: "Sintetiza o argumento central defendido da introdução à conclusão." }
+                        ]
+                    }
                 ]
             };
+
+            const list = banks[stageKey];
+            if (forceAlternate && appState.currentReadingIndex >= 0) {
+                appState.currentReadingIndex = (appState.currentReadingIndex + 1) % list.length;
+            } else if (appState.currentReadingIndex < 0) {
+                appState.currentReadingIndex = Math.floor(Math.random() * list.length);
+            }
+            return list[appState.currentReadingIndex];
         }
     </script>
 </body>
