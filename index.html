@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Produtor Textual">
-    <title>Produtor Textual - Treino e Avaliação de Redação</title>
+    <title>Produtor Textual - Preparatório ENEM e Interpretação</title>
     
     <!-- Manifesto PWA e Ícones -->
     <link rel="manifest" id="pwa-manifest-link" href="./manifest.json">
@@ -25,7 +25,7 @@
     <!-- Ícones Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Biblioteca jsPDF para gerar PDF da redação e feedback -->
+    <!-- Biblioteca jsPDF para gerar PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
@@ -42,12 +42,6 @@
                         inset 0 2px 0 rgba(255, 255, 255, 0.9);
             border: 1px solid rgba(226, 232, 240, 0.9);
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-        }
-        .card-3d:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 20px 35px -10px rgba(79, 70, 229, 0.22), 
-                        0 8px 15px -3px rgba(15, 23, 42, 0.06),
-                        inset 0 2px 0 rgba(255, 255, 255, 1);
         }
 
         .btn-3d-primary {
@@ -79,10 +73,10 @@
         }
 
         .fade-in {
-            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
@@ -90,8 +84,8 @@
             border: 4px solid rgba(99, 102, 241, 0.2);
             border-left-color: #4f46e5;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             animation: spin 0.9s linear infinite;
         }
         @keyframes spin {
@@ -102,18 +96,18 @@
 <body class="text-slate-800 min-h-screen flex flex-col">
 
     <!-- BANNER DE INSTALAÇÃO NO PRIMEIRO ACESSO -->
-    <div id="install-banner" class="bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-slate-950 px-4 py-2.5 shadow-md z-50">
+    <div id="install-banner" class="bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-slate-950 px-4 py-2 shadow-md z-50">
         <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2.5">
+            <div class="flex items-center space-x-2">
                 <div class="bg-white/90 p-1.5 rounded-xl shadow-sm flex-shrink-0">
                     <i data-lucide="smartphone" class="w-4 h-4 text-indigo-700"></i>
                 </div>
-                <p class="text-xs sm:text-sm font-extrabold leading-tight text-white drop-shadow-sm">
-                    Instale o Produtor Textual como aplicativo no seu celular!
+                <p class="text-xs font-extrabold leading-tight text-white drop-shadow-sm">
+                    Instale o Produtor Textual no seu celular!
                 </p>
             </div>
             <div class="flex items-center space-x-1.5 flex-shrink-0">
-                <button type="button" onclick="triggerInstallApp()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-md transition flex items-center space-x-1">
+                <button type="button" onclick="triggerInstallApp()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-3 py-1.5 rounded-full shadow-md transition flex items-center space-x-1">
                     <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
                     <span>Instalar App</span>
                 </button>
@@ -124,12 +118,12 @@
         </div>
     </div>
 
-    <!-- CABEÇALHO PRINCIPAL -->
+    <!-- CABEÇALHO PRINCIPAL COM MENU HAMBÚRGUER -->
     <header class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-700 text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
-            <div class="flex items-center space-x-3 cursor-pointer" onclick="resetToHome()">
-                <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md p-1 shadow-inner border border-white/30 flex items-center justify-center">
-                    <svg viewBox="0 0 120 120" class="w-9 h-9 drop-shadow">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5 cursor-pointer" onclick="resetToHome()">
+                <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md p-1 shadow-inner border border-white/30 flex items-center justify-center flex-shrink-0">
+                    <svg viewBox="0 0 120 120" class="w-8 h-8 drop-shadow">
                         <defs>
                             <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
                                 <stop offset="0%" stop-color="#fde047"/>
@@ -145,29 +139,88 @@
                     </svg>
                 </div>
                 <div>
-                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight leading-none">Produtor Textual</h1>
-                    <span class="text-xs text-indigo-100 font-medium">Desafios e correção real</span>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none">Produtor Textual</h1>
+                    <span class="text-[11px] text-indigo-100 font-semibold">Preparatório ENEM Progressivo</span>
                 </div>
             </div>
             
             <div class="flex items-center space-x-2">
-                <button id="change-grade-btn" onclick="resetToHome()" class="hidden bg-white/20 hover:bg-white/30 border border-white/30 text-xs font-bold px-3 py-1.5 rounded-full transition flex items-center space-x-1 backdrop-blur-sm">
+                <button id="change-grade-btn" onclick="resetToHome()" class="hidden bg-white/20 hover:bg-white/30 border border-white/30 text-[11px] font-bold px-2.5 py-1.5 rounded-full transition flex items-center space-x-1 backdrop-blur-sm">
                     <span id="current-grade-badge">Série</span>
-                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 ml-0.5"></i>
+                </button>
+
+                <!-- BOTÃO MENU HAMBÚRGUER -->
+                <button type="button" onclick="toggleNavDrawer()" aria-label="Abrir menu" class="bg-white/20 hover:bg-white/30 border border-white/30 p-2 rounded-xl transition flex items-center justify-center">
+                    <i data-lucide="menu" class="w-5 h-5 text-white"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- CONTAINER PRINCIPAL -->
-    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-4 flex flex-col">
+    <!-- GAVETA DO MENU HAMBÚRGUER -->
+    <div id="nav-drawer-overlay" onclick="closeNavDrawer()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden"></div>
+    <aside id="nav-drawer" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-700 text-white p-5 flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-200">Menu Principal</span>
+                <h3 class="font-extrabold text-base">Produtor Textual</h3>
+            </div>
+            <button type="button" onclick="closeNavDrawer()" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
 
-        <!-- TELA 1: SELEÇÃO DE SÉRIE (SEM ESPAÇO EM BRANCO EXCESSIVO) -->
-        <section id="step-grade" class="fade-in max-w-md mx-auto w-full space-y-4 pt-2 pb-4">
-            <div class="text-center space-y-2.5">
-                <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 shadow-xl shadow-indigo-500/25 floating-icon">
+        <div class="p-4 space-y-2 flex-grow">
+            <div id="drawer-student-info" class="bg-indigo-50 border border-indigo-100 rounded-2xl p-3 mb-3 text-xs">
+                <p class="font-extrabold text-indigo-900" id="drawer-student-name">Aluno(a): Não informado</p>
+                <p class="text-indigo-600 font-semibold mt-0.5" id="drawer-student-grade">Série: Selecione na tela inicial</p>
+            </div>
+
+            <button type="button" onclick="navigateFromMenu('essay')" class="w-full text-left p-3.5 rounded-2xl hover:bg-indigo-50 border border-slate-100 flex items-center space-x-3 transition group">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
+                    <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="font-extrabold text-slate-800 text-sm">Redação (Foco ENEM)</p>
+                    <p class="text-[11px] text-slate-500">Tema guiado ou tema livre</p>
+                </div>
+            </button>
+
+            <button type="button" onclick="navigateFromMenu('reading')" class="w-full text-left p-3.5 rounded-2xl hover:bg-purple-50 border border-slate-100 flex items-center space-x-3 transition group">
+                <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition">
+                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="font-extrabold text-slate-800 text-sm">Interpretação de Texto</p>
+                    <p class="text-[11px] text-slate-500">Texto + 15 questões estilo ENEM</p>
+                </div>
+            </button>
+
+            <button type="button" onclick="navigateFromMenu('home')" class="w-full text-left p-3.5 rounded-2xl hover:bg-slate-50 border border-slate-100 flex items-center space-x-3 transition group">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center group-hover:bg-slate-700 group-hover:text-white transition">
+                    <i data-lucide="user-cog" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="font-extrabold text-slate-800 text-sm">Alterar Nome ou Série</p>
+                    <p class="text-[11px] text-slate-500">Configurar perfil para o PDF</p>
+                </div>
+            </button>
+        </div>
+
+        <div class="p-4 border-t border-slate-100 text-center">
+            <p class="text-[11px] text-slate-400">Rumo à nota 1000 no ENEM</p>
+        </div>
+    </aside>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-3.5 flex flex-col">
+
+        <!-- TELA 1: IDENTIFICAÇÃO DO ALUNO + SELEÇÃO DE SÉRIE -->
+        <section id="step-grade" class="fade-in max-w-md mx-auto w-full space-y-3.5 pt-1 pb-3">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 mx-auto rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 shadow-lg shadow-indigo-500/20 floating-icon">
                     <div class="w-full h-full bg-white rounded-[22px] flex items-center justify-center">
-                        <svg viewBox="0 0 120 120" class="w-11 h-11">
+                        <svg viewBox="0 0 120 120" class="w-10 h-10">
                             <defs>
                                 <linearGradient id="heroPencil" x1="0" y1="0" x2="1" y2="1">
                                     <stop offset="0%" stop-color="#f59e0b"/>
@@ -185,24 +238,34 @@
                 </div>
 
                 <div>
-                    <span class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                        Passo 1 de 3
+                    <span class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[10px] font-extrabold px-3 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
+                        Treino Progressivo ENEM
                     </span>
-                    <h2 class="text-2xl font-extrabold text-slate-900 mt-1.5 tracking-tight">Em qual série você está?</h2>
-                    <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Escolha seu ano escolar para receber temas exclusivos e ajustados à sua idade.</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">Prepare-se para o ENEM</h2>
+                    <p class="text-slate-500 text-xs mt-0.5">Informe seu nome e série para treinar redação dissertativa e interpretação de texto.</p>
                 </div>
             </div>
 
-            <div class="card-3d p-5 rounded-3xl space-y-4">
-                <div class="space-y-1.5">
+            <div class="card-3d p-4 sm:p-5 rounded-3xl space-y-3.5">
+                <!-- CAMPO NOME DO ALUNO PARA SAIR NO PDF -->
+                <div class="space-y-1">
+                    <label for="student-name-input" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-600">
+                        Seu Nome Completo (para o PDF)
+                    </label>
+                    <input type="text" id="student-name-input" placeholder="Digite seu nome..."
+                        class="w-full bg-slate-50 border-2 border-indigo-100 focus:border-indigo-500 focus:bg-white rounded-2xl px-4 py-3 text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none transition">
+                </div>
+
+                <!-- SELEÇÃO DE SÉRIE -->
+                <div class="space-y-1">
                     <label for="grade-select" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-600">
-                        Selecione sua Série / Ano Escolar
+                        Sua Série / Ano Escolar
                     </label>
                     <div class="relative">
-                        <select id="grade-select" class="w-full appearance-none bg-slate-50 border-2 border-indigo-200 hover:border-indigo-400 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-3.5 pr-11 text-sm sm:text-base font-bold text-slate-800 focus:outline-none transition cursor-pointer shadow-inner">
-                            <option value="" disabled selected>Toque aqui para escolher...</option>
+                        <select id="grade-select" class="w-full appearance-none bg-slate-50 border-2 border-indigo-200 hover:border-indigo-400 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-3 pr-11 text-sm font-bold text-slate-800 focus:outline-none transition cursor-pointer shadow-inner">
+                            <option value="" disabled selected>Toque para escolher sua série...</option>
                             
-                            <optgroup label="Ensino Fundamental I (Anos Iniciais)">
+                            <optgroup label="Ensino Fundamental I (Base Argumentativa)">
                                 <option value="1EF" data-label="1º Ano - Fundamental">1º Ano do Ensino Fundamental</option>
                                 <option value="2EF" data-label="2º Ano - Fundamental">2º Ano do Ensino Fundamental</option>
                                 <option value="3EF" data-label="3º Ano - Fundamental">3º Ano do Ensino Fundamental</option>
@@ -210,143 +273,165 @@
                                 <option value="5EF" data-label="5º Ano - Fundamental">5º Ano do Ensino Fundamental</option>
                             </optgroup>
 
-                            <optgroup label="Ensino Fundamental II (Anos Finais)">
+                            <optgroup label="Ensino Fundamental II (Transição Dissertativa)">
                                 <option value="6EF" data-label="6º Ano - Fundamental">6º Ano do Ensino Fundamental</option>
                                 <option value="7EF" data-label="7º Ano - Fundamental">7º Ano do Ensino Fundamental</option>
                                 <option value="8EF" data-label="8º Ano - Fundamental">8º Ano do Ensino Fundamental</option>
                                 <option value="9EF" data-label="9º Ano - Fundamental">9º Ano do Ensino Fundamental</option>
                             </optgroup>
 
-                            <optgroup label="Ensino Médio">
+                            <optgroup label="Ensino Médio (Padrão ENEM Rigoroso)">
                                 <option value="1EM" data-label="1º Ano - Ensino Médio">1º Ano do Ensino Médio</option>
                                 <option value="2EM" data-label="2º Ano - Ensino Médio">2º Ano do Ensino Médio</option>
                                 <option value="3EM" data-label="3º Ano - Ensino Médio">3º Ano do Ensino Médio</option>
                             </optgroup>
                         </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-indigo-600">
-                            <div class="bg-indigo-100 p-1.5 rounded-xl">
-                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-indigo-600">
+                            <div class="bg-indigo-100 p-1 rounded-lg">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <button type="button" onclick="confirmGradeSelection()" class="w-full btn-3d-primary text-white font-extrabold text-base py-3.5 rounded-2xl flex items-center justify-center space-x-2">
-                    <span>Ver Tema de Hoje</span>
-                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
-                </button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" onclick="confirmGradeSelection('essay')" class="w-full btn-3d-primary text-white font-extrabold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
+                        <i data-lucide="pen-tool" class="w-4 h-4 text-amber-300"></i>
+                        <span>Treinar Redação</span>
+                    </button>
+
+                    <button type="button" onclick="confirmGradeSelection('reading')" class="w-full card-3d hover:bg-purple-50 border-purple-200 text-purple-800 font-extrabold text-sm py-3 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
+                        <i data-lucide="book-open-check" class="w-4 h-4 text-purple-600"></i>
+                        <span>Interpretação (15 Q)</span>
+                    </button>
+                </div>
             </div>
         </section>
 
-        <!-- TELA 2: TEMA ÚNICO COMPACTO (TUDO À VISTA SEM ROLAGEM) -->
-        <section id="step-topics" class="hidden fade-in space-y-3">
+        <!-- TELA 2: TEMA ÚNICO COMPACTO + OPÇÃO DE TEMA LIVRE (SEM ROLAGEM) -->
+        <section id="step-topics" class="hidden fade-in space-y-2.5">
             <div class="flex items-center justify-between">
                 <button type="button" onclick="resetToHome()" class="bg-white px-3 py-1.5 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
-                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 mr-1"></i> Trocar série
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 mr-1"></i> Início
                 </button>
-                <div class="flex items-center space-x-2">
-                    <span id="topic-grade-label" class="text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-full"></span>
-                    <span class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
-                        Passo 2 de 3
+                <div class="flex items-center space-x-1.5">
+                    <span id="topic-grade-label" class="text-[11px] font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-full"></span>
+                    <span class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
+                        Proposta ENEM
                     </span>
                 </div>
             </div>
 
             <div id="topics-loader" class="py-10 flex flex-col items-center justify-center space-y-3">
                 <div class="spinner"></div>
-                <p class="text-sm font-bold text-indigo-600 animate-pulse">Preparando tema para sua série...</p>
+                <p class="text-sm font-bold text-indigo-600 animate-pulse">Gerando proposta no padrão ENEM...</p>
             </div>
 
-            <div id="single-topic-container" class="hidden space-y-3">
+            <div id="single-topic-container" class="hidden space-y-2.5">
                 <div id="single-topic-card"></div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+                <div class="space-y-2">
                     <button type="button" onclick="startWritingCurrentTopic()" class="w-full btn-3d-primary text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
                         <i data-lucide="pen-tool" class="w-4 h-4 text-amber-300"></i>
-                        <span>Escrever sobre este tema</span>
+                        <span>Dissertar sobre este Tema</span>
                     </button>
 
-                    <button type="button" onclick="generateAnotherTopic()" class="w-full card-3d hover:bg-slate-50 text-slate-700 font-extrabold text-xs sm:text-sm py-3 px-4 rounded-2xl flex items-center justify-center space-x-2">
-                        <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-600"></i>
-                        <span>Gerar novo tema</span>
-                    </button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="generateAnotherTopic()" class="w-full card-3d hover:bg-slate-50 text-slate-700 font-extrabold text-xs py-3 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-indigo-600"></i>
+                            <span>Gerar Novo Tema</span>
+                        </button>
+
+                        <button type="button" onclick="startFreeTopicWriting()" class="w-full card-3d hover:bg-purple-50 border-purple-200 text-purple-800 font-extrabold text-xs py-3 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
+                            <i data-lucide="feather" class="w-3.5 h-3.5 text-purple-600"></i>
+                            <span>Tema Livre</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- TELA 3: PRODUÇÃO DA REDAÇÃO -->
-        <section id="step-write" class="hidden fade-in space-y-4">
+        <!-- TELA 3: PRODUÇÃO DA REDAÇÃO (COM MÍNIMO E MÁXIMO DE PALAVRAS) -->
+        <section id="step-write" class="hidden fade-in space-y-3.5">
             <div class="flex items-center justify-between">
-                <button type="button" onclick="backToTopics()" class="bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
-                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5"></i> Voltar ao tema
+                <button type="button" onclick="backToTopics()" class="bg-white px-3 py-1.5 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 mr-1"></i> Voltar ao tema
                 </button>
-                <span class="bg-indigo-600 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm">Passo 3 de 3</span>
+                <span class="bg-indigo-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">Redação ENEM</span>
             </div>
 
-            <div class="card-3d border-l-4 border-l-indigo-600 rounded-2xl p-3.5 space-y-1">
-                <span class="inline-block bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md" id="selected-topic-genre">Gênero Textual</span>
-                <h3 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug" id="selected-topic-title">Título do Tema</h3>
+            <!-- CARD DO TEMA (OU CAMPO PARA DIGITAR O TEMA LIVRE) -->
+            <div id="guided-topic-box" class="card-3d border-l-4 border-l-indigo-600 rounded-2xl p-3.5 space-y-1">
+                <span class="inline-block bg-indigo-100 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md" id="selected-topic-genre">Dissertativo-Argumentativo (ENEM)</span>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug" id="selected-topic-title">Título do Tema</h3>
                 <p class="text-xs text-slate-600 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
+            </div>
+
+            <div id="free-topic-box" class="hidden card-3d border-l-4 border-l-purple-600 rounded-2xl p-3.5 space-y-1.5">
+                <span class="inline-block bg-purple-100 text-purple-700 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md">Tema Livre Dissertativo</span>
+                <input type="text" id="free-topic-input" placeholder="Digite aqui o tema sobre o qual você vai dissertar..."
+                    spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+                    class="w-full bg-purple-50/60 border border-purple-200 focus:border-purple-500 focus:bg-white rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none">
             </div>
 
             <div id="mode-text" class="space-y-3">
                 <div class="card-3d rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-400 transition">
                     <input type="text" id="essay-title-input"
-                        placeholder="Título da sua redação (opcional)..."
+                        placeholder="Título da sua redação (opcional no ENEM)..."
                         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false"
-                        class="w-full px-4 py-3 border-b border-slate-100 text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none bg-indigo-50/40">
+                        class="w-full px-4 py-2.5 border-b border-slate-100 text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none bg-indigo-50/40">
                     
                     <textarea id="essay-textarea" rows="10"
-                        placeholder="Comece a escrever sua redação aqui... Use a tecla Enter para pular para a linha de baixo."
+                        placeholder="Escreva sua redação estruturada (Introdução com tese, Desenvolvimento com argumentos e Conclusão com proposta de intervenção)..."
                         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false"
                         class="w-full p-4 text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none resize-y leading-relaxed bg-white"></textarea>
                     
-                    <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2 text-xs font-bold text-slate-500">
+                    <div class="bg-slate-50 px-3.5 py-2 border-t border-slate-100 flex flex-wrap justify-between items-center gap-1.5 text-[11px] font-bold text-slate-500">
                         <span id="word-count" class="text-indigo-700">0 palavras</span>
-                        <span id="expected-words-label" class="bg-indigo-100/80 text-indigo-800 px-2.5 py-0.5 rounded-full text-[11px]">Média esperada: ~60 palavras</span>
-                        <span id="char-count" class="text-slate-400">0 caracteres</span>
+                        <span id="expected-words-label" class="bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">Mín: 180 | Máx: 320 palavras</span>
+                        <span id="char-count" class="text-slate-400">0 carac.</span>
                     </div>
                 </div>
             </div>
 
             <button type="button" onclick="submitEssay()" id="submit-btn" class="w-full btn-3d-emerald text-white font-extrabold text-base py-3.5 rounded-2xl flex items-center justify-center space-x-2">
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                <span>Corrigir Minha Redação Agora</span>
+                <span>Avaliar Redação (Critério ENEM)</span>
             </button>
         </section>
 
-        <!-- TELA 4: FEEDBACK E CORREÇÃO DETALHADA -->
-        <section id="step-result" class="hidden fade-in space-y-5 pb-8">
+        <!-- TELA 4: FEEDBACK E CORREÇÃO DETALHADA (PADRÃO ENEM) -->
+        <section id="step-result" class="hidden fade-in space-y-4 pb-8">
             <div id="correction-loader" class="py-16 flex flex-col items-center justify-center text-center space-y-4">
                 <div class="spinner"></div>
                 <div class="space-y-1">
-                    <h3 class="font-extrabold text-slate-800 text-lg">Lendo e avaliando sua redação...</h3>
-                    <p class="text-xs text-slate-500 max-w-xs mx-auto">Analisando ortografia, estrutura, coerência e adequação ao tema proposto.</p>
+                    <h3 class="font-extrabold text-slate-800 text-lg">Avaliando nas 5 competências do ENEM...</h3>
+                    <p class="text-xs text-slate-500 max-w-xs mx-auto">Verificando norma culta, tese, argumentação, coesão, proposta de intervenção e limites de palavras.</p>
                 </div>
             </div>
 
-            <div id="correction-content" class="hidden space-y-5">
-                <div id="score-card" class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden transition-colors">
+            <div id="correction-content" class="hidden space-y-4">
+                <div id="score-card" class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl p-5 shadow-xl relative overflow-hidden transition-colors">
                     <div class="relative z-10 flex items-center justify-between gap-3">
                         <div class="space-y-1">
-                            <span class="bg-white/20 text-xs font-extrabold px-3 py-1 rounded-full">Avaliação Concluída</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold leading-tight pt-1" id="result-headline">Diagnóstico do Texto</h2>
-                            <p class="text-white/90 text-xs sm:text-sm" id="result-encouragement">Resumo da avaliação.</p>
+                            <span class="bg-white/20 text-[11px] font-extrabold px-3 py-0.5 rounded-full">Correção Padrão ENEM</span>
+                            <h2 class="text-lg sm:text-xl font-extrabold leading-tight pt-1" id="result-headline">Diagnóstico do Texto</h2>
+                            <p class="text-white/90 text-xs" id="result-encouragement">Resumo da avaliação.</p>
                         </div>
-                        <div id="score-badge" class="bg-white text-indigo-700 rounded-2xl p-3.5 text-center shadow-lg min-w-[86px] flex-shrink-0">
+                        <div id="score-badge" class="bg-white text-indigo-700 rounded-2xl p-3 text-center shadow-lg min-w-[84px] flex-shrink-0">
                             <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Nota</span>
-                            <span class="text-2xl sm:text-3xl font-black" id="result-score">0.0</span>
+                            <span class="text-2xl font-black" id="result-score">0.0</span>
                         </div>
                     </div>
 
-                    <div class="relative z-10 mt-4 pt-3.5 border-t border-white/20 flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs text-white/90 font-semibold">Escutar ou salvar relatório:</span>
+                    <div class="relative z-10 mt-4 pt-3 border-t border-white/20 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs text-white/90 font-semibold">Áudio e Relatório:</span>
                         <div class="flex items-center gap-2">
-                            <button type="button" id="listen-feedback-btn" onclick="toggleFeedbackAudio()" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-95 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-md transition flex items-center space-x-1.5">
+                            <button type="button" id="listen-feedback-btn" onclick="toggleFeedbackAudio()" class="bg-white text-slate-900 hover:bg-slate-100 active:scale-95 text-xs font-extrabold px-3 py-2 rounded-xl shadow-md transition flex items-center space-x-1.5">
                                 <i data-lucide="volume-2" id="listen-icon" class="w-4 h-4 text-indigo-600"></i>
                                 <span id="listen-text">Ouvir Feedback</span>
                             </button>
-                            <button type="button" onclick="downloadEssayPdf()" class="bg-amber-400 text-slate-950 hover:bg-amber-300 active:scale-95 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-md transition flex items-center space-x-1.5">
+                            <button type="button" onclick="downloadEssayPdf()" class="bg-amber-400 text-slate-950 hover:bg-amber-300 active:scale-95 text-xs font-extrabold px-3 py-2 rounded-xl shadow-md transition flex items-center space-x-1.5">
                                 <i data-lucide="file-down" class="w-4 h-4 text-slate-900"></i>
                                 <span>Gerar PDF</span>
                             </button>
@@ -354,41 +439,105 @@
                     </div>
                 </div>
 
-                <div id="strengths-card" class="card-3d rounded-2xl p-5 border-l-4 border-l-emerald-500 space-y-3">
-                    <h3 class="font-extrabold text-emerald-700 flex items-center text-base">
-                        <i data-lucide="check-circle" class="w-5 h-5 mr-2 text-emerald-500"></i> Pontos positivos observados
+                <div id="strengths-card" class="card-3d rounded-2xl p-4 border-l-4 border-l-emerald-500 space-y-2.5">
+                    <h3 class="font-extrabold text-emerald-700 flex items-center text-sm sm:text-base">
+                        <i data-lucide="check-circle" class="w-4 h-4 mr-2 text-emerald-500"></i> Competências atendidas
                     </h3>
-                    <ul id="result-strengths" class="space-y-2 text-sm text-slate-700"></ul>
+                    <ul id="result-strengths" class="space-y-1.5 text-xs sm:text-sm text-slate-700"></ul>
                 </div>
 
-                <div class="card-3d rounded-2xl p-5 border-l-4 border-l-rose-500 space-y-3">
-                    <h3 class="font-extrabold text-rose-700 flex items-center text-base">
-                        <i data-lucide="alert-triangle" class="w-5 h-5 mr-2 text-rose-500"></i> Erros encontrados e o que melhorar
+                <div class="card-3d rounded-2xl p-4 border-l-4 border-l-rose-500 space-y-2.5">
+                    <h3 class="font-extrabold text-rose-700 flex items-center text-sm sm:text-base">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 mr-2 text-rose-500"></i> Desvios e pontos a melhorar (ENEM)
                     </h3>
-                    <ul id="result-improvements" class="space-y-2.5 text-sm text-slate-700"></ul>
+                    <ul id="result-improvements" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
                 </div>
 
-                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-5 border border-indigo-200 shadow-sm space-y-2">
-                    <h3 class="font-extrabold text-indigo-900 flex items-center text-sm">
-                        <i data-lucide="award" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Orientação Prática do Professor
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-4 border border-indigo-200 shadow-sm space-y-1.5">
+                    <h3 class="font-extrabold text-indigo-900 flex items-center text-xs sm:text-sm">
+                        <i data-lucide="award" class="w-4 h-4 mr-1.5 text-indigo-600"></i> Orientação Estratégica ENEM
                     </h3>
-                    <p id="result-golden-tip" class="text-sm text-indigo-950 leading-relaxed"></p>
+                    <p id="result-golden-tip" class="text-xs sm:text-sm text-indigo-950 leading-relaxed"></p>
                 </div>
 
-                <!-- BOTÃO DESTACADO PARA GERAR PDF COMPLETO DA REDAÇÃO E CORREÇÃO -->
-                <button type="button" onclick="downloadEssayPdf()" class="w-full bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold py-4 px-4 rounded-2xl shadow-lg flex items-center justify-center space-x-2 transition">
+                <button type="button" onclick="downloadEssayPdf()" class="w-full bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold text-sm py-3.5 px-4 rounded-2xl shadow-lg flex items-center justify-center space-x-2 transition">
                     <i data-lucide="file-down" class="w-5 h-5 text-amber-400"></i>
-                    <span>Baixar Resumo Completo em PDF</span>
+                    <span>Baixar Resumo Completo da Redação em PDF</span>
                 </button>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    <button type="button" onclick="generateAnotherTopicAndGo()" class="btn-3d-primary text-white font-extrabold py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="generateAnotherTopicAndGo()" class="btn-3d-primary text-white font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                        <span>Fazer Novo Tema</span>
+                        <span>Novo Tema</span>
                     </button>
-                    <button type="button" onclick="editCurrentEssay()" class="card-3d text-slate-800 font-extrabold py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
+                    <button type="button" onclick="editCurrentEssay()" class="card-3d text-slate-800 font-extrabold text-xs sm:text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center space-x-1.5">
                         <i data-lucide="edit-3" class="w-4 h-4 text-indigo-600"></i>
-                        <span>Reescrever e Melhorar Nota</span>
+                        <span>Reescrever Texto</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA 5: INTERPRETAÇÃO DE TEXTO (15 QUESTÕES ESTILO ENEM + PDF) -->
+        <section id="step-reading" class="hidden fade-in space-y-4 pb-10">
+            <div class="flex items-center justify-between">
+                <button type="button" onclick="resetToHome()" class="bg-white px-3 py-1.5 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 mr-1"></i> Início
+                </button>
+                <div class="flex items-center space-x-1.5">
+                    <span id="reading-grade-badge" class="text-[11px] font-extrabold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full"></span>
+                    <span class="bg-purple-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">15 Questões ENEM</span>
+                </div>
+            </div>
+
+            <div id="reading-loader" class="py-12 flex flex-col items-center justify-center space-y-3">
+                <div class="spinner"></div>
+                <p class="text-sm font-bold text-purple-700 animate-pulse">Gerando texto e 15 questões para sua série...</p>
+            </div>
+
+            <div id="reading-content" class="hidden space-y-4">
+                <!-- TEXTO BASE -->
+                <div class="card-3d rounded-3xl p-4 sm:p-5 border-t-4 border-t-purple-600 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="bg-purple-100 text-purple-800 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Texto para Interpretação</span>
+                        <button type="button" onclick="loadReadingExercise(true)" class="text-xs font-extrabold text-indigo-600 hover:text-indigo-800 flex items-center space-x-1">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>Outro Texto</span>
+                        </button>
+                    </div>
+                    <h2 id="reading-title" class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">Título do Texto</h2>
+                    <div id="reading-passage" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2.5 bg-slate-50/80 p-3.5 rounded-2xl border border-slate-100"></div>
+                    <p id="reading-source" class="text-[11px] text-slate-400 italic text-right"></p>
+                </div>
+
+                <!-- RESULTADO DO SIMULADO (EXIBIDO APÓS CORRIGIR AS 15 QUESTÕES) -->
+                <div id="reading-score-banner" class="hidden bg-gradient-to-br from-purple-600 to-indigo-700 text-white rounded-3xl p-5 shadow-xl space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <span class="bg-white/20 text-[11px] font-extrabold px-3 py-0.5 rounded-full">Resultado Interpretação</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold mt-1" id="reading-result-title">Desempenho no Simulado</h3>
+                            <p class="text-xs text-white/90" id="reading-result-desc">Confira abaixo o gabarito comentado de cada questão.</p>
+                        </div>
+                        <div class="bg-white text-purple-700 rounded-2xl p-3 text-center shadow-lg min-w-[84px]">
+                            <span class="block text-[10px] font-extrabold uppercase text-slate-400">Acertos</span>
+                            <span class="text-2xl font-black" id="reading-score-value">0/15</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="downloadReadingPdf()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm py-3 px-4 rounded-2xl shadow-md flex items-center justify-center space-x-2 transition">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span>Baixar PDF Completo (Texto + 15 Questões + Gabarito)</span>
+                    </button>
+                </div>
+
+                <!-- LISTA DAS 15 QUESTÕES -->
+                <div id="reading-questions-list" class="space-y-3.5"></div>
+
+                <!-- BOTÃO FINALIZAR INTERPRETAÇÃO -->
+                <div id="reading-submit-area" class="pt-1">
+                    <button type="button" onclick="gradeReadingQuestions()" class="w-full btn-3d-emerald text-white font-extrabold text-base py-3.5 rounded-2xl flex items-center justify-center space-x-2">
+                        <i data-lucide="check-square" class="w-5 h-5"></i>
+                        <span>Corrigir as 15 Questões</span>
                     </button>
                 </div>
             </div>
@@ -397,7 +546,7 @@
     </main>
 
     <!-- RODAPÉ DISCRETO COM LINK PARA O INSTAGRAM -->
-    <footer class="w-full py-4 px-4 text-center mt-auto">
+    <footer class="w-full py-3.5 px-4 text-center mt-auto">
         <p class="text-[11px] text-slate-400 font-medium">
             Criado por <a href="https://www.instagram.com/rochasoulmusic" target="_blank" rel="noopener noreferrer" class="text-indigo-500 hover:text-indigo-700 font-bold underline decoration-indigo-300 underline-offset-2 transition">@rochasoulmusic</a>
         </p>
@@ -448,31 +597,116 @@
         const apiKey = "";
 
         let appState = {
+            studentName: '',
             selectedGrade: null,
             topicPool: [],
             currentTopicIndex: 0,
             selectedTopic: null,
+            isFreeTopic: false,
             lastEssayTitle: '',
             lastEssayText: '',
             lastFeedback: null,
+            readingData: null,
+            readingAnswers: {},
+            readingGraded: false,
+            readingScore: 0,
             audioElement: null,
             isPlayingAudio: false,
             deferredPrompt: null
         };
 
-        const MIN_WORDS_BY_GRADE = {
-            '1EF': 25, '2EF': 35, '3EF': 50, '4EF': 65, '5EF': 80,
-            '6EF': 95, '7EF': 110, '8EF': 130, '9EF': 150,
-            '1EM': 170, '2EM': 200, '3EM': 230
+        // FAIXA DE PALAVRAS (MÍNIMO E MÁXIMO) POR ANO ESCOLAR RUMO AO ENEM
+        const WORD_LIMITS_BY_GRADE = {
+            '1EF': { min: 25, max: 60 },
+            '2EF': { min: 35, max: 80 },
+            '3EF': { min: 50, max: 110 },
+            '4EF': { min: 70, max: 140 },
+            '5EF': { min: 90, max: 170 },
+            '6EF': { min: 110, max: 200 },
+            '7EF': { min: 130, max: 230 },
+            '8EF': { min: 150, max: 260 },
+            '9EF': { min: 170, max: 300 },
+            '1EM': { min: 190, max: 340 },
+            '2EM': { min: 210, max: 370 },
+            '3EM': { min: 230, max: 400 }
         };
 
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+            loadSavedProfile();
             setupCountersAndAntiAutocorrect();
             setupPngIconsForInstall();
             registerServiceWorker();
             checkStandaloneMode();
         });
+
+        function loadSavedProfile() {
+            try {
+                const savedName = localStorage.getItem('pt_student_name');
+                const savedGrade = localStorage.getItem('pt_student_grade');
+                if (savedName) {
+                    document.getElementById('student-name-input').value = savedName;
+                    appState.studentName = savedName;
+                }
+                if (savedGrade) {
+                    const selectEl = document.getElementById('grade-select');
+                    selectEl.value = savedGrade;
+                }
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // MENU HAMBÚRGUER
+        // ==========================================
+        function toggleNavDrawer() {
+            const drawer = document.getElementById('nav-drawer');
+            const overlay = document.getElementById('nav-drawer-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            const nameInputVal = document.getElementById('student-name-input').value.trim();
+            if (nameInputVal) appState.studentName = nameInputVal;
+
+            document.getElementById('drawer-student-name').textContent = `Aluno(a): ${appState.studentName || 'Não informado'}`;
+            document.getElementById('drawer-student-grade').textContent = `Série: ${appState.selectedGrade ? appState.selectedGrade.label : 'Não selecionada'}`;
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                closeNavDrawer();
+            }
+            lucide.createIcons();
+        }
+
+        function closeNavDrawer() {
+            document.getElementById('nav-drawer').classList.add('translate-x-full');
+            document.getElementById('nav-drawer-overlay').classList.add('hidden');
+        }
+
+        function navigateFromMenu(target) {
+            closeNavDrawer();
+            if (target === 'home') {
+                resetToHome();
+                return;
+            }
+            if (!appState.selectedGrade) {
+                const selectEl = document.getElementById('grade-select');
+                if (selectEl.value) {
+                    confirmGradeSelection(target);
+                } else {
+                    showToast("Primeiro informe seu nome e escolha sua série.");
+                    resetToHome();
+                }
+                return;
+            }
+            if (target === 'essay') {
+                showSection('step-topics');
+                if (appState.topicPool.length === 0) loadInitialTopic();
+            } else if (target === 'reading') {
+                showSection('step-reading');
+                if (!appState.readingData) loadReadingExercise(false);
+            }
+        }
 
         // ==========================================
         // BLOQUEIO DE SUBSTITUIÇÃO AUTOMÁTICA DO TECLADO + CONTADORES
@@ -483,12 +717,10 @@
 
             const blockKeyboardAutoReplace = (el) => {
                 el.addEventListener('beforeinput', (e) => {
-                    // Impede que teclados Samsung/Gboard substituam palavras digitadas erradas automaticamente
                     if (e.inputType === 'insertReplacementText') {
                         e.preventDefault();
                         return;
                     }
-                    // Se o teclado tentar substituir uma palavra inteira de uma vez ao apertar espaço
                     if (e.inputType === 'insertText' && e.data && e.data.length > 2 && !e.data.includes('\n')) {
                         const selStart = el.selectionStart || 0;
                         const selEnd = el.selectionEnd || 0;
@@ -505,13 +737,24 @@
             textarea.addEventListener('input', () => {
                 const text = textarea.value.trim();
                 const words = text ? text.split(/\s+/).length : 0;
-                document.getElementById('word-count').textContent = `${words} ${words === 1 ? 'palavra' : 'palavras'}`;
-                document.getElementById('char-count').textContent = `${text.length} caracteres`;
+                const limits = appState.selectedGrade ? (WORD_LIMITS_BY_GRADE[appState.selectedGrade.id] || { min: 150, max: 300 }) : { min: 150, max: 300 };
+
+                const wordEl = document.getElementById('word-count');
+                wordEl.textContent = `${words} ${words === 1 ? 'palavra' : 'palavras'}`;
+                if (words > limits.max) {
+                    wordEl.className = "text-rose-600 font-extrabold";
+                } else if (words >= limits.min) {
+                    wordEl.className = "text-emerald-600 font-extrabold";
+                } else {
+                    wordEl.className = "text-indigo-700 font-bold";
+                }
+
+                document.getElementById('char-count').textContent = `${text.length} carac.`;
             });
         }
 
         // ==========================================
-        // ÍCONES PNG REAIS + INSTALAÇÃO NATIVA ANDROID
+        // ÍCONES PNG + INSTALAÇÃO NATIVA ANDROID
         // ==========================================
         function drawAppIconPngDataUrl(size) {
             const canvas = document.createElement('canvas');
@@ -519,7 +762,6 @@
             canvas.height = size;
             const ctx = canvas.getContext('2d');
 
-            // Fundo degradê vibrante índigo -> violeta -> magenta
             const grad = ctx.createLinearGradient(0, 0, size, size);
             grad.addColorStop(0, '#4338ca');
             grad.addColorStop(0.55, '#7c3aed');
@@ -527,45 +769,24 @@
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, size, size);
 
-            // Brilho circular suave no topo esquerdo
-            const glow = ctx.createRadialGradient(size * 0.25, size * 0.2, size * 0.05, size * 0.3, size * 0.3, size * 0.75);
-            glow.addColorStop(0, 'rgba(255,255,255,0.28)');
-            glow.addColorStop(1, 'rgba(255,255,255,0)');
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, size, size);
-
-            // Sombra da folha
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
-            ctx.beginPath();
-            ctx.roundRect(size * 0.21, size * 0.18, size * 0.50, size * 0.68, size * 0.09);
-            ctx.fill();
-
-            // Folha branca moderna
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.roundRect(size * 0.18, size * 0.15, size * 0.50, size * 0.68, size * 0.09);
             ctx.fill();
 
-            // Cabeçalho colorido da folha
             ctx.fillStyle = '#6366f1';
             ctx.beginPath();
             ctx.roundRect(size * 0.25, size * 0.24, size * 0.22, size * 0.055, size * 0.025);
             ctx.fill();
 
-            // Linhas da redação
             ctx.fillStyle = '#cbd5e1';
             ctx.beginPath();
             ctx.roundRect(size * 0.25, size * 0.35, size * 0.35, size * 0.04, size * 0.02);
             ctx.roundRect(size * 0.25, size * 0.44, size * 0.35, size * 0.04, size * 0.02);
             ctx.roundRect(size * 0.25, size * 0.53, size * 0.26, size * 0.04, size * 0.02);
-            ctx.roundRect(size * 0.25, size * 0.62, size * 0.30, size * 0.04, size * 0.02);
             ctx.fill();
 
-            // Lápis 3D dourado/laranja
-            const pencilGrad = ctx.createLinearGradient(size * 0.45, size * 0.35, size * 0.85, size * 0.80);
-            pencilGrad.addColorStop(0, '#fde047');
-            pencilGrad.addColorStop(1, '#f97316');
-            ctx.fillStyle = pencilGrad;
+            ctx.fillStyle = '#fbbf24';
             ctx.beginPath();
             ctx.moveTo(size * 0.72, size * 0.34);
             ctx.lineTo(size * 0.85, size * 0.47);
@@ -573,21 +794,6 @@
             ctx.lineTo(size * 0.40, size * 0.81);
             ctx.lineTo(size * 0.44, size * 0.66);
             ctx.closePath();
-            ctx.fill();
-
-            // Ponta do lápis
-            ctx.fillStyle = '#1e1b4b';
-            ctx.beginPath();
-            ctx.moveTo(size * 0.40, size * 0.81);
-            ctx.lineTo(size * 0.46, size * 0.79);
-            ctx.lineTo(size * 0.42, size * 0.75);
-            ctx.closePath();
-            ctx.fill();
-
-            // Estrela de destaque
-            ctx.fillStyle = '#fde047';
-            ctx.beginPath();
-            ctx.arc(size * 0.80, size * 0.22, size * 0.055, 0, Math.PI * 2);
             ctx.fill();
 
             return canvas.toDataURL('image/png');
@@ -622,9 +828,7 @@
             if (appState.deferredPrompt) {
                 appState.deferredPrompt.prompt();
                 const { outcome } = await appState.deferredPrompt.userChoice;
-                if (outcome === 'accepted') {
-                    dismissInstallBanner();
-                }
+                if (outcome === 'accepted') dismissInstallBanner();
                 appState.deferredPrompt = null;
             } else {
                 document.getElementById('install-modal').classList.remove('hidden');
@@ -659,7 +863,7 @@
         }
 
         function showSection(sectionId) {
-            ['step-grade', 'step-topics', 'step-write', 'step-result'].forEach(id => {
+            ['step-grade', 'step-topics', 'step-write', 'step-result', 'step-reading'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
             document.getElementById(sectionId).classList.remove('hidden');
@@ -674,9 +878,10 @@
         }
 
         // ==========================================
-        // PASSO 1: CONFIRMAÇÃO DA SÉRIE NO DROPDOWN
+        // PASSO 1: NOME E SELEÇÃO DE SÉRIE
         // ==========================================
-        function confirmGradeSelection() {
+        function confirmGradeSelection(mode = 'essay') {
+            const nameVal = document.getElementById('student-name-input').value.trim();
             const selectEl = document.getElementById('grade-select');
             const gradeId = selectEl.value;
 
@@ -689,19 +894,31 @@
             const selectedOption = selectEl.options[selectEl.selectedIndex];
             const gradeLabel = selectedOption.getAttribute('data-label') || selectedOption.textContent;
 
+            appState.studentName = nameVal;
             appState.selectedGrade = { id: gradeId, label: gradeLabel };
             appState.currentTopicIndex = 0;
+
+            try {
+                localStorage.setItem('pt_student_name', nameVal);
+                localStorage.setItem('pt_student_grade', gradeId);
+            } catch (e) {}
 
             document.getElementById('current-grade-badge').textContent = gradeLabel;
             document.getElementById('change-grade-btn').classList.remove('hidden');
             document.getElementById('topic-grade-label').textContent = gradeLabel;
+            document.getElementById('reading-grade-badge').textContent = gradeLabel;
 
-            showSection('step-topics');
-            loadInitialTopic();
+            if (mode === 'reading') {
+                showSection('step-reading');
+                loadReadingExercise(false);
+            } else {
+                showSection('step-topics');
+                loadInitialTopic();
+            }
         }
 
         // ==========================================
-        // PASSO 2: TEMAS ESPECÍFICOS E PROGRESSIVOS POR SÉRIE
+        // PASSO 2: TEMAS PROGRESSIVOS RUMO AO ENEM + TEMA LIVRE
         // ==========================================
         function shuffleArray(array) {
             const arr = [...array];
@@ -772,7 +989,7 @@
 
         async function fetchSingleAiTopic(excludeTitles) {
             const avoidText = excludeTitles.length > 0 ? `Não repita nenhum destes temas: ${excludeTitles.join(' | ')}.` : '';
-            const prompt = `Gere 1 proposta de tema de redação criativa, variada e com complexidade estritamente adequada ao nível de um aluno brasileiro do ${appState.selectedGrade.label}. ${avoidText}`;
+            const prompt = `Gere 1 proposta de tema de redação dissertativo-argumentativa preparatória para o ENEM, calibrada exatamente para a idade e maturidade de um estudante brasileiro do ${appState.selectedGrade.label}. ${avoidText}`;
 
             const payload = {
                 contents: [{ parts: [{ text: prompt }] }],
@@ -809,14 +1026,15 @@
 
             const topic = appState.topicPool[appState.currentTopicIndex];
             appState.selectedTopic = topic;
+            appState.isFreeTopic = false;
 
             cardEl.innerHTML = `
                 <div class="card-3d rounded-3xl p-4 sm:p-5 border-t-4 border-t-indigo-600 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
-                            Tema Sugerido
+                        <span class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
+                            Desafio ENEM
                         </span>
-                        <span class="bg-indigo-50 text-indigo-700 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-indigo-100">
+                        <span class="bg-indigo-50 text-indigo-700 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-indigo-100">
                             ${topic.genre}
                         </span>
                     </div>
@@ -828,7 +1046,7 @@
                     </p>
                     <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-2.5 flex items-start text-xs text-amber-900 font-semibold">
                         <i data-lucide="lightbulb" class="w-4 h-4 mr-2 text-amber-500 flex-shrink-0 mt-0.5"></i>
-                        <span><strong>Dica:</strong> ${topic.tip}</span>
+                        <span><strong>Foco ENEM:</strong> ${topic.tip}</span>
                     </div>
                 </div>
             `;
@@ -839,20 +1057,45 @@
         }
 
         function startWritingCurrentTopic() {
+            appState.isFreeTopic = false;
             const topic = appState.topicPool[appState.currentTopicIndex];
             appState.selectedTopic = topic;
 
-            const expectedWords = MIN_WORDS_BY_GRADE[appState.selectedGrade.id] || 60;
+            document.getElementById('guided-topic-box').classList.remove('hidden');
+            document.getElementById('free-topic-box').classList.add('hidden');
 
             document.getElementById('selected-topic-genre').textContent = topic.genre;
             document.getElementById('selected-topic-title').textContent = topic.title;
             document.getElementById('selected-topic-desc').textContent = topic.description;
 
+            prepareWritingEditor();
+        }
+
+        function startFreeTopicWriting() {
+            appState.isFreeTopic = true;
+            appState.selectedTopic = {
+                title: "Tema Livre",
+                genre: "Dissertativo-Argumentativo (Tema Livre)",
+                description: "Disserte defendendo um ponto de vista claro sobre o tema escolhido por você, apresentando argumentos e proposta de solução.",
+                tip: "Estruture seu texto em introdução com tese, desenvolvimento argumentativo e conclusão com proposta de intervenção."
+            };
+
+            document.getElementById('guided-topic-box').classList.add('hidden');
+            document.getElementById('free-topic-box').classList.remove('hidden');
+            document.getElementById('free-topic-input').value = '';
+
+            prepareWritingEditor();
+        }
+
+        function prepareWritingEditor() {
+            const limits = WORD_LIMITS_BY_GRADE[appState.selectedGrade.id] || { min: 150, max: 300 };
+
             document.getElementById('essay-title-input').value = '';
             document.getElementById('essay-textarea').value = '';
             document.getElementById('word-count').textContent = '0 palavras';
-            document.getElementById('expected-words-label').textContent = `Média esperada: ~${expectedWords} palavras`;
-            document.getElementById('char-count').textContent = '0 caracteres';
+            document.getElementById('word-count').className = 'text-indigo-700 font-bold';
+            document.getElementById('expected-words-label').textContent = `Mín: ${limits.min} | Máx: ${limits.max} palavras`;
+            document.getElementById('char-count').textContent = '0 carac.';
 
             showSection('step-write');
         }
@@ -863,14 +1106,24 @@
         }
 
         // ==========================================
-        // PASSO 4: ENVIAR E CORRIGIR COM CRITÉRIO RIGOROSO
+        // PASSO 4: AVALIAÇÃO RIGOROSA NO PADRÃO ENEM
         // ==========================================
         async function submitEssay() {
             const typedTitle = document.getElementById('essay-title-input').value.trim();
             const typedText = document.getElementById('essay-textarea').value.trim();
 
-            if (typedText.length < 10) {
-                showToast("Escreva sua redação antes de enviar para correção.");
+            if (appState.isFreeTopic) {
+                const freeThemeVal = document.getElementById('free-topic-input').value.trim();
+                if (freeThemeVal.length < 4) {
+                    showToast("Informe o tema livre sobre o qual você vai dissertar.");
+                    document.getElementById('free-topic-input').focus();
+                    return;
+                }
+                appState.selectedTopic.title = freeThemeVal;
+            }
+
+            if (typedText.length < 15) {
+                showToast("Escreva sua redação antes de enviar para avaliação.");
                 return;
             }
 
@@ -881,28 +1134,25 @@
             document.getElementById('correction-loader').classList.remove('hidden');
             document.getElementById('correction-content').classList.add('hidden');
 
+            const limits = WORD_LIMITS_BY_GRADE[appState.selectedGrade.id] || { min: 150, max: 300 };
+
             try {
                 if (!apiKey) {
                     await new Promise(r => setTimeout(r, 900));
-                    const localFeedback = evaluateTextLocally(typedText, typedTitle);
+                    const localFeedback = evaluateTextLocallyEnem(typedText, typedTitle);
                     renderFeedback(localFeedback);
                     return;
                 }
                 
-                const systemInstruction = `Você é um corretor rigoroso, justo e pedagógico de Língua Portuguesa e Redação do aplicativo "Produtor Textual".
-                Avalie a redação digitada por um aluno do ${appState.selectedGrade.label}.
-                Tema proposto: "${appState.selectedTopic.title}" (${appState.selectedTopic.genre}).
+                const systemInstruction = `Você é um corretor oficial rigoroso e pedagógico de Redação do ENEM no aplicativo "Produtor Textual".
+                Seu objetivo é treinar o aluno do ${appState.selectedGrade.label} rumo ao ENEM, avaliando com base nas 5 Competências do ENEM (1: Norma culta; 2: Compreensão do tema e estrutura dissertativo-argumentativa com repertório; 3: Seleção e organização de argumentos; 4: Coesão e conectivos; 5: Proposta de intervenção respeitando os direitos humanos), calibrando a complexidade para a idade do ${appState.selectedGrade.label}.
+                Tema proposto: "${appState.selectedTopic.title}".
+                Faixa de palavras esperada para esta série: mínimo de ${limits.min} palavras e máximo de ${limits.max} palavras.
 
-                CALIBRAGEM POR ANO DE ESCOLARIDADE (${appState.selectedGrade.label}):
-                - Ajuste o nível de exigência de vocabulário, extensão e estrutura exatamente ao que se espera de um estudante do ${appState.selectedGrade.label}.
-                - Fundamental I (1º-5º ano): avalie legibilidade das ideias, sequência lógica (início, meio e fim), uso básico de pontuação, letras maiúsculas e ortografia compatível com a série.
-                - Fundamental II (6º-9º ano): avalie paragrafação, coerência, adequação ao gênero textual, concordância verbal/nominal básica, pontuação e ortografia.
-                - Ensino Médio (1º-3º ano): avalie com rigor padrão ENEM/vestibular (domínio da norma culta, compreensão do tema, tese clara, argumentação consistente, coesão entre parágrafos e proposta de intervenção).
-
-                REGRAS RIGOROSAS DE AVALIAÇÃO:
-                1. Seja totalmente honesto e justo com a nota (de 0.0 a 10.0). NÃO dê notas médias ou altas para textos ruins, rasos, desconexos, muito curtos para a série, com fuga ao tema ou cheios de erros ortográficos/gramaticais.
-                2. Se o texto estiver péssimo ou incompleto para o ${appState.selectedGrade.label}, dê uma nota baixa real (ex: 0.5 a 3.5).
-                3. NÃO elogie o que está ruim. Aponte explicitamente os erros reais encontrados e como melhorar.`;
+                REGRAS RIGOROSAS:
+                1. Atribua uma nota justa e rigorosa de 0.0 a 10.0. NÃO infle notas de textos ruins, curtos demais (abaixo de ${limits.min} palavras), longos demais (acima de ${limits.max} palavras), sem tese, sem argumentação, sem conclusão/proposta ou com erros gramaticais.
+                2. Se o texto estiver fraco ou incompleto para o ${appState.selectedGrade.label}, dê nota baixa real (0.5 a 4.0).
+                3. Aponte especificamente em quais competências do ENEM o aluno perdeu pontos e como corrigir.`;
 
                 const userParts = [
                     { text: `Título dado pelo aluno: ${typedTitle || '(Sem título)'}\n\nTexto da redação:\n${typedText}` }
@@ -938,39 +1188,45 @@
                 renderFeedback(feedback);
 
             } catch (error) {
-                const localFeedback = evaluateTextLocally(typedText, typedTitle);
+                const localFeedback = evaluateTextLocallyEnem(typedText, typedTitle);
                 renderFeedback(localFeedback);
             }
         }
 
-        function evaluateTextLocally(text, title) {
+        function evaluateTextLocallyEnem(text, title) {
             const cleanText = text.trim();
             const words = cleanText.split(/\s+/).filter(Boolean);
             const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-zà-ú0-9]/g, '')));
             const sentences = cleanText.split(/[.!?]+/).filter(s => s.trim().length > 2);
             const paragraphs = cleanText.split(/\n+/).filter(p => p.trim().length > 0);
             const gradeId = appState.selectedGrade.id;
-
-            const minWords = MIN_WORDS_BY_GRADE[gradeId] || 60;
+            const limits = WORD_LIMITS_BY_GRADE[gradeId] || { min: 150, max: 300 };
 
             let score = 10.0;
             const improvements = [];
             const strengths = [];
 
-            if (words.length < minWords) {
-                const ratio = words.length / minWords;
-                score -= (1 - ratio) * 6.5;
-                improvements.push(`Texto muito curto e pouco desenvolvido para o ${appState.selectedGrade.label}: você escreveu apenas ${words.length} palavras (o mínimo esperado para a sua série é de ${minWords} palavras).`);
+            // Verificação de mínimo e máximo de palavras
+            if (words.length < limits.min) {
+                const ratio = words.length / limits.min;
+                score -= (1 - ratio) * 6.0;
+                improvements.push(`[Competência 2 e 3 - Extensão] Texto insuficiente: você escreveu ${words.length} palavras, abaixo do mínimo de ${limits.min} palavras previsto para o ${appState.selectedGrade.label}.`);
+            } else if (words.length > limits.max) {
+                const excessRatio = Math.min(1, (words.length - limits.max) / limits.max);
+                score -= (1.2 + excessRatio * 2.5);
+                improvements.push(`[Competência 2 e 3 - Síntese] Excesso de palavras: você escreveu ${words.length} palavras, ultrapassando o limite máximo de ${limits.max} palavras (no ENEM há limite rígido de linhas).`);
             } else {
-                strengths.push("Quantidade de palavras adequada para o nível da sua série.");
+                strengths.push(`Extensão ideal (${words.length} palavras), respeitando a faixa de ${limits.min} a ${limits.max} palavras da sua série.`);
             }
 
+            // Diversidade vocabular
             const lexicalDiversity = words.length > 0 ? uniqueWords.size / words.length : 0;
-            if (words.length >= 8 && lexicalDiversity < 0.45) {
-                score -= 2.5;
-                improvements.push("Vocabulário muito repetitivo ou palavras soltas sem progressão de ideias.");
+            if (words.length >= 10 && lexicalDiversity < 0.45) {
+                score -= 2.2;
+                improvements.push("[Competência 1 e 4 - Vocabulário] Repetição excessiva de palavras. No ENEM, evite repetir os mesmos termos usando sinônimos e pronomes.");
             }
 
+            // Aderência ao tema
             const topicKeywords = (appState.selectedTopic.title + " " + appState.selectedTopic.description)
                 .toLowerCase()
                 .replace(/[^a-zà-ú\s]/g, '')
@@ -979,38 +1235,59 @@
             const textLower = cleanText.toLowerCase();
             const matchedKeywords = topicKeywords.filter(kw => textLower.includes(kw));
             if (topicKeywords.length > 0 && matchedKeywords.length === 0) {
-                score -= 3.0;
-                improvements.push(`Fuga ou pouca relação com o tema proposto ("${appState.selectedTopic.title}"). Certifique-se de abordar diretamente o assunto pedido.`);
+                score -= 3.2;
+                improvements.push(`[Competência 2 - Tema] Fuga ou tangenciamento do tema ("${appState.selectedTopic.title}"). Retome palavras-chave do tema desde a introdução.`);
             } else if (matchedKeywords.length >= 2) {
-                strengths.push("Abordou palavras e ideias ligadas ao tema proposto.");
+                strengths.push("[Competência 2] Manteve foco direto no tema proposto.");
             }
 
-            if (paragraphs.length < 2 && !['1EF', '2EF'].includes(gradeId)) {
-                score -= 1.8;
-                improvements.push("Falta divisão em parágrafos. Separe introdução, desenvolvimento e conclusão em parágrafos distintos usando Enter.");
+            // Estrutura dissertativa em parágrafos (Introdução, Desenvolvimento, Conclusão)
+            if (paragraphs.length < 3 && !['1EF', '2EF', '3EF'].includes(gradeId)) {
+                score -= 2.0;
+                improvements.push("[Competência 2 e 3 - Estrutura ENEM] Faltam parágrafos bem definidos. Estruture em pelo menos 3 ou 4 parágrafos: Introdução (tese), Desenvolvimento (argumentos) e Conclusão (proposta).");
             } else if (paragraphs.length >= 3) {
-                strengths.push("Organizou o texto em múltiplos parágrafos.");
+                strengths.push("[Competência 2] Boa divisão estrutural em parágrafos (introdução, desenvolvimento e conclusão).");
             }
 
+            // Coesão e Conectivos estilo ENEM
+            const connectivesRegex = /\b(portanto|além disso|ademais|contudo|entretanto|todavia|no entanto|dessa forma|desse modo|nesse sentido|por conseguinte|em primeiro lugar|sob essa ótica|diante disso|logo|assim|porque|pois)\b/gi;
+            const connectivesFound = cleanText.match(connectivesRegex) || [];
+            if (connectivesFound.length < 2 && !['1EF', '2EF', '3EF'].includes(gradeId)) {
+                score -= 1.4;
+                improvements.push("[Competência 4 - Coesão] Poucos conectivos argumentativos. Use operadores como 'Nesse sentido', 'Além disso', 'Entretanto' e 'Portanto' para articular as ideias.");
+            } else if (connectivesFound.length >= 2) {
+                strengths.push("[Competência 4] Bom emprego de conectivos para articular frases e parágrafos.");
+            }
+
+            // Proposta de intervenção na conclusão (para Fundamental II e Ensino Médio)
+            if (!['1EF', '2EF', '3EF', '4EF', '5EF'].includes(gradeId)) {
+                const interventionRegex = /\b(governo|estado|ministério|escola|escolas|mídia|sociedade|família|leis|políticas públicas|campanhas|conscientização|investir|promover|garantir|cabe ao|é necessário|portanto)\b/gi;
+                const interventionMatches = cleanText.match(interventionRegex) || [];
+                if (interventionMatches.length < 2) {
+                    score -= 1.5;
+                    improvements.push("[Competência 5 - Proposta de Intervenção] A conclusão precisa apresentar uma solução clara para o problema (quem deve agir, o que fazer, como fazer e para quê).");
+                } else {
+                    strengths.push("[Competência 5] Apresentou elementos de intervenção/solução para a problemática discutida.");
+                }
+            }
+
+            // Norma culta (Competência 1)
             if (sentences.length < 2) {
-                score -= 1.8;
-                improvements.push("Falta de pontuação final (. ! ?). O texto ficou em um bloco único sem pausas adequadas.");
+                score -= 1.5;
+                improvements.push("[Competência 1 - Pontuação] Faltam pontos finais dividindo os períodos.");
             }
-
             if (/^[a-zà-ú]/.test(cleanText)) {
-                score -= 1.0;
-                improvements.push("O texto começou com letra minúscula. Sempre inicie frases e parágrafos com letra maiúscula.");
+                score -= 0.9;
+                improvements.push("[Competência 1] Inicie o texto e cada período com letra maiúscula.");
             }
 
             const commonErrors = [
-                { regex: /\b(vc|vcs|tb|tbm|pq|kd|oq|hj|mto|blz|flw|nd|qdo)\b/gi, penalty: 1.2, msg: "Uso de abreviações de internet ('vc', 'tb', 'pq', 'hj', etc.), o que deve ser evitado em redações." },
-                { regex: /\b(agente)\b/gi, penalty: 0.9, msg: "Erro de ortografia: usou 'agente' junto no lugar de 'a gente' (separado)." },
-                { regex: /\b(mais)\s+(ou\s+menos|porem|entretanto|nao|não|eu|ele|ela|isso|hoje)\b/gi, penalty: 0.9, msg: "Confusão entre 'mais' (quantidade) e 'mas' (oposição)." },
-                { regex: /\b(menas)\b/gi, penalty: 1.0, msg: "Erro grave: a palavra 'menas' não existe; use sempre 'menos'." },
-                { regex: /\b(concerteza)\b/gi, penalty: 0.9, msg: "Erro de ortografia: 'com certeza' escreve-se separado." },
-                { regex: /\b(derrepente)\b/gi, penalty: 0.9, msg: "Erro de ortografia: 'de repente' escreve-se separado." },
-                { regex: /\b(resseita|sussesso|pege|alegriie|faser|fazerem|fas|fais|trais|atras|voce|voces|nao|entao|tambem|ideia|saude|pais|historia|lingua|portugues|redacao|educacao|populacao|construcao)\b/gi, penalty: 0.9, msg: "Erros de ortografia ou falta de acentuação gráfica encontrados no texto." },
-                { regex: /\b(nós vai|nois vai|eles vai|a gente vamos|os aluno|as pessoa|os problema|muito bom demais)\b/gi, penalty: 1.3, msg: "Erro de concordância verbal ou nominal (ex: 'os aluno', 'a gente vamos', 'eles vai')." }
+                { regex: /\b(vc|vcs|tb|tbm|pq|kd|oq|hj|mto|blz|flw|nd|qdo)\b/gi, penalty: 1.3, msg: "[Competência 1 - Registro Formal] Uso de abreviações informais ('vc', 'tb', 'pq', 'hj'), penalizado severamente no ENEM." },
+                { regex: /\b(agente)\b/gi, penalty: 0.9, msg: "[Competência 1 - Ortografia] Erro gráfico: 'agente' (espião) no lugar de 'a gente' (locução)." },
+                { regex: /\b(menas)\b/gi, penalty: 1.0, msg: "[Competência 1] Desvio gramatical grave: 'menas' não existe; utilize 'menos'." },
+                { regex: /\b(concerteza|derrepente)\b/gi, penalty: 0.9, msg: "[Competência 1] Grafia incorreta: escreva 'com certeza' e 'de repente' separados." },
+                { regex: /\b(resseita|sussesso|pege|alegriie|faser|fas|fais|trais|atras|voce|voces|nao|entao|tambem|ideia|saude|pais|historia|lingua|portugues|redacao|educacao|populacao|construcao)\b/gi, penalty: 0.9, msg: "[Competência 1] Desvios ortográficos ou ausência de acentuação gráfica obrigatória." },
+                { regex: /\b(nós vai|nois vai|eles vai|a gente vamos|os aluno|as pessoa|os problema|muito bom demais)\b/gi, penalty: 1.3, msg: "[Competência 1 - Concordância] Falha de concordância verbal ou nominal." }
             ];
 
             commonErrors.forEach(rule => {
@@ -1022,26 +1299,26 @@
 
             if (words.length >= 15 && !/[áéíóúâêôãõçÁÉÍÓÚÂÊÔÃÕÇ]/.test(cleanText)) {
                 score -= 1.2;
-                improvements.push("Nenhuma palavra acentuada no texto inteiro. Revise os acentos agudos, circunflexos, tils e cedilhas.");
+                improvements.push("[Competência 1 - Acentuação] Ausência total de acentos gráficos no texto.");
             }
 
-            score = Math.max(0.5, Math.min(9.5, score));
+            score = Math.max(0.5, Math.min(9.6, score));
 
             if (improvements.length === 0) {
-                improvements.push("Aprofunde ainda mais os exemplos e revise a escolha de conectivos entre as frases.");
+                improvements.push("Aprimore ainda mais o repertório sociocultural (citações históricas, filosóficas ou dados) para buscar a nota máxima no ENEM.");
             }
 
-            let headline = "Bom desempenho textual";
-            let encouragement = "Seu texto atendeu aos critérios principais da sua série, mas ainda pode evoluir.";
+            let headline = "Bom alinhamento ao modelo ENEM";
+            let encouragement = "Seu texto apresenta boa estrutura dissertativa para sua série, mas pode alcançar um patamar ainda mais alto.";
             if (score < 4.0) {
-                headline = "Nota muito baixa: redação insuficiente";
-                encouragement = "Seu texto apresentou falhas graves de extensão, estrutura ou escrita para a sua série. Leia cada apontamento e refaça.";
+                headline = "Desempenho insuficiente no critério ENEM";
+                encouragement = "Seu texto não atingiu a extensão ou a estrutura dissertativa mínima esperada para sua série. Corrija os desvios apontados.";
             } else if (score < 6.0) {
-                headline = "Abaixo da média: precisa melhorar";
-                encouragement = "O texto ficou superficial ou com erros importantes de ortografia/estrutura. Corrija os pontos abaixo.";
+                headline = "Abaixo da média esperada";
+                encouragement = "Faltou aprofundamento argumentativo, conectivos ou cuidado com a norma culta.";
             } else if (score < 7.5) {
-                headline = "Desempenho regular";
-                encouragement = "Você compreendeu a proposta, mas faltou maior cuidado com a escrita e desenvolvimento.";
+                headline = "Desempenho intermediário";
+                encouragement = "Você compreendeu o tema, mas precisa fortalecer a argumentação e a proposta de conclusão.";
             }
 
             return {
@@ -1050,7 +1327,7 @@
                 encouragement,
                 strengths,
                 improvements,
-                goldenTip: `Antes de enviar, releia cada frase com calma verificando letras maiúsculas, pontos finais, parágrafos e acentos. Tente alcançar pelo menos ${minWords} palavras bem conectadas ao tema "${appState.selectedTopic.title}".`
+                goldenTip: `Para o ${appState.selectedGrade.label}, mantenha seu texto entre ${limits.min} e ${limits.max} palavras. Use 4 parágrafos (Introdução com tese, Desenvolvimento 1, Desenvolvimento 2 e Conclusão com Agente + Ação + Meio + Finalidade).`
             };
         }
 
@@ -1062,8 +1339,8 @@
             const scoreCard = document.getElementById('score-card');
             const scoreBadge = document.getElementById('score-badge');
 
-            scoreCard.className = "text-white rounded-3xl p-6 shadow-xl relative overflow-hidden transition-colors ";
-            scoreBadge.className = "bg-white rounded-2xl p-3.5 text-center shadow-lg min-w-[86px] flex-shrink-0 ";
+            scoreCard.className = "text-white rounded-3xl p-5 shadow-xl relative overflow-hidden transition-colors ";
+            scoreBadge.className = "bg-white rounded-2xl p-3 text-center shadow-lg min-w-[84px] flex-shrink-0 ";
 
             if (numericScore >= 7.0) {
                 scoreCard.classList.add("bg-gradient-to-br", "from-emerald-600", "to-teal-700");
@@ -1085,7 +1362,7 @@
                 strengthsCard.classList.remove('hidden');
                 document.getElementById('result-strengths').innerHTML = data.strengths.map(item => `
                     <li class="flex items-start space-x-2">
-                        <i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-1 flex-shrink-0"></i>
+                        <i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i>
                         <span>${item}</span>
                     </li>
                 `).join('');
@@ -1095,7 +1372,7 @@
 
             document.getElementById('result-improvements').innerHTML = data.improvements.map(item => `
                 <li class="flex items-start space-x-2">
-                    <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 mt-1 flex-shrink-0"></i>
+                    <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 mt-0.5 flex-shrink-0"></i>
                     <span>${item}</span>
                 </li>
             `).join('');
@@ -1113,7 +1390,7 @@
         }
 
         // ==========================================
-        // GERAÇÃO DE PDF COMPLETO DA REDAÇÃO E FEEDBACK
+        // PDF COMPLETO DA REDAÇÃO (COM NOME DO ALUNO)
         // ==========================================
         function downloadEssayPdf() {
             if (!appState.lastFeedback || !appState.selectedTopic) {
@@ -1149,94 +1426,406 @@
                     });
                 };
 
-                // Cabeçalho roxo/índigo
                 doc.setFillColor(79, 70, 229);
-                doc.rect(0, 0, pageWidth, 26, 'F');
+                doc.rect(0, 0, pageWidth, 30, 'F');
                 doc.setFont('helvetica', 'bold');
-                doc.setFontSize(16);
+                doc.setFontSize(15);
                 doc.setTextColor(255, 255, 255);
-                doc.text('Produtor Textual - Relatorio de Redacao', margin, 12);
+                doc.text('Produtor Textual - Relatorio de Redacao (Padrao ENEM)', margin, 11);
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(9.5);
                 const todayStr = new Date().toLocaleDateString('pt-BR');
-                doc.text(`Serie: ${appState.selectedGrade.label}   |   Data: ${todayStr}`, margin, 19);
+                const studentDisplay = appState.studentName ? appState.studentName : 'Nao informado';
+                doc.text(`Aluno(a): ${studentDisplay}`, margin, 18);
+                doc.text(`Serie: ${appState.selectedGrade.label}   |   Data: ${todayStr}`, margin, 24);
 
-                y = 35;
+                y = 38;
 
-                // Nota destacada
                 const numericScore = parseFloat(String(appState.lastFeedback.score).replace(',', '.')) || 0;
                 doc.setFillColor(241, 245, 249);
-                doc.roundedRect(margin, y - 5, maxLineWidth, 16, 3, 3, 'F');
+                doc.roundedRect(margin, y - 5, maxLineWidth, 15, 3, 3, 'F');
                 doc.setFont('helvetica', 'bold');
-                doc.setFontSize(12);
+                doc.setFontSize(11.5);
                 doc.setTextColor(30, 41, 59);
                 doc.text(`Nota Final: ${numericScore.toFixed(1)} / 10.0 - ${appState.lastFeedback.headline}`, margin + 4, y + 4);
-                y += 18;
+                y += 17;
 
-                // Tema e Dicas
                 addWrappedText('TEMA PROPOSTO:', 10, true, [79, 70, 229], 5);
-                addWrappedText(`${appState.selectedTopic.title} (${appState.selectedTopic.genre})`, 11, true, [15, 23, 42], 5.5);
+                addWrappedText(`${appState.selectedTopic.title} (${appState.selectedTopic.genre})`, 10.5, true, [15, 23, 42], 5.5);
                 y += 1;
                 addWrappedText(appState.selectedTopic.description, 9.5, false, [71, 85, 105], 4.8);
                 y += 1.5;
-                addWrappedText(`Dica do tema: ${appState.selectedTopic.tip}`, 9.5, true, [180, 83, 9], 4.8);
-                y += 5;
+                addWrappedText(`Orientacao ENEM: ${appState.selectedTopic.tip}`, 9.5, true, [180, 83, 9], 4.8);
+                y += 4;
 
-                // Linha divisória
                 doc.setDrawColor(203, 213, 225);
                 doc.line(margin, y, pageWidth - margin, y);
                 y += 6;
 
-                // Redação do Aluno
-                addWrappedText('TEXTO DO ALUNO:', 10, true, [79, 70, 229], 5);
+                addWrappedText('REDACAO DO ALUNO:', 10, true, [79, 70, 229], 5);
                 const displayTitle = appState.lastEssayTitle ? appState.lastEssayTitle : '(Sem titulo)';
-                addWrappedText(`Titulo: ${displayTitle}`, 11, true, [15, 23, 42], 6);
+                addWrappedText(`Titulo: ${displayTitle}`, 10.5, true, [15, 23, 42], 5.5);
                 y += 2;
 
                 const essayParagraphs = appState.lastEssayText.split(/\n+/);
                 essayParagraphs.forEach(p => {
                     if (p.trim()) {
-                        addWrappedText(p.trim(), 10.5, false, [30, 41, 59], 5.5);
+                        addWrappedText(p.trim(), 10, false, [30, 41, 59], 5.2);
                         y += 2;
                     }
                 });
-                y += 4;
+                y += 3;
 
-                // Linha divisória
                 checkPageBreak(15);
                 doc.setDrawColor(203, 213, 225);
                 doc.line(margin, y, pageWidth - margin, y);
                 y += 6;
 
-                // Feedback e Correção
-                addWrappedText('FEEDBACK E CORRECAO DO PROFESSOR:', 10, true, [79, 70, 229], 5.5);
-                addWrappedText(appState.lastFeedback.encouragement, 10, false, [51, 65, 85], 5);
+                addWrappedText('AVALIACAO E COMPETENCIAS ENEM:', 10, true, [79, 70, 229], 5.5);
+                addWrappedText(appState.lastFeedback.encouragement, 9.5, false, [51, 65, 85], 4.8);
                 y += 3;
 
                 if (appState.lastFeedback.strengths && appState.lastFeedback.strengths.length > 0) {
-                    addWrappedText('Pontos positivos:', 10, true, [5, 150, 105], 5);
+                    addWrappedText('Competencias atendidas:', 9.5, true, [5, 150, 105], 5);
                     appState.lastFeedback.strengths.forEach(item => {
-                        addWrappedText(`• ${item}`, 9.5, false, [30, 41, 59], 4.8);
+                        addWrappedText(`• ${item}`, 9, false, [30, 41, 59], 4.6);
                     });
-                    y += 3;
+                    y += 2.5;
                 }
 
-                addWrappedText('Pontos a melhorar e erros encontrados:', 10, true, [225, 29, 72], 5);
+                addWrappedText('Desvios e pontos a melhorar:', 9.5, true, [225, 29, 72], 5);
                 (appState.lastFeedback.improvements || []).forEach(item => {
-                    addWrappedText(`• ${item}`, 9.5, false, [30, 41, 59], 4.8);
+                    addWrappedText(`• ${item}`, 9, false, [30, 41, 59], 4.6);
                 });
-                y += 3;
+                y += 2.5;
 
-                addWrappedText('Orientacao pratica:', 10, true, [79, 70, 229], 5);
-                addWrappedText(appState.lastFeedback.goldenTip, 9.5, false, [30, 41, 59], 4.8);
+                addWrappedText('Orientacao estrategica:', 9.5, true, [79, 70, 229], 5);
+                addWrappedText(appState.lastFeedback.goldenTip, 9, false, [30, 41, 59], 4.6);
 
-                // Rodapé
                 checkPageBreak(12);
                 y += 6;
                 addWrappedText('Gerado pelo aplicativo Produtor Textual (@rochasoulmusic)', 8.5, false, [148, 163, 184], 4);
 
-                doc.save(`Redacao_${appState.selectedGrade.id}_${todayStr.replace(/\//g, '-')}.pdf`);
-                showToast("PDF gerado e baixado com sucesso!");
+                const safeFileName = (appState.studentName || appState.selectedGrade.id).replace(/[^a-zA-Z0-9_-]/g, '_');
+                doc.save(`Redacao_ENEM_${safeFileName}_${todayStr.replace(/\//g, '-')}.pdf`);
+                showToast("PDF da redação gerado com sucesso!");
+            } catch (err) {
+                showToast("Não foi possível gerar o PDF neste navegador.");
+            }
+        }
+
+        // ==========================================
+        // MODO INTERPRETAÇÃO DE TEXTO (15 QUESTÕES + PDF)
+        // ==========================================
+        async function loadReadingExercise(forceNew) {
+            const loader = document.getElementById('reading-loader');
+            const content = document.getElementById('reading-content');
+            const scoreBanner = document.getElementById('reading-score-banner');
+            const submitArea = document.getElementById('reading-submit-area');
+
+            loader.classList.remove('hidden');
+            content.classList.add('hidden');
+            scoreBanner.classList.add('hidden');
+            submitArea.classList.remove('hidden');
+
+            appState.readingAnswers = {};
+            appState.readingGraded = false;
+            appState.readingScore = 0;
+
+            let exercise = null;
+
+            if (apiKey) {
+                try {
+                    exercise = await fetchAiReadingExercise();
+                } catch (e) {}
+            }
+
+            if (!exercise) {
+                exercise = getLocalReadingExercise(appState.selectedGrade.id, forceNew);
+            }
+
+            appState.readingData = exercise;
+            renderReadingExercise(exercise);
+        }
+
+        async function fetchAiReadingExercise() {
+            const prompt = `Crie uma atividade completa de Interpretação de Texto no estilo ENEM calibrada exatamente para a idade e série de um aluno brasileiro do ${appState.selectedGrade.label}.
+            Inclua:
+            - title: título do texto
+            - passage: texto envolvente e bem escrito (3 a 5 parágrafos separados por \\n\\n) adequado ao ${appState.selectedGrade.label}
+            - source: referência ou fonte fictícia/educacional
+            - questions: EXATAMENTE 15 questões de múltipla escolha baseadas no texto (interpretação literal, inferência, sentido de palavras no contexto, finalidade do texto, recursos linguísticos e análise crítica). Cada questão deve ter:
+              - q: enunciado claro da questão
+              - options: array com EXATAMENTE 5 alternativas (A, B, C, D, E)
+              - correct: índice numérico de 0 a 4 da alternativa correta
+              - explanation: justificativa curta explicando por que a alternativa é a correta.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            title: { type: "STRING" },
+                            passage: { type: "STRING" },
+                            source: { type: "STRING" },
+                            questions: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        q: { type: "STRING" },
+                                        options: { type: "ARRAY", items: { type: "STRING" } },
+                                        correct: { type: "INTEGER" },
+                                        explanation: { type: "STRING" }
+                                    },
+                                    required: ["q", "options", "correct", "explanation"]
+                                }
+                            }
+                        },
+                        required: ["title", "passage", "source", "questions"]
+                    }
+                }
+            };
+
+            const response = await fetchWithBackoff(
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                payload,
+                2,
+                800
+            );
+
+            const resultText = response.candidates?.[0]?.content?.parts?.[0]?.text;
+            const parsed = JSON.parse(resultText);
+            if (parsed && Array.isArray(parsed.questions) && parsed.questions.length >= 15) {
+                parsed.questions = parsed.questions.slice(0, 15);
+                return parsed;
+            }
+            return null;
+        }
+
+        function renderReadingExercise(data) {
+            document.getElementById('reading-title').textContent = data.title;
+            document.getElementById('reading-source').textContent = data.source || 'Fonte: Banco Educacional Produtor Textual';
+
+            const paragraphs = data.passage.split(/\n+/).filter(p => p.trim());
+            document.getElementById('reading-passage').innerHTML = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const listEl = document.getElementById('reading-questions-list');
+
+            listEl.innerHTML = data.questions.map((item, qIdx) => `
+                <div id="q-card-${qIdx}" class="card-3d rounded-3xl p-4 sm:p-5 space-y-3 border border-slate-200">
+                    <div class="flex items-start space-x-2.5">
+                        <span class="bg-purple-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-xl flex-shrink-0">
+                            ${qIdx + 1}
+                        </span>
+                        <p class="font-bold text-slate-900 text-xs sm:text-sm leading-snug pt-0.5">${item.q}</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        ${item.options.map((opt, optIdx) => `
+                            <button type="button" id="q-${qIdx}-opt-${optIdx}" onclick="selectReadingOption(${qIdx}, ${optIdx})"
+                                class="w-full text-left p-3 rounded-2xl border-2 border-slate-200 hover:border-purple-400 bg-white text-xs sm:text-sm font-medium text-slate-700 transition flex items-start space-x-2.5">
+                                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5" id="q-${qIdx}-badge-${optIdx}">
+                                    ${letters[optIdx]}
+                                </span>
+                                <span class="leading-snug">${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="q-feedback-${qIdx}" class="hidden rounded-2xl p-3 text-xs font-semibold"></div>
+                </div>
+            `).join('');
+
+            document.getElementById('reading-loader').classList.add('hidden');
+            document.getElementById('reading-content').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function selectReadingOption(qIdx, optIdx) {
+            if (appState.readingGraded) return;
+            appState.readingAnswers[qIdx] = optIdx;
+
+            for (let i = 0; i < 5; i++) {
+                const btn = document.getElementById(`q-${qIdx}-opt-${i}`);
+                const badge = document.getElementById(`q-${qIdx}-badge-${i}`);
+                if (!btn || !badge) continue;
+
+                if (i === optIdx) {
+                    btn.className = "w-full text-left p-3 rounded-2xl border-2 border-purple-600 bg-purple-50 text-xs sm:text-sm font-bold text-purple-950 transition flex items-start space-x-2.5";
+                    badge.className = "w-6 h-6 rounded-lg bg-purple-600 text-white font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5";
+                } else {
+                    btn.className = "w-full text-left p-3 rounded-2xl border-2 border-slate-200 hover:border-purple-400 bg-white text-xs sm:text-sm font-medium text-slate-700 transition flex items-start space-x-2.5";
+                    badge.className = "w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5";
+                }
+            }
+        }
+
+        function gradeReadingQuestions() {
+            const total = appState.readingData.questions.length;
+            const answeredCount = Object.keys(appState.readingAnswers).length;
+
+            if (answeredCount < total) {
+                showToast(`Responda todas as 15 questões antes de corrigir (faltam ${total - answeredCount}).`);
+                return;
+            }
+
+            appState.readingGraded = true;
+            let hits = 0;
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            appState.readingData.questions.forEach((item, qIdx) => {
+                const userChoice = appState.readingAnswers[qIdx];
+                const correctChoice = item.correct;
+                const isRight = userChoice === correctChoice;
+                if (isRight) hits++;
+
+                for (let i = 0; i < 5; i++) {
+                    const btn = document.getElementById(`q-${qIdx}-opt-${i}`);
+                    const badge = document.getElementById(`q-${qIdx}-badge-${i}`);
+                    btn.disabled = true;
+
+                    if (i === correctChoice) {
+                        btn.className = "w-full text-left p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-950 flex items-start space-x-2.5";
+                        badge.className = "w-6 h-6 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5";
+                    } else if (i === userChoice && !isRight) {
+                        btn.className = "w-full text-left p-3 rounded-2xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-bold text-rose-950 flex items-start space-x-2.5";
+                        badge.className = "w-6 h-6 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5";
+                    } else {
+                        btn.className = "w-full text-left p-3 rounded-2xl border border-slate-200 bg-slate-50/70 opacity-70 text-xs sm:text-sm text-slate-600 flex items-start space-x-2.5";
+                    }
+                }
+
+                const fbEl = document.getElementById(`q-feedback-${qIdx}`);
+                fbEl.classList.remove('hidden');
+                if (isRight) {
+                    fbEl.className = "rounded-2xl p-3 text-xs font-semibold bg-emerald-100/80 text-emerald-900 border border-emerald-200";
+                    fbEl.innerHTML = `<strong>Acertou (${letters[correctChoice]})!</strong> ${item.explanation}`;
+                } else {
+                    fbEl.className = "rounded-2xl p-3 text-xs font-semibold bg-rose-100/80 text-rose-900 border border-rose-200";
+                    fbEl.innerHTML = `<strong>Você marcou (${letters[userChoice]}), mas a correta é (${letters[correctChoice]}):</strong> ${item.explanation}`;
+                }
+            });
+
+            appState.readingScore = hits;
+            const percent = Math.round((hits / total) * 100);
+
+            document.getElementById('reading-score-value').textContent = `${hits}/${total}`;
+            document.getElementById('reading-result-title').textContent =
+                hits >= 12 ? `Excelente! ${percent}% de aproveitamento` :
+                hits >= 8 ? `Bom resultado! ${percent}% de aproveitamento` :
+                `Atenção! ${percent}% de aproveitamento`;
+            document.getElementById('reading-result-desc').textContent =
+                `Você acertou ${hits} de ${total} questões estilo ENEM. Revise os comentários abaixo ou baixe o PDF completo.`;
+
+            document.getElementById('reading-submit-area').classList.add('hidden');
+            document.getElementById('reading-score-banner').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // PDF COMPLETO DA INTERPRETAÇÃO DE TEXTO (15 QUESTÕES + GABARITO)
+        // ==========================================
+        function downloadReadingPdf() {
+            if (!appState.readingData || !appState.readingGraded) {
+                showToast("Conclua e corrija as 15 questões antes de baixar o PDF.");
+                return;
+            }
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                const margin = 15;
+                const maxLineWidth = pageWidth - margin * 2;
+                let y = 18;
+
+                const checkPageBreak = (neededHeight) => {
+                    if (y + neededHeight > pageHeight - 15) {
+                        doc.addPage();
+                        y = 18;
+                    }
+                };
+
+                const addWrappedText = (text, fontSize, isBold, colorRgb, lineHeight = 5) => {
+                    doc.setFont('helvetica', isBold ? 'bold' : 'normal');
+                    doc.setFontSize(fontSize);
+                    doc.setTextColor(colorRgb[0], colorRgb[1], colorRgb[2]);
+                    const lines = doc.splitTextToSize(String(text), maxLineWidth);
+                    lines.forEach(line => {
+                        checkPageBreak(lineHeight + 1);
+                        doc.text(line, margin, y);
+                        y += lineHeight;
+                    });
+                };
+
+                // Cabeçalho roxo
+                doc.setFillColor(109, 40, 217);
+                doc.rect(0, 0, pageWidth, 30, 'F');
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(14.5);
+                doc.setTextColor(255, 255, 255);
+                doc.text('Produtor Textual - Simulado de Interpretacao (ENEM)', margin, 11);
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(9.5);
+                const todayStr = new Date().toLocaleDateString('pt-BR');
+                const studentDisplay = appState.studentName ? appState.studentName : 'Nao informado';
+                doc.text(`Aluno(a): ${studentDisplay}`, margin, 18);
+                doc.text(`Serie: ${appState.selectedGrade.label}   |   Acertos: ${appState.readingScore}/15   |   Data: ${todayStr}`, margin, 24);
+
+                y = 38;
+
+                // Texto Base
+                addWrappedText('TEXTO-BASE:', 10, true, [109, 40, 217], 5);
+                addWrappedText(appState.readingData.title, 11, true, [15, 23, 42], 5.5);
+                y += 1.5;
+                appState.readingData.passage.split(/\n+/).forEach(p => {
+                    if (p.trim()) {
+                        addWrappedText(p.trim(), 9.5, false, [30, 41, 59], 4.8);
+                        y += 1.5;
+                    }
+                });
+                if (appState.readingData.source) {
+                    addWrappedText(appState.readingData.source, 8.5, false, [100, 116, 139], 4.5);
+                }
+                y += 4;
+
+                doc.setDrawColor(203, 213, 225);
+                doc.line(margin, y, pageWidth - margin, y);
+                y += 6;
+
+                // 15 Questões, Respostas e Gabarito Comentado
+                addWrappedText('QUESTOES, RESPOSTAS DO ALUNO E GABARITO COMENTADO:', 10, true, [109, 40, 217], 5.5);
+                y += 2;
+
+                const letters = ['A', 'B', 'C', 'D', 'E'];
+                appState.readingData.questions.forEach((qItem, idx) => {
+                    checkPageBreak(28);
+                    const userAns = appState.readingAnswers[idx];
+                    const corrAns = qItem.correct;
+                    const statusText = userAns === corrAns ? 'ACERTOU' : 'ERROU';
+
+                    addWrappedText(`${idx + 1}. ${qItem.q}`, 9.5, true, [15, 23, 42], 4.8);
+                    qItem.options.forEach((opt, oIdx) => {
+                        const prefix = oIdx === corrAns ? `[CORRETA - ${letters[oIdx]}]` : `(${letters[oIdx]})`;
+                        const color = oIdx === corrAns ? [5, 150, 105] : [71, 85, 105];
+                        addWrappedText(`   ${prefix} ${opt}`, 8.8, oIdx === corrAns, color, 4.3);
+                    });
+                    addWrappedText(`   Sua resposta: ${letters[userAns]} (${statusText}) | Gabarito: ${letters[corrAns]} - ${qItem.explanation}`, 8.8, true, userAns === corrAns ? [5, 150, 105] : [225, 29, 72], 4.5);
+                    y += 3;
+                });
+
+                checkPageBreak(10);
+                addWrappedText('Gerado pelo aplicativo Produtor Textual (@rochasoulmusic)', 8.5, false, [148, 163, 184], 4);
+
+                const safeFileName = (appState.studentName || appState.selectedGrade.id).replace(/[^a-zA-Z0-9_-]/g, '_');
+                doc.save(`Interpretacao_ENEM_${safeFileName}_${todayStr.replace(/\//g, '-')}.pdf`);
+                showToast("PDF completo de interpretação baixado!");
             } catch (err) {
                 showToast("Não foi possível gerar o PDF neste navegador.");
             }
@@ -1285,7 +1874,7 @@
 
             const fb = appState.lastFeedback;
             const melhoriasTexto = (fb.improvements || []).join('. ');
-            const speechScript = `Sua nota foi ${String(fb.score).replace('.', ' vírgula ')}. ${fb.headline}. ${fb.encouragement}. Veja o que você precisa melhorar na sua redação: ${melhoriasTexto}. Orientação do professor: ${fb.goldenTip}`;
+            const speechScript = `Sua nota no padrão ENEM foi ${String(fb.score).replace('.', ' vírgula ')}. ${fb.headline}. ${fb.encouragement}. Pontos a melhorar: ${melhoriasTexto}. Orientação estratégica: ${fb.goldenTip}`;
 
             if (!apiKey) {
                 speakWithBrowserFallback(speechScript);
@@ -1444,97 +2033,167 @@
         }
 
         // ==========================================
-        // BANCO PROGRESSIVO E EXCLUSIVO POR ANO ESCOLAR (12 NÍVEIS)
+        // BANCO PROGRESSIVO DE TEMAS RUMO AO ENEM (12 NÍVEIS)
         // ==========================================
         function getGradeTopicPool(gradeId) {
             const gradeTopics = {
                 '1EF': [
-                    { title: "Meu brinquedo favorito e como brinco com ele", genre: "Relato Pessoal", description: "Conte qual é o brinquedo que você mais gosta, como ele é e quem brinca com você.", tip: "Comece apresentando o nome do seu brinquedo." },
-                    { title: "O dia em que encontrei um cachorrinho no quintal", genre: "História Curta", description: "Imagine que um filhote apareceu na sua casa. Como ele era e o que vocês fizeram?", tip: "Use letras maiúsculas no começo das frases." },
-                    { title: "A fruta mais gostosa do meu lanche", genre: "Texto Descritivo", description: "Descreva a cor, o cheiro e o sabor da sua fruta preferida.", tip: "Escreva frases curtas e com ponto final." },
-                    { title: "Um passeio muito divertido no parque", genre: "Relato de Passeio", description: "Conte o que você viu no parque, quais brinquedos usou e com quem foi.", tip: "Conte o que aconteceu primeiro e depois." },
-                    { title: "Se eu pudesse voar como um passarinho", genre: "Imaginação", description: "Para onde você voaria primeiro e o que veria lá do alto?", tip: "Coloque ponto final quando terminar cada ideia." }
+                    { title: "Por que devemos cuidar bem dos nossos brinquedos e livros?", genre: "Opinião Inicial (Base ENEM)", description: "Explique por que é importante guardar e cuidar dos materiais da escola e de casa.", tip: "Dê uma opinião clara e explique o motivo." },
+                    { title: "A importância de ajudar os colegas na sala de aula", genre: "Relato Reflexivo", description: "Conte como podemos ajudar um amigo que está com dificuldade na escola.", tip: "Escreva com início, meio e fim." },
+                    { title: "Por que comer frutas e verduras faz bem para a saúde?", genre: "Texto Explicativo", description: "Explique por que uma alimentação saudável deixa as crianças mais fortes.", tip: "Use letras maiúsculas e ponto final." },
+                    { title: "Como economizar água na hora de escovar os dentes", genre: "Conscientização", description: "Explique o que devemos fazer com a torneira para não desperdiçar água.", tip: "Apresente uma atitude simples que ajuda o planeta." }
                 ],
                 '2EF': [
-                    { title: "A aventura do animal de estimação que aprendeu a falar", genre: "Conto Infantil", description: "Imagine o que o seu bichinho favorito diria se pudesse conversar com você por um dia inteiro!", tip: "Coloque começo, meio e fim na sua história." },
-                    { title: "Um bilhete especial para o meu melhor amigo", genre: "Bilhete", description: "Escreva convidando seu amigo para brincar e contando qual brincadeira vocês vão fazer.", tip: "Lembre-se do nome do amigo, da mensagem e da sua assinatura." },
-                    { title: "O dia em que os brinquedos ganharam vida à noite", genre: "História Fantástica", description: "Conte o que aconteceu no seu quarto quando todos foram dormir.", tip: "Separe sua história em pelo menos dois parágrafos." },
-                    { title: "A receita mágica para deixar alguém feliz", genre: "Texto Instrucional", description: "Crie uma receita divertida com ingredientes como abraços, sorrisos e amizade.", tip: "Liste os ingredientes e depois explique como preparar." },
-                    { title: "O mistério da caixa colorida no jardim", genre: "História de Descoberta", description: "Você achou uma caixa brilhante debaixo de uma árvore. O que havia dentro dela?", tip: "Descreva a surpresa ao abrir a caixa." }
+                    { title: "Por que respeitar as regras de convivência na escola?", genre: "Opinião Inicial (Base ENEM)", description: "Explique como ouvir os professores e esperar a vez de falar melhora a aula para todos.", tip: "Apresente sua opinião e um exemplo prático." },
+                    { title: "O cuidado com os animais domésticos e abandonados", genre: "Texto Conscientizador", description: "Explique de que maneira as famílias devem cuidar de cães e gatos.", tip: "Organize seu texto em dois ou três parágrafos." },
+                    { title: "Brincar ao ar livre ou ficar só no celular?", genre: "Comparação de Ideias", description: "Defenda por que brincar com amigos fora das telas é importante para a infância.", tip: "Dê dois motivos para defender sua ideia." },
+                    { title: "Como manter nossa rua e nossa praça sempre limpas", genre: "Cidadania Inicial", description: "Explique o que cada morador deve fazer com o lixo no dia a dia.", tip: "Conclua dizendo como a cidade fica melhor." }
                 ],
                 '3EF': [
-                    { title: "Minha invenção maluca para limpar os rios e florestas", genre: "Texto Criativo", description: "Descreva uma máquina que você inventou para proteger a natureza e os animais.", tip: "Explique como a máquina funciona e quem ela ajuda." },
-                    { title: "Uma viagem dentro de um livro de aventuras", genre: "Narrativa de Aventura", description: "Imagine que você entrou nas páginas de um livro. Quem você encontrou por lá?", tip: "Organize a narrativa com início, conflito e desfecho." },
-                    { title: "Carta para o meu eu do futuro", genre: "Carta Pessoal", description: "Conte do que você gosta hoje e o que espera aprender nos próximos anos.", tip: "Use saudação no início e despedida no final." },
-                    { title: "O dia em que as nuvens ficaram com sabores de frutas", genre: "Conto Fantástico", description: "Conte como as pessoas reagiram quando começou a chover suco de morango e uva.", tip: "Capriche na descrição das cenas." },
-                    { title: "Por que cuidar dos animais de rua é importante?", genre: "Texto Informativo", description: "Explique como as pessoas podem ajudar cães e gatos abandonados no bairro.", tip: "Apresente duas atitudes simples que fazem diferença." }
+                    { title: "Por que a leitura de livros transforma nossa imaginação?", genre: "Texto Argumentativo Inicial", description: "Defenda a importância de ler histórias todos os dias para aprender palavras novas.", tip: "Estruture com introdução, argumento e conclusão." },
+                    { title: "O combate ao desperdício de alimentos na merenda escolar", genre: "Proposta de Solução", description: "Explique por que não devemos jogar comida fora e como evitar isso na escola.", tip: "Apresente uma solução prática no final." },
+                    { title: "A importância da amizade e do acolhimento aos alunos novos", genre: "Reflexão Social", description: "Explique como receber bem colegas novos evita a solidão e o bullying.", tip: "Use conectivos como 'Por isso' e 'Além disso'." },
+                    { title: "Preservar as árvores e os rios do nosso município", genre: "Meio Ambiente", description: "Discuta por que derrubar árvores prejudica o clima e os animais da região.", tip: "Apresente causas e consequências." }
                 ],
                 '4EF': [
-                    { title: "O dia em que a energia elétrica acabou no bairro inteiro", genre: "Crônica Infantil", description: "Conte o que sua família e seus vizinhos fizeram sem televisão, celular ou videogame.", tip: "Mostre como as pessoas se divertiram conversando." },
-                    { title: "Notícia urgente: descoberta uma ilha de livros gigantes!", genre: "Notícia Escolar", description: "Escreva como se fosse um repórter contando essa descoberta incrível para os leitores.", tip: "Responda o que aconteceu, onde, quando e com quem." },
-                    { title: "Como transformar nossa escola em um lugar ainda mais acolhedor", genre: "Texto de Opinião", description: "Dê sugestões práticas para evitar brigas e incluir colegas novos nas brincadeiras.", tip: "Separe cada sugestão em um parágrafo bem estruturado." },
-                    { title: "O relógio que voltava dez minutos no tempo", genre: "Conto de Ficção", description: "O que você faria se encontrasse um relógio capaz de voltar apenas dez minutos?", tip: "Crie uma situação divertida em que o relógio seja usado." },
-                    { title: "A importância de economizar água dentro de casa", genre: "Texto Conscientizador", description: "Explique por que a água potável pode faltar e quais hábitos precisamos mudar.", tip: "Dê exemplos reais do dia a dia da família." }
+                    { title: "O uso equilibrado de jogos eletrônicos e telas na infância", genre: "Artigo de Opinião (Base ENEM)", description: "Analise os problemas de passar horas seguidas no celular e como organizar o tempo.", tip: "Apresente sua tese logo no primeiro parágrafo." },
+                    { title: "A importância da reciclagem e da coleta seletiva nas escolas", genre: "Texto Dissertativo Inicial", description: "Explique como separar papel, plástico e vidro ajuda o meio ambiente.", tip: "Proponha o que a escola e os alunos podem fazer." },
+                    { title: "Por que o respeito às diferenças torna a sociedade mais justa?", genre: "Cidadania e Direitos", description: "Discuta a importância de respeitar pessoas de diferentes origens, culturas e jeitos.", tip: "Evite gírias e mantenha linguagem clara." },
+                    { title: "O papel do esporte na saúde e no trabalho em equipe", genre: "Dissertação Escolar", description: "Defenda como praticar esportes ensina cooperação e disciplina.", tip: "Desenvolva dois argumentos em parágrafos separados." }
                 ],
                 '5EF': [
-                    { title: "Crianças e telas: quanto tempo é demais?", genre: "Artigo de Opinião Inicial", description: "Reflita sobre o equilíbrio entre jogos eletrônicos, estudos e brincadeiras ao ar livre.", tip: "Apresente sua opinião logo no primeiro parágrafo." },
-                    { title: "O diário de um astronauta chegando a um planeta desconhecido", genre: "Relato de Ficção Científica", description: "Descreva a paisagem, a gravidade e as descobertas do primeiro dia nesse novo mundo.", tip: "Use adjetivos variados para enriquecer a descrição." },
-                    { title: "Carta ao diretor da escola pedindo uma horta comunitária", genre: "Carta de Solicitação", description: "Apresente argumentos mostrando como uma horta ajudaria nas aulas e na alimentação.", tip: "Mantenha linguagem educada e convincente." },
-                    { title: "O segredo guardado no sótão da casa dos avós", genre: "Narrativa de Suspense", description: "Ao ajudar na limpeza, você encontra fotografias antigas e um mapa misterioso.", tip: "Construa o mistério antes de revelar a descoberta." },
-                    { title: "O valor do respeito às diferenças na sala de aula", genre: "Texto Reflexivo", description: "Explique por que conviver com pessoas de jeitos e culturas diferentes enriquece a todos.", tip: "Conclua com uma mensagem clara de respeito." }
+                    { title: "Os desafios do combate ao bullying no ambiente escolar", genre: "Dissertativo-Argumentativo (Base ENEM)", description: "Analise como apelidos e exclusões afetam os estudantes e como combater essa prática.", tip: "Estruture em introdução, desenvolvimento e proposta de solução." },
+                    { title: "A importância da água potável e do saneamento para a saúde", genre: "Dissertativo-Argumentativo", description: "Discuta como a poluição dos rios prejudica toda a população e como proteger as nascentes.", tip: "Use conectivos entre os parágrafos." },
+                    { title: "Internet segura: como proteger crianças de perigos digitais", genre: "Artigo de Opinião", description: "Reflita sobre cuidados essenciais ao navegar na internet e conversar online.", tip: "Aponte o papel da família e da escola." },
+                    { title: "Valorização dos professores e da educação pública no Brasil", genre: "Dissertativo-Argumentativo", description: "Defenda por que investir na escola é fundamental para o futuro do país.", tip: "Conclua com uma proposta objetiva." }
                 ],
                 '6EF': [
-                    { title: "Um dia sem internet: o que descobri ao desligar o celular", genre: "Crônica do Cotidiano", description: "Narre com humor ou reflexão como seria passar 24 horas totalmente desconectado.", tip: "Observe os pequenos detalhes do cotidiano para enriquecer a crônica." },
-                    { title: "O mistério da biblioteca fechada após o sinal", genre: "Narrativa de Mistério", description: "Dois colegas ficam trancados na biblioteca da escola e ouvem passos entre as estantes.", tip: "Use diálogos bem pontuados com travessão." },
-                    { title: "Por que ler livros ainda vale a pena na era dos vídeos curtos?", genre: "Artigo de Opinião", description: "Defenda a importância da leitura para a imaginação e o vocabulário dos jovens.", tip: "Apresente pelo menos dois argumentos claros." },
-                    { title: "Carta aberta aos moradores do meu bairro sobre o lixo nas ruas", genre: "Carta Aberta", description: "Proponha ações coletivas para manter as calçadas e praças limpas.", tip: "Use vocativo adequado e assinatura coletiva no final." },
-                    { title: "Se os objetos da minha mochila pudessem contar o que veem", genre: "Crônica Criativa", description: "Escreva do ponto de vista do seu caderno ou estojo observando a rotina escolar.", tip: "Explore a criatividade sem perder a coerência." }
+                    { title: "O impacto das redes sociais na comunicação entre adolescentes", genre: "Dissertativo-Argumentativo (Rumo ENEM)", description: "Analise se o uso constante de mensagens virtuais aproxima ou afasta as pessoas.", tip: "Apresente tese na introdução e dois argumentos consistentes." },
+                    { title: "Desafios para incentivar o hábito da leitura na era dos vídeos curtos", genre: "Dissertativo-Argumentativo", description: "Discuta como o excesso de telas reduz a concentração e como resgatar o gosto pelos livros.", tip: "Use conectivos como 'Nesse sentido', 'Além disso' e 'Portanto'." },
+                    { title: "O abandono de animais domésticos nas cidades brasileiras", genre: "Dissertativo-Argumentativo", description: "Reflita sobre as causas do abandono e medidas de guarda responsável.", tip: "Apresente agente e ação na conclusão." },
+                    { title: "Mobilidade urbana sustentável e o incentivo ao uso de bicicletas", genre: "Dissertativo-Argumentativo", description: "Discuta como ciclovias e transporte coletivo melhoram o trânsito e reduzem a poluição.", tip: "Mantenha registro formal sem abreviações." }
                 ],
                 '7EF': [
-                    { title: "Redes sociais: aproximam ou afastam os adolescentes?", genre: "Artigo de Opinião", description: "Analise como o uso constante de redes sociais transforma as amizades presenciais.", tip: "Estruture em introdução, desenvolvimento e conclusão." },
-                    { title: "O esporte como ferramenta de inclusão e superação", genre: "Texto Dissertativo", description: "Discuta como a prática esportiva na escola ajuda na saúde física e no trabalho em equipe.", tip: "Use conectivos para ligar os parágrafos." },
-                    { title: "Entrevista imaginária com um inventor que mudou o mundo", genre: "Entrevista", description: "Crie perguntas inteligentes e respostas detalhadas sobre os desafios de criar algo novo.", tip: "Diferencie claramente as falas do entrevistador e do entrevistado." },
-                    { title: "O impacto do desperdício de alimentos no Brasil", genre: "Texto Informativo-Argumentativo", description: "Reflita sobre a contradição entre toneladas de comida jogadas fora e famílias sem alimento.", tip: "Apresente causas e possíveis soluções no dia a dia." },
-                    { title: "Uma decisão difícil no campeonato interclasses", genre: "Conto Contemporâneo", description: "Um jogador precisa escolher entre vencer a qualquer custo ou agir com honestidade.", tip: "Desenvolva o conflito interno do personagem." }
+                    { title: "O desperdício de alimentos frente à insegurança alimentar no Brasil", genre: "Dissertativo-Argumentativo (Rumo ENEM)", description: "Analise a contradição entre toneladas de alimentos descartados e milhões de pessoas sem comida.", tip: "Articule causas, consequências e soluções." },
+                    { title: "A influência da publicidade infantil e juvenil no consumismo", genre: "Dissertativo-Argumentativo", description: "Discuta como propagandas digitais estimulam compras desnecessárias entre jovens.", tip: "Evite senso comum; fundamente seus argumentos." },
+                    { title: "Preservação dos biomas brasileiros e combate às queimadas", genre: "Dissertativo-Argumentativo", description: "Reflita sobre os impactos ambientais e climáticos da destruição das florestas.", tip: "Proponha ações do governo e da sociedade." },
+                    { title: "O papel da cultura e do esporte na prevenção da evasão escolar", genre: "Dissertativo-Argumentativo", description: "Analise como atividades culturais e esportivas tornam a escola mais atrativa.", tip: "Estruture em 4 parágrafos bem conectados." }
                 ],
                 '8EF': [
-                    { title: "Cultura do cancelamento e empatia no ambiente digital", genre: "Artigo de Opinião", description: "Analise os efeitos dos julgamentos rápidos na internet sobre a saúde emocional dos jovens.", tip: "Evite generalizações; fundamente seu ponto de vista com argumentos." },
-                    { title: "Consumo consciente: precisamos mesmo de tudo o que compramos?", genre: "Texto Argumentativo", description: "Discuta como a publicidade influencia os adolescentes e quais os impactos ambientais do consumismo.", tip: "Conecte o consumo excessivo à produção de lixo." },
-                    { title: "O papel da música e da arte na identidade dos jovens", genre: "Crônica Reflexiva", description: "Reflita sobre como manifestações culturais ajudam a expressar sentimentos e unir grupos.", tip: "Use linguagem expressiva e bem articulada." },
-                    { title: "Fake news: como identificar e combater boatos na internet", genre: "Texto Expositivo-Argumentativo", description: "Explique por que notícias falsas se espalham tão rápido e o papel da checagem de fatos.", tip: "Mantenha rigor gramatical e evite coloquialismos." },
-                    { title: "O desafio da mobilidade urbana e das ciclovias nas cidades", genre: "Carta do Leitor / Opinião", description: "Defenda investimentos em transporte público e alternativas sustentáveis de locomoção.", tip: "Apresente argumentos objetivos e proposta clara." }
+                    { title: "Cultura do cancelamento e intolerância nas redes sociais", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Analise os efeitos dos linchamentos virtuais sobre a saúde mental e o diálogo democrático.", tip: "Apresente tese explícita e proposta de intervenção detalhada." },
+                    { title: "Desafios no combate à desinformação e às fake news no Brasil", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Discuta como notícias falsas manipulam a opinião pública e o papel da educação midiática.", tip: "Use repertório histórico, social ou atual." },
+                    { title: "O sedentarismo juvenil e a falta de espaços públicos de lazer", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Reflita sobre a relação entre rotina urbana, telas e doenças ligadas à falta de exercícios.", tip: "Detalhe agente, ação, meio e finalidade na conclusão." },
+                    { title: "Inclusão escolar e acessibilidade para pessoas com deficiência", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Analise as barreiras físicas e atitudinais que ainda dificultam a plena inclusão.", tip: "Respeite rigorosamente os direitos humanos." }
                 ],
                 '9EF': [
-                    { title: "Os limites entre liberdade de expressão e discurso de ódio nas redes", genre: "Dissertativo-Argumentativo", description: "Analise por que a liberdade de opinar não autoriza ofensas, preconceito ou cyberbullying.", tip: "Construa uma tese clara no primeiro parágrafo." },
-                    { title: "Ansiedade e pressão por desempenho escolar na adolescência", genre: "Dissertativo-Argumentativo", description: "Reflita sobre como o excesso de cobranças afeta os estudantes e como escola e família podem ajudar.", tip: "Desenvolva dois argumentos consistentes em parágrafos separados." },
-                    { title: "O trabalho infantil e a evasão escolar no Brasil", genre: "Dissertativo-Argumentativo", description: "Discuta como a necessidade financeira afasta jovens da sala de aula e compromete o futuro.", tip: "Proponha medidas concretas na conclusão." },
-                    { title: "Inteligência artificial na escola: ferramenta de apoio ou atalho para não pensar?", genre: "Artigo de Opinião", description: "Avalie os riscos e benefícios do uso de IAs pelos estudantes nas tarefas escolares.", tip: "Apresente contrapontos antes de consolidar sua posição." },
-                    { title: "Preservação dos biomas brasileiros frente às mudanças climáticas", genre: "Dissertativo-Argumentativo", description: "Analise as consequências do desmatamento e das queimadas para o clima e a biodiversidade.", tip: "Use conectivos interparágrafos como 'Além disso', 'Por outro lado' e 'Portanto'." }
+                    { title: "Os limites entre liberdade de expressão e discurso de ódio no meio digital", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Discuta por que a Constituição garante a livre manifestação, mas proíbe ofensas e preconceitos.", tip: "Construa dois parágrafos de desenvolvimento com argumentos distintos." },
+                    { title: "Ansiedade e pressão acadêmica na adolescência contemporânea", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Analise como a cobrança excessiva por resultados afeta o bem-estar emocional dos jovens.", tip: "Use conectivos interparágrafos variados." },
+                    { title: "Trabalho infantil e seus impactos no desenvolvimento educacional brasileiro", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Reflita sobre como a desigualdade social empurra jovens ao trabalho precoce e perpetua a pobreza.", tip: "Apresente proposta de intervenção completa." },
+                    { title: "Inteligência artificial na educação: ferramenta pedagógica ou risco à autonomia?", genre: "Dissertativo-Argumentativo (Modelo ENEM)", description: "Avalie os benefícios e perigos do uso indiscriminado de IAs nas tarefas escolares.", tip: "Mantenha norma culta impecável." }
                 ],
                 '1EM': [
-                    { title: "Os impactos da inteligência artificial na educação e no futuro do trabalho", genre: "Dissertativo-Argumentativo (ENEM)", description: "Reflita sobre como a automação transforma profissões e quais habilidades humanas tornam-se essenciais.", tip: "Apresente tese clara na introdução, dois parágrafos de argumentação e proposta de intervenção." },
-                    { title: "O papel da leitura na formação do pensamento crítico dos jovens brasileiros", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta os obstáculos para a democratização do livro e da leitura no Brasil contemporâneo.", tip: "Evite senso comum; relacione o tema à cidadania." },
-                    { title: "A invisibilidade do trabalho de cuidado realizado pelas mulheres no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise os fatores históricos e econômicos que desvalorizam o trabalho doméstico e de cuidado.", tip: "Detalhe agente, ação, meio e finalidade na conclusão." },
-                    { title: "Desafios para combater o sedentarismo e promover a saúde pública juvenil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Aborde a relação entre rotina urbana, uso excessivo de telas e falta de espaços públicos de lazer.", tip: "Mantenha rigor formal e norma culta." },
-                    { title: "A valorização das comunidades tradicionais e dos povos originários no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta a importância dos saberes tradicionais para a preservação ambiental e cultural do país.", tip: "Fundamente seus argumentos com referências históricas ou constitucionais." }
+                    { title: "Os impactos da inteligência artificial no mercado de trabalho e na formação juvenil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Reflita sobre a automação de profissões e a necessidade de qualificação educacional.", tip: "Apresente repertório sociocultural legitimado e proposta de intervenção com 5 elementos." },
+                    { title: "A invisibilidade do trabalho de cuidado realizado pelas mulheres no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise os fatores históricos e econômicos que desvalorizam o trabalho doméstico e de cuidado.", tip: "Relacione o tema à desigualdade de gênero e cidadania." },
+                    { title: "Obstáculos para a democratização do acesso à leitura no Brasil contemporâneo", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta a desigualdade na distribuição de bibliotecas e o alto custo dos livros no país.", tip: "Estruture em 4 parágrafos com coesão rigorosa." },
+                    { title: "Desafios para a preservação dos povos originários e das comunidades tradicionais", genre: "Dissertativo-Argumentativo (ENEM)", description: "Aborde a importância sociocultural e ambiental da proteção aos territórios tradicionais.", tip: "Fundamente seus argumentos na Constituição Federal de 1988." }
                 ],
                 '2EM': [
-                    { title: "Os desafios da saúde mental entre os jovens na sociedade do desempenho", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise como a hiperconectividade e a cultura da produtividade constante adoecem emocionalmente os jovens.", tip: "Articule repertório sociocultural pertinente ao tema." },
-                    { title: "A persistência da insegurança alimentar e o desperdício na cadeia produtiva", genre: "Dissertativo-Argumentativo (ENEM)", description: "Reflita sobre as causas estruturais da fome no Brasil mesmo diante da alta produção agrícola.", tip: "Garanta progressão temática entre os parágrafos." },
-                    { title: "Democratização do acesso ao cinema e aos espaços culturais no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta a concentração de salas de cinema e teatros nos grandes centros e a exclusão periférica.", tip: "Elabore proposta de intervenção completa respeitando os direitos humanos." },
-                    { title: "O estigma associado às doenças mentais e a busca por tratamento no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise como o preconceito e a falta de informação dificultam o diagnóstico e o acolhimento.", tip: "Use conectivos variados no início de cada parágrafo." },
-                    { title: "Economia circular e gestão de resíduos sólidos nas metrópoles brasileiras", genre: "Dissertativo-Argumentativo (ENEM)", description: "Aborde a baixa taxa de reciclagem no país e a responsabilidade compartilhada entre Estado, empresas e cidadãos.", tip: "Evite períodos excessivamente longos sem pontuação." }
+                    { title: "Os desafios da saúde mental entre os jovens na sociedade do desempenho", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise como a hiperconectividade e a cultura da produtividade constante adoecem emocionalmente os jovens.", tip: "Articule conceitos filosóficos ou sociológicos pertinentes ao tema." },
+                    { title: "Democratização do acesso ao cinema e aos equipamentos culturais no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta a concentração de salas de cinema e teatros nos grandes centros e a exclusão periférica.", tip: "Elabore proposta de intervenção completa respeitando os direitos humanos." },
+                    { title: "O estigma associado às doenças mentais e a busca por tratamento no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise como o preconceito e a desinformação dificultam o diagnóstico e o acolhimento.", tip: "Evite períodos excessivamente longos sem pontuação." },
+                    { title: "Economia circular e gestão de resíduos sólidos nas metrópoles brasileiras", genre: "Dissertativo-Argumentativo (ENEM)", description: "Aborde a baixa taxa de reciclagem no país e a responsabilidade compartilhada entre Estado e sociedade.", tip: "Garanta progressão temática entre todos os parágrafos." }
                 ],
                 '3EM': [
                     { title: "Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise os entraves burocráticos e sociais que privam brasileiros de documentos básicos e direitos fundamentais.", tip: "Apresente repertório legitimado, tese explícita e proposta de intervenção com 5 elementos." },
-                    { title: "Desafios para a valorização de trabalhadores por aplicativos na era da uberização", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta a precarização laboral, a ausência de seguridade social e os caminhos para regulamentação justa.", tip: "Relacione o tema à Constituição Federal de 1988 ou a pensadores da sociologia do trabalho." },
+                    { title: "Desafios para a valorização de trabalhadores por aplicativos na era da uberização", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta a precarização laboral, a ausência de seguridade social e os caminhos para regulamentação justa.", tip: "Relacione o tema à sociologia do trabalho ou à Constituição de 1988." },
                     { title: "A manipulação do comportamento do usuário pelo controle de dados na internet", genre: "Dissertativo-Argumentativo (ENEM)", description: "Reflita sobre como algoritmos moldam opiniões, consumo e bolhas informacionais na democracia.", tip: "Desenvolva análise crítica aprofundada, evitando soluções simplistas." },
-                    { title: "Os impasses da transição energética e da justiça climática no Brasil", genre: "Dissertativo-Argumentativo (ENEM)", description: "Analise como conciliar desenvolvimento econômico, matriz energética limpa e proteção às populações vulneráveis.", tip: "Mantenha coesão referencial e sequencial impecável." },
                     { title: "O etarismo e os desafios da inclusão da população idosa no mercado de trabalho brasileiro", genre: "Dissertativo-Argumentativo (ENEM)", description: "Discuta o envelhecimento populacional do Brasil e o preconceito etário nas relações profissionais e sociais.", tip: "Assegure que os dois argumentos da introdução sejam desenvolvidos na ordem apresentada." }
                 ]
             };
 
-            return gradeTopics[gradeId] || gradeTopics['5EF'];
+            return gradeTopics[gradeId] || gradeTopics['1EM'];
+        }
+
+        // ==========================================
+        // BANCO LOCAL DE INTERPRETAÇÃO DE TEXTO (15 QUESTÕES ESTILO ENEM POR ETAPA)
+        // ==========================================
+        function getLocalReadingExercise(gradeId, forceAlternate) {
+            const isFund1 = ['1EF', '2EF', '3EF', '4EF', '5EF'].includes(gradeId);
+            const isFund2 = ['6EF', '7EF', '8EF', '9EF'].includes(gradeId);
+
+            if (isFund1) {
+                return {
+                    title: "A Biblioteca que Viajava de Bicicleta",
+                    source: "Texto adaptado - Coleção Leitores do Futuro (Nível Ensino Fundamental I)",
+                    passage: "Na pequena cidade de Vila Verde, não havia nenhuma biblioteca perto da escola. Muitas crianças gostavam de ouvir histórias, mas quase não tinham livros em casa. Foi então que dona Helena, uma professora aposentada, teve uma ideia criativa: adaptou um carrinho colorido na parte de trás de sua bicicleta e encheu-o com dezenas de livros ilustrados.\n\nToda quarta-feira à tarde, dona Helena pedalava até a praça central e estendia um tapete azul debaixo da grande árvore. As crianças chegavam curiosas, escolhiam uma história e sentavam-se para ler juntas. Quem terminava um livro podia levá-lo emprestado por uma semana, desde que prometesse cuidar bem das páginas.\n\nCom o passar dos meses, os moradores do bairro começaram a doar outros livros para aumentar o acervo da bicicleta. Os alunos da escola passaram a ler melhor, escrever histórias mais criativas e conversar sobre os personagens que conheciam. A pequena bicicleta provou que a leitura pode chegar a qualquer lugar quando existe vontade de compartilhar conhecimento.",
+                    questions: [
+                        { q: "Qual era o principal problema enfrentado pelas crianças de Vila Verde no início da história?", options: ["Não havia escola na cidade.", "Não havia biblioteca perto da escola e faltavam livros em casa.", "As crianças não gostavam de ouvir histórias.", "A praça central estava fechada.", "Não existiam bicicletas no bairro."], correct: 1, explanation: "O primeiro parágrafo afirma que não havia biblioteca perto da escola e as crianças quase não tinham livros em casa." },
+                        { q: "Quem teve a ideia de criar a biblioteca na bicicleta?", options: ["O diretor da escola.", "Os moradores do bairro.", "Dona Helena, uma professora aposentada.", "Um grupo de alunos.", "O prefeito da cidade."], correct: 2, explanation: "O texto informa claramente que dona Helena, professora aposentada, teve essa ideia." },
+                        { q: "Como dona Helena transportava os livros até a praça?", options: ["Em uma mochila pesada.", "Em um ônibus escolar.", "Em um carrinho colorido adaptado na bicicleta.", "Em caixas de papelão carregadas na mão.", "Em um carro antigo."], correct: 2, explanation: "Ela adaptou um carrinho colorido na parte de trás de sua bicicleta." },
+                        { q: "Em qual dia da semana dona Helena ia até a praça central?", options: ["Segunda-feira de manhã.", "Quarta-feira à tarde.", "Sexta-feira à noite.", "Domingo de manhã.", "Sábado à tarde."], correct: 1, explanation: "Segundo o segundo parágrafo, ela pedalava até a praça toda quarta-feira à tarde." },
+                        { q: "Onde as crianças se sentavam para ler juntas na praça?", options: ["Nos bancos de pedra.", "Dentro da escola.", "Em um tapete azul debaixo de uma grande árvore.", "Na calçada da rua.", "Na casa de dona Helena."], correct: 2, explanation: "Dona Helena estendia um tapete azul debaixo da grande árvore da praça." },
+                        { q: "Qual era a condição para uma criança levar um livro emprestado para casa?", options: ["Pagar uma moeda pelo empréstimo.", "Prometer cuidar bem das páginas e devolver em uma semana.", "Comprar outro livro novo.", "Fazer uma prova antes de levar.", "Pedalar a bicicleta pela praça."], correct: 1, explanation: "O empréstimo durava uma semana, desde que a criança prometesse cuidar bem das páginas." },
+                        { q: "No trecho 'aumentar o acervo da bicicleta', a palavra ACERVO significa:", options: ["Velocidade da bicicleta.", "Conjunto ou coleção de livros.", "Tamanho do tapete azul.", "Número de árvores da praça.", "Pintura do carrinho."], correct: 1, explanation: "Acervo refere-se ao conjunto de livros reunidos na biblioteca." },
+                        { q: "Como os moradores do bairro ajudaram o projeto com o passar dos meses?", options: ["Construíram um prédio enorme.", "Doaram outros livros para a bicicleta.", "Compraram bicicletas novas para todos.", "Proibiram o uso da praça.", "Venderam os livros da escola."], correct: 1, explanation: "O terceiro parágrafo conta que os moradores começaram a doar outros livros." },
+                        { q: "Qual foi o resultado da leitura na vida dos alunos da escola?", options: ["Eles deixaram de brincar na praça.", "Passaram a ler melhor e escrever histórias mais criativas.", "Pararam de conversar com os colegas.", "Esqueceram os personagens das histórias.", "Não quiseram mais estudar."], correct: 1, explanation: "O texto destaca que eles passaram a ler melhor, escrever histórias criativas e conversar sobre os personagens." },
+                        { q: "Qual é a principal mensagem (ideia central) transmitida pelo texto?", options: ["Bicicletas são melhores que carros.", "A leitura transforma as pessoas e pode ser compartilhada com criatividade.", "Toda praça precisa ter um tapete azul.", "Professores aposentados não devem trabalhar.", "Livros ilustrados são apenas para adultos."], correct: 1, explanation: "A conclusão resume que a leitura chega a qualquer lugar quando há vontade de compartilhar conhecimento." },
+                        { q: "No trecho 'ele encheu-o com dezenas de livros', a palavra destacada refere-se a:", options: ["Ao tapete azul.", "Ao carrinho colorido.", "Ao bairro.", "Ao personagem.", "À árvore."], correct: 1, explanation: "O pronome 'o' retoma o 'carrinho colorido' mencionado anteriormente." },
+                        { q: "Por que as crianças chegavam 'curiosas' à praça?", options: ["Porque nunca tinham visto uma bicicleta.", "Porque queriam descobrir quais histórias novas estavam no carrinho.", "Porque tinham medo da árvore.", "Porque não sabiam onde ficava a praça.", "Porque queriam ir embora rápido."], correct: 1, explanation: "A curiosidade vinha do interesse em escolher e conhecer os livros trazidos." },
+                        { q: "O gênero textual predominante nesse texto é:", options: ["Receita culinária.", "Narrativa ficcional/educativa.", "Bula de remédio.", "Anúncio de venda.", "Lista de compras."], correct: 1, explanation: "O texto narra uma história com personagens, tempo, espaço e enredo." },
+                        { q: "Qual atitude dos moradores demonstra solidariedade comunitária?", options: ["Ficar em casa assistindo televisão.", "Doar livros para que mais crianças pudessem ler.", "Cobrar ingresso na praça.", "Guardar os livros trancados.", "Reclamar do barulho na praça."], correct: 1, explanation: "A doação espontânea de livros fortaleceu o projeto coletivo." },
+                        { q: "Se dona Helena não tivesse tido essa iniciativa, o que provavelmente continuaria acontecendo?", options: ["As crianças teriam muitos livros em casa.", "As crianças continuariam com pouco acesso à leitura em Vila Verde.", "A praça teria uma biblioteca gigante.", "Os moradores doariam bicicletas.", "Ninguém saberia andar de bicicleta."], correct: 1, explanation: "Sem a iniciativa, persistiria a falta de acesso aos livros descrita no início." }
+                    ]
+                };
+            }
+
+            if (isFund2) {
+                return {
+                    title: "A Economia da Atenção e o Desafio da Leitura Profunda",
+                    source: "Texto adaptado - Caderno de Educação e Cultura Digital (Nível Ensino Fundamental II)",
+                    passage: "Vivemos em uma época em que a informação chega até nós em frações de segundo. Vídeos de quinze segundos, notificações constantes e manchetes resumidas disputam cada minuto do nosso tempo livre. Especialistas chamam esse fenômeno de 'economia da atenção', um modelo digital projetado para manter o usuário deslizando a tela continuamente em busca de estímulos rápidos.\n\nEmbora a internet facilite o acesso ao conhecimento, o hábito de consumir apenas conteúdos fragmentados pode prejudicar a chamada 'leitura profunda'. Ler um livro, um artigo extenso ou uma reportagem exige concentração contínua, paciência para conectar ideias e capacidade de refletir sobre argumentos complexos sem interrupções a cada minuto.\n\nNa escola e na preparação para exames como o ENEM, a leitura profunda é uma ferramenta indispensável. Compreender um texto não significa apenas decodificar palavras soltas, mas perceber intenções, identificar ironias, relacionar causas e consequências e construir senso crítico. Por isso, reservar momentos diários longe das telas para ler com calma é um exercício essencial de autonomia intelectual.",
+                    questions: [
+                        { q: "Segundo o texto, o que caracteriza a chamada 'economia da atenção'?", options: ["O preço elevado dos aparelhos celulares.", "A disputa constante das plataformas digitais pelo tempo e foco dos usuários.", "A venda de livros digitais nas escolas.", "A redução do tempo de aula nas escolas públicas.", "O estudo sobre economia financeira."], correct: 1, explanation: "O primeiro parágrafo define a economia da atenção como o modelo que disputa cada minuto do usuário com estímulos rápidos." },
+                        { q: "Qual é a consequência do consumo exclusivo de conteúdos muito curtos e fragmentados?", options: ["Aumento imediato da memória.", "Prejuízo à capacidade de realizar leitura profunda e concentração contínua.", "Melhora automática na escrita de redações.", "Eliminação total das notificações.", "Desinteresse completo pela internet."], correct: 1, explanation: "O segundo parágrafo aponta que conteúdos fragmentados podem prejudicar a leitura profunda." },
+                        { q: "De acordo com o segundo parágrafo, o que a 'leitura profunda' exige do leitor?", options: ["Apenas velocidade para passar as páginas.", "Concentração contínua, paciência para conectar ideias e reflexão.", "Uso simultâneo de várias redes sociais.", "Leitura em voz alta para outras pessoas.", "Memorização mecânica sem entendimento."], correct: 1, explanation: "O texto lista concentração contínua, paciência para conectar ideias e reflexão sem interrupções." },
+                        { q: "No trecho 'Embora a internet facilite o acesso ao conhecimento', a palavra EMBORA expressa ideia de:", options: ["Causa.", "Concessão / contraste.", "Tempo.", "Conclusão.", "Condição."], correct: 1, explanation: "'Embora' é uma conjunção concessiva que introduz uma ressalva/contraste." },
+                        { q: "Segundo o texto, compreender bem um texto em exames como o ENEM envolve:", options: ["Apenas saber o significado isolado de cada palavra.", "Perceber intenções, identificar ironias, relacionar causas e ter senso crítico.", "Ler somente o título e a última linha.", "Decorar fórmulas matemáticas.", "Evitar textos longos."], correct: 1, explanation: "O terceiro parágrafo explica que compreender vai além de decodificar palavras soltas." },
+                        { q: "O texto assume uma postura de:", options: ["Condenação total de qualquer tecnologia.", "Alerta equilibrado sobre os efeitos do excesso de estímulos rápidos na leitura.", "Incentivo ao abandono dos livros impressos.", "Propaganda de aplicativos de vídeos curtos.", "Indiferença em relação aos estudantes."], correct: 1, explanation: "O autor reconhece que a internet facilita o acesso, mas alerta para a necessidade de preservar a leitura profunda." },
+                        { q: "No último período, 'autonomia intelectual' refere-se à capacidade de:", options: ["Comprar os próprios livros.", "Pensar e analisar informações de forma independente e crítica.", "Navegar na internet sem ajuda.", "Desligar o celular apenas durante o sono.", "Copiar resumos prontos."], correct: 1, explanation: "Autonomia intelectual significa desenvolver pensamento próprio e crítico." },
+                        { q: "Qual palavra poderia substituir 'indispensável' no terceiro parágrafo sem alterar o sentido?", options: ["Supérflua.", "Essencial.", "Duvidosa.", "Passageira.", "Desnecessária."], correct: 1, explanation: "Indispensável tem o mesmo sentido de essencial ou fundamental." },
+                        { q: "A expressão 'deslizando a tela continuamente' sugere um comportamento marcado por:", options: ["Reflexão demorada sobre cada tema.", "Automatismo e busca incessante por novidades rápidas.", "Cansaço físico extremo.", "Estudo aprofundado de ciências.", "Falta de acesso à internet."], correct: 1, explanation: "Refere-se ao ato automático de rolar feeds sem aprofundamento." },
+                        { q: "Qual é a principal tese defendida pelo autor do texto?", options: ["Vídeos curtos devem ser proibidos por lei.", "Praticar a leitura profunda longe das telas é fundamental para o pensamento crítico e o sucesso escolar.", "A internet não traz nenhum benefício educacional.", "O ENEM deveria cobrar apenas textos de quinze segundos.", "Ler livros tornou-se uma prática ultrapassada."], correct: 1, explanation: "A tese central defende o resgate da leitura profunda como exercício de autonomia intelectual." },
+                        { q: "No trecho 'disputam cada minuto do nosso tempo livre', o uso de 'nosso' tem o efeito de:", options: ["Excluir o leitor do problema.", "Incluir o leitor na reflexão, mostrando que o fenômeno afeta a todos.", "Indicar que apenas o autor usa celular.", "Criticar exclusivamente os professores.", "Referir-se apenas a crianças pequenas."], correct: 1, explanation: "A primeira pessoa do plural aproxima o autor do leitor." },
+                        { q: "Qual relação existe entre o 1º e o 2º parágrafo?", options: ["O 1º apresenta o fenômeno digital e o 2º analisa seus efeitos na leitura.", "O 2º contradiz totalmente o 1º.", "Ambos tratam exclusivamente de esportes.", "O 1º apresenta a conclusão e o 2º o título.", "Não há ligação temática entre eles."], correct: 0, explanation: "Há progressão lógica: descrição do cenário digital seguida da análise de impacto." },
+                        { q: "Por que o autor afirma que compreender um texto não é apenas 'decodificar palavras soltas'?", options: ["Porque palavras soltas não existem no dicionário.", "Porque o sentido completo depende do contexto, das relações lógicas e das intenções do autor.", "Porque ler é uma atividade exclusivamente visual.", "Porque textos não possuem estrutura.", "Porque apenas imagens comunicam ideias."], correct: 1, explanation: "A interpretação exige integrar contexto, inferências e relações causais." },
+                        { q: "Qual medida prática o texto sugere ao final para fortalecer a concentração?", options: ["Assistir a mais vídeos acelerados.", "Reservar momentos diários longe das telas para ler com calma.", "Estudar apenas na véspera das provas.", "Trocar livros por manchetes resumidas.", "Manter todas as notificações ativadas."], correct: 1, explanation: "O último período recomenda reservar momentos diários longe das telas." },
+                        { q: "A finalidade comunicativa principal desse texto é:", options: ["Entreter o leitor com uma história de humor.", "Informar e conscientizar sobre a importância da leitura profunda na era digital.", "Vender cursos de leitura dinâmica.", "Ensinar a configurar notificações no celular.", "Narrar a biografia de um escritor."], correct: 1, explanation: "Trata-se de um texto expositivo-argumentativo de conscientização educacional." }
+                    ]
+                };
+            }
+
+            // Nível Ensino Médio (1EM, 2EM, 3EM - Rigor ENEM)
+            return {
+                title: "Algoritmos, Bolhas Informacionais e o Espaço Público Democrático",
+                source: "Texto adaptado - Revista Brasileira de Sociologia Contemporânea (Padrão ENEM - Ensino Médio)",
+                passage: "A arquitetura das redes sociais contemporâneas não é neutra. Por trás da aparente gratuidade das plataformas digitais operam sistemas algorítmicos sofisticados, programados para maximizar o tempo de permanência dos usuários. Para atingir esse objetivo, tais mecanismos priorizam conteúdos que despertam emoções intensas — como indignação, medo ou euforia — em detrimento de análises ponderadas e complexas.\n\nComo consequência direta dessa lógica, forma-se o que pesquisadores denominam 'bolhas informacionais' ou câmaras de eco. Ao receber majoritariamente publicações que confirmam suas próprias crenças prévias, o indivíduo passa a enxergar sua visão de mundo como consenso absoluto, tornando-se menos tolerante ao contraditório. Esse isolamento cognitivo fragiliza o espaço público democrático, que depende justamente do debate plural e do confronto respeitoso de ideias para construir soluções coletivas.\n\nSuperar esse impasse exige mais do que escolhas individuais de desconexão. Torna-se imprescindível promover a educação midiática nas escolas, capacitando os jovens a verificar fontes e compreender o funcionamento dos algoritmos, aliada à regulação transparente das plataformas digitais para assegurar que a tecnologia fortaleça — e não corroa — a cidadania.",
+                questions: [
+                    { q: "Ao afirmar que 'a arquitetura das redes sociais contemporâneas não é neutra', o autor sustenta que:", options: ["As plataformas são construídas sem planejamento técnico.", "Os algoritmos possuem critérios intencionais voltados a prender a atenção do usuário.", "Todos os usuários recebem exatamente as mesmas notícias.", "As redes sociais são financiadas exclusivamente pelo Estado.", "A internet impede qualquer forma de interação."], correct: 1, explanation: "O texto explica que os algoritmos são programados deliberadamente para maximizar o engajamento e o tempo de uso." },
+                    { q: "Segundo o primeiro parágrafo, que tipo de conteúdo tende a ser priorizado pelos algoritmos?", options: ["Artigos científicos extensos e imparciais.", "Publicações que provocam emoções intensas, como indignação ou medo.", "Textos sem qualquer apelo emocional.", "Documentos oficiais do governo.", "Notícias locais sem repercussão."], correct: 1, explanation: "O texto destaca que emoções intensas superam análises ponderadas na lógica algorítmica." },
+                    { q: "O conceito de 'câmaras de eco' ou 'bolhas informacionais', no segundo parágrafo, caracteriza-se pela:", options: ["Exposição constante a opiniões divergentes e pluralidade de fontes.", "Repetição de conteúdos alinhados às crenças prévias do usuário, reforçando certezas isoladas.", "Proibição de comentários nas redes sociais.", "Ausência de conexão de internet em áreas rurais.", "Troca frequente de plataformas digitais."], correct: 1, explanation: "As bolhas filtram informações para confirmar o que o indivíduo já pensa." },
+                    { q: "De que maneira as bolhas informacionais afetam a democracia, segundo o texto?", options: ["Aumentam a participação popular nas assembleias.", "Fragilizam o debate plural e reduzem a tolerância ao contraditório.", "Eliminam completamente a necessidade de leis.", "Garantem consenso verdadeiro entre todos os cidadãos.", "Tornam as eleições mais rápidas."], correct: 1, explanation: "A democracia depende do confronto respeitoso de ideias diferentes, prejudicado pelo isolamento cognitivo." },
+                    { q: "No trecho 'em detrimento de análises ponderadas', a locução destacada significa:", options: ["Em benefício de.", "Com prejuízo ou em desfavor de.", "Por meio de.", "Em conjunto com.", "A respeito de."], correct: 1, explanation: "'Em detrimento de' indica que algo é prejudicado ou preterido em favor de outra coisa." },
+                    { q: "O conectivo 'Como consequência direta dessa lógica', que inicia o segundo parágrafo, estabelece relação de:", options: ["Oposição.", "Causalidade / consequência.", "Temporalidade.", "Concessão.", "Finalidade."], correct: 1, explanation: "Articula os efeitos (bolhas informacionais) decorrentes da programação algorítmica descrita antes." },
+                    { q: "Qual é a função do travessão duplo em '— como indignação, medo ou euforia —'?", options: ["Indicar mudança de interlocutor em um diálogo.", "Isolar uma enumeração explicativa que exemplifica as emoções intensas.", "Marcar o fim do parágrafo.", "Substituir uma citação direta.", "Corrigir um erro de digitação."], correct: 1, explanation: "Os travessões intercalam exemplos esclarecedores no interior do período." },
+                    { q: "No último parágrafo, o autor considera que soluções puramente individuais são:", options: ["Suficientes para resolver todo o problema digital.", "Insuficientes, sendo necessárias políticas educacionais e regulação transparente.", "Totalmente inúteis e proibidas.", "Mais eficazes que qualquer ação escolar.", "A única alternativa viável."], correct: 1, explanation: "O texto afirma que superar o impasse 'exige mais do que escolhas individuais de desconexão'." },
+                    { q: "A proposta de 'educação midiática nas escolas' visa principalmente:", options: ["Substituir todas as disciplinas por aulas de informática.", "Capacitar os estudantes a checar fontes e entender como os algoritmos operam.", "Proibir o acesso de adolescentes à internet.", "Ensinar programação avançada para criar redes sociais.", "Incentivar o compartilhamento rápido sem leitura."], correct: 1, explanation: "O objetivo explícito é capacitar jovens a verificar fontes e compreender algoritmos." },
+                    { q: "No trecho 'assegurar que a tecnologia fortaleça — e não corroa — a cidadania', o verbo CORROER foi usado em sentido:", options: ["Literal, referindo-se à ferrugem de metais.", "Figurado, significando desgastar ou enfraquecer gradualmente.", "Jurídico, indicando aprovação de lei.", "Matemático, expressando divisão.", "Coloquial, sem relação com o tema."], correct: 1, explanation: "Metáfora que expressa o desgaste gradual dos valores cidadãos e democráticos." },
+                    { q: "A expressão 'isolamento cognitivo' remete à ideia de:", options: ["Falta de contato físico com familiares.", "Fechamento mental a perspectivas diferentes das próprias convicções.", "Dificuldade técnica de acesso ao Wi-Fi.", "Estudo solitário em bibliotecas.", "Esquecimento de fatos históricos."], correct: 1, explanation: "Refere-se ao enclausuramento intelectual dentro das próprias crenças." },
+                    { q: "Qual estrutura textual predominante organiza o texto lido?", options: ["Narrativa literária com clímax e desfecho.", "Dissertação-argumentativa (contextualização, problematização e proposta de intervenção).", "Poema lírico em prosa.", "Manual técnico de instruções.", "Crônica humorística."], correct: 1, explanation: "O texto segue exatamente a arquitetura dissertativo-argumentativa cobrada no ENEM." },
+                    { q: "O termo 'tais mecanismos', no primeiro parágrafo, retoma por coesão referencial:", options: ["Os usuários das plataformas.", "Os sistemas algorítmicos sofisticados.", "As emoções intensas.", "Os pesquisadores.", "As escolas."], correct: 1, explanation: "Retoma diretamente 'sistemas algorítmicos sofisticados' mencionado na frase anterior." },
+                    { q: "Infere-se da leitura que a 'aparente gratuidade' das redes sociais:", options: ["Significa que as empresas não visam lucro.", "Oculta um modelo de negócios baseado na captura e monetização da atenção e dos dados.", "Garante neutralidade editorial absoluta.", "É financiada por doações anônimas.", "Dispensa qualquer tipo de publicidade."], correct: 1, explanation: "Ao chamar a gratuidade de 'aparente', o texto sugere que o usuário paga com seu tempo e atenção." },
+                    { q: "A tese central defendida ao longo do texto é que:", options: ["A democracia moderna funciona melhor sem debate público.", "A lógica algorítmica das redes cria bolhas que ameaçam a democracia, exigindo educação midiática e regulação.", "Os usuários devem abandonar definitivamente qualquer tecnologia.", "Emoções humanas não influenciam o comportamento online.", "As escolas não têm papel na formação digital dos jovens."], correct: 1, explanation: "Sintetiza a problematização (algoritmos e bolhas) e os caminhos apontados na conclusão." }
+                ]
+            };
         }
     </script>
 </body>
