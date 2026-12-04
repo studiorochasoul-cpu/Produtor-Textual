@@ -25,6 +25,9 @@
     <!-- Ícones Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
+    <!-- Biblioteca jsPDF para gerar PDF da redação e feedback -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -157,14 +160,14 @@
     </header>
 
     <!-- CONTAINER PRINCIPAL -->
-    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-6 flex flex-col">
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-4 flex flex-col">
 
-        <!-- TELA 1: SELEÇÃO DE SÉRIE -->
-        <section id="step-grade" class="fade-in flex-grow flex flex-col justify-center max-w-md mx-auto w-full space-y-6 py-2">
-            <div class="text-center space-y-3">
-                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 shadow-xl shadow-indigo-500/25 floating-icon">
+        <!-- TELA 1: SELEÇÃO DE SÉRIE (SEM ESPAÇO EM BRANCO EXCESSIVO) -->
+        <section id="step-grade" class="fade-in max-w-md mx-auto w-full space-y-4 pt-2 pb-4">
+            <div class="text-center space-y-2.5">
+                <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-0.5 shadow-xl shadow-indigo-500/25 floating-icon">
                     <div class="w-full h-full bg-white rounded-[22px] flex items-center justify-center">
-                        <svg viewBox="0 0 120 120" class="w-14 h-14">
+                        <svg viewBox="0 0 120 120" class="w-11 h-11">
                             <defs>
                                 <linearGradient id="heroPencil" x1="0" y1="0" x2="1" y2="1">
                                     <stop offset="0%" stop-color="#f59e0b"/>
@@ -185,18 +188,18 @@
                     <span class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
                         Passo 1 de 3
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">Em qual série você está?</h2>
-                    <p class="text-slate-500 text-sm mt-1">Escolha seu ano escolar para receber temas exclusivos e ajustados à sua idade.</p>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-1.5 tracking-tight">Em qual série você está?</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Escolha seu ano escolar para receber temas exclusivos e ajustados à sua idade.</p>
                 </div>
             </div>
 
-            <div class="card-3d p-6 rounded-3xl space-y-5">
-                <div class="space-y-2">
+            <div class="card-3d p-5 rounded-3xl space-y-4">
+                <div class="space-y-1.5">
                     <label for="grade-select" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-600">
                         Selecione sua Série / Ano Escolar
                     </label>
                     <div class="relative">
-                        <select id="grade-select" class="w-full appearance-none bg-slate-50 border-2 border-indigo-200 hover:border-indigo-400 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-4 pr-11 text-sm sm:text-base font-bold text-slate-800 focus:outline-none transition cursor-pointer shadow-inner">
+                        <select id="grade-select" class="w-full appearance-none bg-slate-50 border-2 border-indigo-200 hover:border-indigo-400 focus:border-indigo-600 focus:bg-white rounded-2xl px-4 py-3.5 pr-11 text-sm sm:text-base font-bold text-slate-800 focus:outline-none transition cursor-pointer shadow-inner">
                             <option value="" disabled selected>Toque aqui para escolher...</option>
                             
                             <optgroup label="Ensino Fundamental I (Anos Iniciais)">
@@ -228,44 +231,42 @@
                     </div>
                 </div>
 
-                <button type="button" onclick="confirmGradeSelection()" class="w-full btn-3d-primary text-white font-extrabold text-base py-4 rounded-2xl flex items-center justify-center space-x-2">
+                <button type="button" onclick="confirmGradeSelection()" class="w-full btn-3d-primary text-white font-extrabold text-base py-3.5 rounded-2xl flex items-center justify-center space-x-2">
                     <span>Ver Tema de Hoje</span>
                     <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
                 </button>
             </div>
         </section>
 
-        <!-- TELA 2: TEMA ÚNICO + OPÇÃO DE GERAR NOVO TEMA -->
-        <section id="step-topics" class="hidden fade-in space-y-6">
+        <!-- TELA 2: TEMA ÚNICO COMPACTO (TUDO À VISTA SEM ROLAGEM) -->
+        <section id="step-topics" class="hidden fade-in space-y-3">
             <div class="flex items-center justify-between">
-                <button type="button" onclick="resetToHome()" class="bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
-                    <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5"></i> Trocar série
+                <button type="button" onclick="resetToHome()" class="bg-white px-3 py-1.5 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 mr-1"></i> Trocar série
                 </button>
-                <span class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm flex items-center">
-                    <i data-lucide="flame" class="w-3.5 h-3.5 mr-1"></i> Passo 2 de 3
-                </span>
+                <div class="flex items-center space-x-2">
+                    <span id="topic-grade-label" class="text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-full"></span>
+                    <span class="bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                        Passo 2 de 3
+                    </span>
+                </div>
             </div>
 
-            <div class="space-y-1">
-                <h2 class="text-2xl font-extrabold text-slate-900">Seu tema de redação</h2>
-                <p class="text-slate-500 text-sm">Proposta exclusiva para o <strong id="topic-grade-label" class="text-indigo-600"></strong>.</p>
-            </div>
-
-            <div id="topics-loader" class="py-12 flex flex-col items-center justify-center space-y-3">
+            <div id="topics-loader" class="py-10 flex flex-col items-center justify-center space-y-3">
                 <div class="spinner"></div>
                 <p class="text-sm font-bold text-indigo-600 animate-pulse">Preparando tema para sua série...</p>
             </div>
 
-            <div id="single-topic-container" class="hidden space-y-4">
+            <div id="single-topic-container" class="hidden space-y-3">
                 <div id="single-topic-card"></div>
 
-                <div class="space-y-3 pt-1">
-                    <button type="button" onclick="startWritingCurrentTopic()" class="w-full btn-3d-primary text-white font-extrabold text-base py-4 rounded-2xl flex items-center justify-center space-x-2">
-                        <i data-lucide="pen-tool" class="w-5 h-5 text-amber-300"></i>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+                    <button type="button" onclick="startWritingCurrentTopic()" class="w-full btn-3d-primary text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
+                        <i data-lucide="pen-tool" class="w-4 h-4 text-amber-300"></i>
                         <span>Escrever sobre este tema</span>
                     </button>
 
-                    <button type="button" onclick="generateAnotherTopic()" class="w-full card-3d hover:bg-slate-50 text-slate-700 font-extrabold text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
+                    <button type="button" onclick="generateAnotherTopic()" class="w-full card-3d hover:bg-slate-50 text-slate-700 font-extrabold text-xs sm:text-sm py-3 px-4 rounded-2xl flex items-center justify-center space-x-2">
                         <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-600"></i>
                         <span>Gerar novo tema</span>
                     </button>
@@ -273,8 +274,8 @@
             </div>
         </section>
 
-        <!-- TELA 3: PRODUÇÃO DA REDAÇÃO (CURSOR LIVRE, QUEBRA DE LINHA NATIVA E BLOQUEIO DE AUTOCORREÇÃO) -->
-        <section id="step-write" class="hidden fade-in space-y-5">
+        <!-- TELA 3: PRODUÇÃO DA REDAÇÃO -->
+        <section id="step-write" class="hidden fade-in space-y-4">
             <div class="flex items-center justify-between">
                 <button type="button" onclick="backToTopics()" class="bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
                     <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5"></i> Voltar ao tema
@@ -282,38 +283,40 @@
                 <span class="bg-indigo-600 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm">Passo 3 de 3</span>
             </div>
 
-            <div class="card-3d border-l-4 border-l-indigo-600 rounded-2xl p-4 space-y-1.5">
+            <div class="card-3d border-l-4 border-l-indigo-600 rounded-2xl p-3.5 space-y-1">
                 <span class="inline-block bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md" id="selected-topic-genre">Gênero Textual</span>
-                <h3 class="font-extrabold text-slate-900 text-lg leading-snug" id="selected-topic-title">Título do Tema</h3>
+                <h3 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug" id="selected-topic-title">Título do Tema</h3>
                 <p class="text-xs text-slate-600 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
             </div>
 
             <div id="mode-text" class="space-y-3">
-                <div class="bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2.5 rounded-2xl text-xs flex items-center space-x-2 shadow-sm">
-                    <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
-                    <span><strong>Autocorreção bloqueada:</strong> Escreva com atenção. Você pode tocar no texto para mover o cursor e usar Enter para pular linha.</span>
-                </div>
-
                 <div class="card-3d rounded-3xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-400 transition">
                     <input type="text" id="essay-title-input"
                         placeholder="Título da sua redação (opcional)..."
                         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false"
-                        class="w-full px-4 py-3.5 border-b border-slate-100 text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none bg-indigo-50/40">
+                        class="w-full px-4 py-3 border-b border-slate-100 text-sm font-bold text-slate-800 placeholder-slate-400 focus:outline-none bg-indigo-50/40">
                     
-                    <textarea id="essay-textarea" rows="11"
+                    <textarea id="essay-textarea" rows="10"
                         placeholder="Comece a escrever sua redação aqui... Use a tecla Enter para pular para a linha de baixo."
                         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false"
                         class="w-full p-4 text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none resize-y leading-relaxed bg-white"></textarea>
                     
-                    <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex justify-between items-center text-xs font-bold text-slate-400">
-                        <span id="word-count">0 palavras</span>
-                        <span id="char-count">0 caracteres</span>
+                    <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2 text-xs font-bold text-slate-500">
+                        <span id="word-count" class="text-indigo-700">0 palavras</span>
+                        <span id="expected-words-label" class="bg-indigo-100/80 text-indigo-800 px-2.5 py-0.5 rounded-full text-[11px]">Média esperada: ~60 palavras</span>
+                        <span id="char-count" class="text-slate-400">0 caracteres</span>
                     </div>
                 </div>
             </div>
 
-            <button type="button" onclick="submitEssay()" id="submit-btn" class="w-full btn-3d-emerald text-white font-extrabold text-base py-4 rounded-2xl flex items-center justify-center space-x-2">
+            <button type="button" onclick="submitEssay()" id="submit-btn" class="w-full btn-3d-emerald text-white font-extrabold text-base py-3.5 rounded-2xl flex items-center justify-center space-x-2">
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span>Corrigir Minha Redação Agora</span>
+            </button>
+        </section>
+
+        <!-- TELA 4: FEEDBACK E CORREÇÃO DETALHADA -->
+        <section id="step-result" class="hidden fade-in space-y-5 pb-6">
                 <span>Corrigir Minha Redação Agora</span>
             </button>
         </section>
@@ -372,7 +375,13 @@
                     <p id="result-golden-tip" class="text-sm text-indigo-950 leading-relaxed"></p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <!-- BOTÃO PARA BAIXAR PDF COMPLETO DA REDAÇÃO E CORREÇÃO -->
+                <button type="button" onclick="downloadEssayPdf()" class="w-full bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-lg flex items-center justify-center space-x-2 transition">
+                    <i data-lucide="file-down" class="w-5 h-5 text-amber-400"></i>
+                    <span>Baixar Redação e Feedback em PDF</span>
+                </button>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <button type="button" onclick="generateAnotherTopicAndGo()" class="btn-3d-primary text-white font-extrabold py-3.5 px-4 rounded-2xl flex items-center justify-center space-x-2">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                         <span>Fazer Novo Tema</span>
@@ -443,10 +452,18 @@
             topicPool: [],
             currentTopicIndex: 0,
             selectedTopic: null,
+            lastEssayTitle: '',
+            lastEssayText: '',
             lastFeedback: null,
             audioElement: null,
             isPlayingAudio: false,
             deferredPrompt: null
+        };
+
+        const MIN_WORDS_BY_GRADE = {
+            '1EF': 25, '2EF': 35, '3EF': 50, '4EF': 65, '5EF': 80,
+            '6EF': 95, '7EF': 110, '8EF': 130, '9EF': 150,
+            '1EM': 170, '2EM': 200, '3EM': 230
         };
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -502,33 +519,75 @@
             canvas.height = size;
             const ctx = canvas.getContext('2d');
 
+            // Fundo degradê vibrante índigo -> violeta -> magenta
             const grad = ctx.createLinearGradient(0, 0, size, size);
-            grad.addColorStop(0, '#4f46e5');
-            grad.addColorStop(1, '#7c3aed');
+            grad.addColorStop(0, '#4338ca');
+            grad.addColorStop(0.55, '#7c3aed');
+            grad.addColorStop(1, '#db2777');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, size, size);
 
-            // Folha branca
-            ctx.fillStyle = '#ffffff';
+            // Brilho circular suave no topo esquerdo
+            const glow = ctx.createRadialGradient(size * 0.25, size * 0.2, size * 0.05, size * 0.3, size * 0.3, size * 0.75);
+            glow.addColorStop(0, 'rgba(255,255,255,0.28)');
+            glow.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, size, size);
+
+            // Sombra da folha
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
             ctx.beginPath();
-            ctx.roundRect(size * 0.19, size * 0.15, size * 0.50, size * 0.70, size * 0.08);
+            ctx.roundRect(size * 0.21, size * 0.18, size * 0.50, size * 0.68, size * 0.09);
             ctx.fill();
 
-            // Linhas da folha
-            ctx.fillStyle = '#a5b4fc';
-            ctx.fillRect(size * 0.28, size * 0.28, size * 0.28, size * 0.045);
-            ctx.fillRect(size * 0.28, size * 0.39, size * 0.32, size * 0.045);
-            ctx.fillRect(size * 0.28, size * 0.50, size * 0.22, size * 0.045);
-
-            // Lápis dourado
-            ctx.fillStyle = '#fbbf24';
+            // Folha branca moderna
+            ctx.fillStyle = '#ffffff';
             ctx.beginPath();
-            ctx.moveTo(size * 0.70, size * 0.38);
-            ctx.lineTo(size * 0.82, size * 0.50);
-            ctx.lineTo(size * 0.54, size * 0.78);
-            ctx.lineTo(size * 0.39, size * 0.81);
-            ctx.lineTo(size * 0.42, size * 0.66);
+            ctx.roundRect(size * 0.18, size * 0.15, size * 0.50, size * 0.68, size * 0.09);
+            ctx.fill();
+
+            // Cabeçalho colorido da folha
+            ctx.fillStyle = '#6366f1';
+            ctx.beginPath();
+            ctx.roundRect(size * 0.25, size * 0.24, size * 0.22, size * 0.055, size * 0.025);
+            ctx.fill();
+
+            // Linhas da redação
+            ctx.fillStyle = '#cbd5e1';
+            ctx.beginPath();
+            ctx.roundRect(size * 0.25, size * 0.35, size * 0.35, size * 0.04, size * 0.02);
+            ctx.roundRect(size * 0.25, size * 0.44, size * 0.35, size * 0.04, size * 0.02);
+            ctx.roundRect(size * 0.25, size * 0.53, size * 0.26, size * 0.04, size * 0.02);
+            ctx.roundRect(size * 0.25, size * 0.62, size * 0.30, size * 0.04, size * 0.02);
+            ctx.fill();
+
+            // Lápis 3D dourado/laranja
+            const pencilGrad = ctx.createLinearGradient(size * 0.45, size * 0.35, size * 0.85, size * 0.80);
+            pencilGrad.addColorStop(0, '#fde047');
+            pencilGrad.addColorStop(1, '#f97316');
+            ctx.fillStyle = pencilGrad;
+            ctx.beginPath();
+            ctx.moveTo(size * 0.72, size * 0.34);
+            ctx.lineTo(size * 0.85, size * 0.47);
+            ctx.lineTo(size * 0.55, size * 0.77);
+            ctx.lineTo(size * 0.40, size * 0.81);
+            ctx.lineTo(size * 0.44, size * 0.66);
             ctx.closePath();
+            ctx.fill();
+
+            // Ponta do lápis
+            ctx.fillStyle = '#1e1b4b';
+            ctx.beginPath();
+            ctx.moveTo(size * 0.40, size * 0.81);
+            ctx.lineTo(size * 0.46, size * 0.79);
+            ctx.lineTo(size * 0.42, size * 0.75);
+            ctx.closePath();
+            ctx.fill();
+
+            // Estrela de destaque
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(size * 0.80, size * 0.22, size * 0.055, 0, Math.PI * 2);
             ctx.fill();
 
             return canvas.toDataURL('image/png');
@@ -752,24 +811,24 @@
             appState.selectedTopic = topic;
 
             cardEl.innerHTML = `
-                <div class="card-3d rounded-3xl p-6 border-t-4 border-t-indigo-600 space-y-3">
+                <div class="card-3d rounded-3xl p-4 sm:p-5 border-t-4 border-t-indigo-600 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">
-                            ${appState.selectedGrade.label}
+                        <span class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
+                            Tema Sugerido
                         </span>
-                        <span class="bg-indigo-50 text-indigo-700 text-[11px] font-extrabold px-3 py-1 rounded-full border border-indigo-100">
+                        <span class="bg-indigo-50 text-indigo-700 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-indigo-100">
                             ${topic.genre}
                         </span>
                     </div>
-                    <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug">
+                    <h3 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">
                         ${topic.title}
                     </h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         ${topic.description}
                     </p>
-                    <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3 flex items-start text-xs text-amber-900 font-semibold">
+                    <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-2.5 flex items-start text-xs text-amber-900 font-semibold">
                         <i data-lucide="lightbulb" class="w-4 h-4 mr-2 text-amber-500 flex-shrink-0 mt-0.5"></i>
-                        <span><strong>Dica para começar:</strong> ${topic.tip}</span>
+                        <span><strong>Dica:</strong> ${topic.tip}</span>
                     </div>
                 </div>
             `;
@@ -783,6 +842,8 @@
             const topic = appState.topicPool[appState.currentTopicIndex];
             appState.selectedTopic = topic;
 
+            const expectedWords = MIN_WORDS_BY_GRADE[appState.selectedGrade.id] || 60;
+
             document.getElementById('selected-topic-genre').textContent = topic.genre;
             document.getElementById('selected-topic-title').textContent = topic.title;
             document.getElementById('selected-topic-desc').textContent = topic.description;
@@ -790,6 +851,7 @@
             document.getElementById('essay-title-input').value = '';
             document.getElementById('essay-textarea').value = '';
             document.getElementById('word-count').textContent = '0 palavras';
+            document.getElementById('expected-words-label').textContent = `Média esperada: ~${expectedWords} palavras`;
             document.getElementById('char-count').textContent = '0 caracteres';
 
             showSection('step-write');
@@ -811,6 +873,9 @@
                 showToast("Escreva sua redação antes de enviar para correção.");
                 return;
             }
+
+            appState.lastEssayTitle = typedTitle;
+            appState.lastEssayText = typedText;
 
             showSection('step-result');
             document.getElementById('correction-loader').classList.remove('hidden');
@@ -886,12 +951,7 @@
             const paragraphs = cleanText.split(/\n+/).filter(p => p.trim().length > 0);
             const gradeId = appState.selectedGrade.id;
 
-            const minWordsByGrade = {
-                '1EF': 25, '2EF': 35, '3EF': 50, '4EF': 65, '5EF': 80,
-                '6EF': 95, '7EF': 110, '8EF': 130, '9EF': 150,
-                '1EM': 170, '2EM': 200, '3EM': 230
-            };
-            const minWords = minWordsByGrade[gradeId] || 60;
+            const minWords = MIN_WORDS_BY_GRADE[gradeId] || 60;
 
             let score = 10.0;
             const improvements = [];
@@ -1050,6 +1110,136 @@
         function editCurrentEssay() {
             stopFeedbackAudio();
             showSection('step-write');
+        }
+
+        // ==========================================
+        // GERAÇÃO DE PDF COMPLETO DA REDAÇÃO E FEEDBACK
+        // ==========================================
+        function downloadEssayPdf() {
+            if (!appState.lastFeedback || !appState.selectedTopic) {
+                showToast("Conclua a correção antes de baixar o PDF.");
+                return;
+            }
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                const margin = 16;
+                const maxLineWidth = pageWidth - margin * 2;
+                let y = 18;
+
+                const checkPageBreak = (neededHeight) => {
+                    if (y + neededHeight > pageHeight - 16) {
+                        doc.addPage();
+                        y = 18;
+                    }
+                };
+
+                const addWrappedText = (text, fontSize, isBold, colorRgb, lineHeight = 5.5) => {
+                    doc.setFont('helvetica', isBold ? 'bold' : 'normal');
+                    doc.setFontSize(fontSize);
+                    doc.setTextColor(colorRgb[0], colorRgb[1], colorRgb[2]);
+                    const lines = doc.splitTextToSize(String(text), maxLineWidth);
+                    lines.forEach(line => {
+                        checkPageBreak(lineHeight + 1);
+                        doc.text(line, margin, y);
+                        y += lineHeight;
+                    });
+                };
+
+                // Cabeçalho roxo/índigo
+                doc.setFillColor(79, 70, 229);
+                doc.rect(0, 0, pageWidth, 26, 'F');
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(16);
+                doc.setTextColor(255, 255, 255);
+                doc.text('Produtor Textual - Relatorio de Redacao', margin, 12);
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(9.5);
+                const todayStr = new Date().toLocaleDateString('pt-BR');
+                doc.text(`Serie: ${appState.selectedGrade.label}   |   Data: ${todayStr}`, margin, 19);
+
+                y = 35;
+
+                // Nota destacada
+                const numericScore = parseFloat(String(appState.lastFeedback.score).replace(',', '.')) || 0;
+                doc.setFillColor(241, 245, 249);
+                doc.roundedRect(margin, y - 5, maxLineWidth, 16, 3, 3, 'F');
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(12);
+                doc.setTextColor(30, 41, 59);
+                doc.text(`Nota Final: ${numericScore.toFixed(1)} / 10.0 - ${appState.lastFeedback.headline}`, margin + 4, y + 4);
+                y += 18;
+
+                // Tema e Dicas
+                addWrappedText('TEMA PROPOSTO:', 10, true, [79, 70, 229], 5);
+                addWrappedText(`${appState.selectedTopic.title} (${appState.selectedTopic.genre})`, 11, true, [15, 23, 42], 5.5);
+                y += 1;
+                addWrappedText(appState.selectedTopic.description, 9.5, false, [71, 85, 105], 4.8);
+                y += 1.5;
+                addWrappedText(`Dica do tema: ${appState.selectedTopic.tip}`, 9.5, true, [180, 83, 9], 4.8);
+                y += 5;
+
+                // Linha divisória
+                doc.setDrawColor(203, 213, 225);
+                doc.line(margin, y, pageWidth - margin, y);
+                y += 6;
+
+                // Redação do Aluno
+                addWrappedText('TEXTO DO ALUNO:', 10, true, [79, 70, 229], 5);
+                const displayTitle = appState.lastEssayTitle ? appState.lastEssayTitle : '(Sem titulo)';
+                addWrappedText(`Titulo: ${displayTitle}`, 11, true, [15, 23, 42], 6);
+                y += 2;
+
+                const essayParagraphs = appState.lastEssayText.split(/\n+/);
+                essayParagraphs.forEach(p => {
+                    if (p.trim()) {
+                        addWrappedText(p.trim(), 10.5, false, [30, 41, 59], 5.5);
+                        y += 2;
+                    }
+                });
+                y += 4;
+
+                // Linha divisória
+                checkPageBreak(15);
+                doc.setDrawColor(203, 213, 225);
+                doc.line(margin, y, pageWidth - margin, y);
+                y += 6;
+
+                // Feedback e Correção
+                addWrappedText('FEEDBACK E CORRECAO DO PROFESSOR:', 10, true, [79, 70, 229], 5.5);
+                addWrappedText(appState.lastFeedback.encouragement, 10, false, [51, 65, 85], 5);
+                y += 3;
+
+                if (appState.lastFeedback.strengths && appState.lastFeedback.strengths.length > 0) {
+                    addWrappedText('Pontos positivos:', 10, true, [5, 150, 105], 5);
+                    appState.lastFeedback.strengths.forEach(item => {
+                        addWrappedText(`• ${item}`, 9.5, false, [30, 41, 59], 4.8);
+                    });
+                    y += 3;
+                }
+
+                addWrappedText('Pontos a melhorar e erros encontrados:', 10, true, [225, 29, 72], 5);
+                (appState.lastFeedback.improvements || []).forEach(item => {
+                    addWrappedText(`• ${item}`, 9.5, false, [30, 41, 59], 4.8);
+                });
+                y += 3;
+
+                addWrappedText('Orientacao pratica:', 10, true, [79, 70, 229], 5);
+                addWrappedText(appState.lastFeedback.goldenTip, 9.5, false, [30, 41, 59], 4.8);
+
+                // Rodapé
+                checkPageBreak(12);
+                y += 6;
+                addWrappedText('Gerado pelo aplicativo Produtor Textual (@rochasoulmusic)', 8.5, false, [148, 163, 184], 4);
+
+                doc.save(`Redacao_${appState.selectedGrade.id}_${todayStr.replace(/\//g, '-')}.pdf`);
+                showToast("PDF gerado e baixado com sucesso!");
+            } catch (err) {
+                showToast("Não foi possível gerar o PDF neste navegador.");
+            }
         }
 
         // ==========================================
