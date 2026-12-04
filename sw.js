@@ -1,4 +1,5 @@
-const CACHE_NAME = 'produtor-textual-v13';
+```javascript
+const CACHE_NAME = 'produtor-textual-v14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -217,3 +218,4 @@ self.addEventListener('fetch', (event) => {
       })
   );
 });
+```
