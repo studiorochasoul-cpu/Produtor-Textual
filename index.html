@@ -13,8 +13,8 @@
     
     <!-- Manifesto PWA e Ícones -->
     <link rel="manifest" href="./manifest.json">
-    <link id="dynamic-favicon" rel="icon" type="image/png" href="./icon-192.png">
-    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%234f46e5'/%3E%3Crect x='22' y='18' width='62' height='84' rx='12' fill='%23ffffff'/%3E%3Crect x='34' y='34' width='32' height='6' rx='3' fill='%23a5b4fc'/%3E%3Crect x='34' y='48' width='38' height='6' rx='3' fill='%23a5b4fc'/%3E%3Crect x='34' y='62' width='24' height='6' rx='3' fill='%23a5b4fc'/%3E%3Cpath d='M84 46 L98 60 L64 94 L46 98 L50 80 Z' fill='%23fbbf24' stroke='%234f46e5' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%234f46e5'/%3E%3Crect x='22' y='18' width='62' height='84' rx='12' fill='%23ffffff'/%3E%3Crect x='34' y='34' width='32' height='6' rx='3' fill='%23a5b4fc'/%3E%3Crect x='34' y='48' width='38' height='6' rx='3' fill='%23a5b4fc'/%3E%3Crect x='34' y='62' width='24' height='6' rx='3' fill='%23a5b4fc'/%3E%3Cpath d='M84 46 L98 60 L64 94 L46 98 L50 80 Z' fill='%23fbbf24' stroke='%234f46e5' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -294,7 +294,7 @@
             </div>
         </section>
 
-        <!-- TELA 3: PRODUÇÃO DA REDAÇÃO (COM BLOQUEIO HARDWARE DE SUGESTÕES NO ANDROID) -->
+        <!-- TELA 3: PRODUÇÃO DA REDAÇÃO (COM BLOQUEIO DE SUGESTÕES SEM DISPARAR SALVAR SENHA) -->
         <section id="step-write" class="hidden fade-in space-y-5">
             <div class="flex items-center justify-between">
                 <button type="button" onclick="backToTopics()" class="bg-white px-3.5 py-2 rounded-xl shadow-sm border border-slate-200 text-slate-600 hover:text-indigo-600 text-xs font-bold flex items-center transition">
@@ -310,7 +310,7 @@
                 <p class="text-xs text-slate-600 leading-relaxed" id="selected-topic-desc">Descrição e orientação do tema.</p>
             </div>
 
-            <!-- ÁREA DE DIGITAÇÃO COM MODO SENHA VISÍVEL (DESLIGA BARRA PREDITIVA NO TECLADO SAMSUNG/GBOARD) -->
+            <!-- ÁREA DE DIGITAÇÃO COM MODO URL VISÍVEL (DESLIGA BARRA PREDITIVA SEM ACIONAR GERENCIADOR DE SENHAS) -->
             <div id="mode-text" class="space-y-3">
                 <div class="bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2.5 rounded-2xl text-xs flex items-center space-x-2 shadow-sm">
                     <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
@@ -320,8 +320,8 @@
                 <div class="card-3d rounded-3xl overflow-hidden transition">
                     <!-- Campo de Título com bloqueio preditivo -->
                     <div onclick="focusCustomField('title')" class="relative px-4 py-3.5 border-b border-slate-100 bg-indigo-50/40 cursor-text min-h-[48px] flex items-center">
-                        <input type="password" id="hidden-title-input"
-                            spellcheck="false" autocomplete="new-password" autocorrect="off" autocapitalize="none"
+                        <input type="url" id="hidden-title-input"
+                            spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none"
                             aria-label="Título da redação"
                             class="fixed -top-96 left-0 opacity-0 w-1 h-1 pointer-events-none">
                         <div id="visible-title-display" class="text-sm font-bold text-slate-800 w-full break-words">
@@ -331,8 +331,8 @@
                     
                     <!-- Folha de Redação com bloqueio total da barra de sugestões do Android -->
                     <div id="essay-paper-box" onclick="focusCustomField('essay')" class="relative p-4 min-h-[260px] bg-white cursor-text">
-                        <input type="password" id="hidden-essay-input"
-                            spellcheck="false" autocomplete="new-password" autocorrect="off" autocapitalize="none"
+                        <input type="url" id="hidden-essay-input"
+                            spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none"
                             aria-label="Texto da redação"
                             class="fixed -top-96 left-0 opacity-0 w-1 h-1 pointer-events-none">
                         <div id="visible-essay-display" class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-wrap break-words">
@@ -458,7 +458,7 @@
             <div class="space-y-2.5 text-xs">
                 <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
                     <p class="font-extrabold text-indigo-700">No Android (Chrome):</p>
-                    <p class="text-slate-600">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Instalar aplicativo"</strong> (ou <strong>"Adicionar à tela inicial"</strong>).</p>
+                    <p class="text-slate-600">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Instalar aplicativo"</strong>.</p>
                 </div>
                 <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-1">
                     <p class="font-extrabold text-pink-600">No iPhone / iPad (Safari):</p>
@@ -509,8 +509,8 @@
             checkStandaloneMode();
         });
 
-        // Editor com <input type="password"> invisível que força o teclado Android (Samsung/Gboard)
-        // a desligar 100% a barra de sugestões preditivas e a correção automática!
+        // Editor com <input type="url"> invisível que desativa a barra preditiva
+        // no teclado Samsung/Gboard sem nunca acionar o Gerenciador de Senhas do Google
         function setupAntiAutocorrectEditor() {
             const titleInput = document.getElementById('hidden-title-input');
             const essayInput = document.getElementById('hidden-essay-input');
