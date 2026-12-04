@@ -1,5 +1,4 @@
-```javascript
-const CACHE_NAME = 'produtor-textual-v11';
+const CACHE_NAME = 'produtor-textual-v12';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -63,8 +62,8 @@ function createModernAppIconPng(width, height) {
   const ihdrView = new DataView(ihdrData.buffer);
   ihdrView.setUint32(0, width, false);
   ihdrView.setUint32(4, height, false);
-  ihdrData[8] = 8; // bit depth
-  ihdrData[9] = 2; // RGB
+  ihdrData[8] = 8;
+  ihdrData[9] = 2;
   const ihdrChunk = makeChunk('IHDR', ihdrData);
 
   const rowLen = 1 + width * 3;
@@ -79,28 +78,23 @@ function createModernAppIconPng(width, height) {
       const idx = rowStart + 1 + x * 3;
       const nx = x / width;
 
-      // Degradê diagonal moderno (Índigo -> Violeta -> Rosa)
       const t = (nx + ny) * 0.5;
       let r = Math.round(67 + (219 - 67) * t);
       let g = Math.round(56 + (39 - 56) * t);
       let b = Math.round(202 + (119 - 202) * t);
 
-      // Sombra projetada da folha
       if (isInsideRoundedRect(nx, ny, 0.21, 0.18, 0.48, 0.68, 0.08)) {
         r = Math.round(r * 0.65);
         g = Math.round(g * 0.65);
         b = Math.round(b * 0.65);
       }
 
-      // Folha branca com cantos arredondados
       if (isInsideRoundedRect(nx, ny, 0.18, 0.15, 0.48, 0.68, 0.08)) {
         r = 255; g = 255; b = 255;
 
-        // Barra título índigo no topo da folha
         if (isInsideRoundedRect(nx, ny, 0.24, 0.24, 0.22, 0.045, 0.02)) {
           r = 99; g = 102; b = 241;
         }
-        // Linhas pautadas da redação
         if (isInsideRoundedRect(nx, ny, 0.24, 0.35, 0.34, 0.035, 0.015) ||
             isInsideRoundedRect(nx, ny, 0.24, 0.44, 0.34, 0.035, 0.015) ||
             isInsideRoundedRect(nx, ny, 0.24, 0.53, 0.24, 0.035, 0.015) ||
@@ -109,20 +103,16 @@ function createModernAppIconPng(width, height) {
         }
       }
 
-      // Lápis dourado-laranja inclinado à direita
       const u = (nx - 0.62) * 0.707 + (ny - 0.56) * 0.707;
       const v = -(nx - 0.62) * 0.707 + (ny - 0.56) * 0.707;
       if (Math.abs(v) < 0.065 && u > -0.22 && u < 0.22) {
         if (u > 0.15) {
-          // Ponta do lápis
           r = 30; g = 27; b = 75;
         } else {
-          // Corpo dourado/coral do lápis
           r = 251; g = 191; b = 36;
         }
       }
 
-      // Brilho/estrela circular no canto superior direito
       const dxStar = nx - 0.80;
       const dyStar = ny - 0.22;
       if ((dxStar * dxStar + dyStar * dyStar) < 0.0028) {
@@ -227,4 +217,3 @@ self.addEventListener('fetch', (event) => {
       })
   );
 });
-```
