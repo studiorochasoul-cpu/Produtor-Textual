@@ -1,4 +1,4 @@
-const CACHE_NAME = 'produtor-textual-v12';
+const CACHE_NAME = 'produtor-textual-v13';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
